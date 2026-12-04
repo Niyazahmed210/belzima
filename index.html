@@ -1,48 +1,105 @@
 <!DOCTYPE html>
-<html>
-<head>
-<title>BELZIMA</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BELZIMA - Billing</title>
 <style>
-body{font-family:Arial;background:#fff5f8;text-align:center;padding:20px}
-.box{background:white;padding:20px;border-radius:15px;max-width:350px;margin:auto;box-shadow:0 0 10px #ddd}
-input{width:90%;padding:12px;margin:8px;border:1px solid #ddd;border-radius:10px}
-button{width:95%;padding:12px;background:#d63384;color:white;border:none;border-radius:10px;font-size:16px;margin-top:10px}
-.link{color:#d63384;cursor:pointer;font-size:14px}
-</style>
-</head>
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:10px}
+.box{background:#fff;padding:15px;border-radius:10px;max-width:1000px;margin:auto;box-shadow:0 2px 10px #ccc}
+h2{text-align:center;color:#d32f2f;margin:5px}
+h3{background:#e3f2fd;padding:8px;border-radius:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+label{font-size:13px;font-weight:bold}
+input,select{width:100%;padding:9px;margin:4px 0 10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+button{padding:10px 14px;border:0;border-radius:6px;color:#fff;font-weight:bold;cursor:pointer}
+.green{background:#2e7d32}.blue{background:#1976d2}.red{background:#d32f2f}.grey{background:#757575}.orange{background:#ef6c00}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th,td{border:1px solid #ccc;padding:7px;text-align:center}
+.hidden{display:none}
+</style></head>
 <body>
-<h1 style="color:#d63384">✨ BELZIMA ✨</h1>
-<div id="loginBox" class="box">
-<h2>Login</h2>
-<input id="loginUser" placeholder="Enter User ID">
-<input id="loginPass" type="password" placeholder="Enter Password">
-<button onclick="login()">Login</button>
-<p class="link" onclick="showCreate()">Don't have an account? Create Account</p>
+
+<div class="box" id="loginBox">
+<h2>BELZIMA</h2><p style="text-align:center">Login</p>
+<label>User ID</label><input id="l_id" placeholder="User ID">
+<label>Password</label><input id="l_pass" type="password" placeholder="Password">
+<button class="blue" style="width:100%" onclick="doLogin()">Login</button>
+<p style="text-align:center"><a href="#" onclick="showReg()">Create Account</a></p>
 </div>
-<div id="createBox" class="box" style="display:none">
-<h2>Create New Account</h2>
-<input id="newUser" placeholder="Enter New User ID">
-<input id="newPass" type="password" placeholder="Enter New Password">
-<button onclick="createAcc()">Create Account</button>
-<p class="link" onclick="showLogin()">Already have an account? Login</p>
+
+<div class="box hidden" id="regBox">
+<h2>Create Account</h2>
+<label>New User ID</label><input id="r_id">
+<label>New Password</label><input id="r_pass" type="password">
+<button class="green" style="width:100%" onclick="doReg()">Create Account</button>
+<p style="text-align:center"><a href="#" onclick="showLogin()">Back to Login</a></p>
 </div>
-<div id="billBox" class="box" style="display:none">
-<h2>Welcome, <span id="userName"></span></h2>
-<input id="custName" placeholder="Customer Name">
-<input id="itemName" placeholder="Item Name">
-<input id="itemPrice" type="number" placeholder="Price">
-<button onclick="makeBill()">Create Bill</button>
-<div id="billResult" style="margin-top:15px;text-align:left"></div>
-<button onclick="logout()" style="background:#666">Logout</button>
+
+<div class="box hidden" id="billBox">
+<h2>BELZIMA - BILLING</h2>
+<p style="text-align:center">Welcome <b id="uname"></b> | <a href="#" onclick="logout()">Logout</a></p>
+
+<h3>BILL DETAILS</h3>
+<div class="grid">
+<div><label>Billing Types</label><select id="btype"><option>Sale</option><option>Return</option><option>Purchase</option></select></div>
+<div><label>Date</label><input type="date" id="bdate"></div>
+<div><label>Sale By</label><input id="saleby" placeholder="Sale By"></div>
+<div><label>Bill No.</label><input id="billno" placeholder="Bill No."></div>
+<div><label>Brand Name</label><input id="brand" placeholder="Brand Name"></div>
+<div><label>Party Code</label><input id="pcode" placeholder="Party Code"></div>
 </div>
+
+<h3>PARTY DETAILS</h3>
+<div class="grid">
+<div><label>Party Name</label><input id="pname" placeholder="Party Name"></div>
+<div><label>Party Address</label><input id="paddr" placeholder="Party Address"></div>
+<div><label>Product Type</label><select id="ptype"><option>Select</option><option>Cloth</option><option>Readymade</option><option>Other</option></select></div>
+<div><label>Product Sub Type</label><input id="psub" placeholder="Sub Type"></div>
+</div>
+
+<h3>PRODUCT DETAILS</h3>
+<div class="grid">
+<div><label>Product Full Name</label><input id="pfull" placeholder="Product Full Name"></div>
+<div><label>Product Code</label><input id="pcode2" placeholder="Product Code"></div>
+<div><label>Product MRP</label><input id="pmrp" type="number" placeholder="MRP"></div>
+<div><label>Quantity Types</label><select id="qtype"><option>Pcs</option><option>Box</option><option>Mtr</option><option>Kg</option></select></div>
+<div><label>Quantity #</label><input id="qty" type="number" placeholder="Qty"></div>
+<div><label>Discount %</label><input id="disc" type="number" placeholder="Discount %"></div>
+</div>
+
+<br>
+<button class="green" onclick="addProduct()">+ Add Product</button>
+<button class="blue" onclick="previewBill()">Preview</button>
+<button class="grey" onclick="cancelBill()">Cancel</button>
+<button class="orange" onclick="submitBill()">Submit</button>
+<button class="red" onclick="updateProduct()">Update Product</button>
+
+<table><thead><tr><th>Product</th><th>Code</th><th>MRP</th><th>Qty</th><th>Disc %</th><th>Total</th></tr></thead>
+<tbody id="plist"></tbody></table>
+<h3 style="text-align:right">Grand Total: Rs <span id="gtotal">0</span></h3>
+
+<div id="preview" class="hidden" style="border:1px dashed #000;padding:10px;margin-top:10px">
+<h3 style="text-align:center">BELZIMA - BILL PREVIEW</h3>
+<p id="prevText"></p>
+</div>
+</div>
+
 <script>
-function showCreate(){document.getElementById('loginBox').style.display='none';document.getElementById('createBox').style.display='block';}
-function showLogin(){document.getElementById('createBox').style.display='none';document.getElementById('loginBox').style.display='block';}
-function createAcc(){let u=document.getElementById('newUser').value;let p=document.getElementById('newPass').value;if(!u||!p){alert('Please enter User ID and Password');return;}localStorage.setItem('belzima_user',u);localStorage.setItem('belzima_pass',p);alert('Account Created! Now Login');showLogin();}
-function login(){let u=document.getElementById('loginUser').value;let p=document.getElementById('loginPass').value;let su=localStorage.getItem('belzima_user');let sp=localStorage.getItem('belzima_pass');if(u==su && p==sp){document.getElementById('loginBox').style.display='none';document.getElementById('billBox').style.display='block';document.getElementById('userName').innerText=u;}else{alert('Wrong User ID or Password');}}
-function makeBill(){let c=document.getElementById('custName').value;let i=document.getElementById('itemName').value;let pr=document.getElementById('itemPrice').value;if(!c||!i||!pr){alert('Please fill all fields');return;}document.getElementById('billResult').innerHTML='<hr><b>BELZIMA - BILL</b><br>Customer: '+c+'<br>Item: '+i+'<br>Price: Rs. '+pr+'<br><b>Thank You!</b>';}
-function logout(){location.reload();}
-</script>
-</body>
-</html>
+let products=[];
+function showReg(){loginBox.classList.add('hidden');regBox.classList.remove('hidden')}
+function showLogin(){regBox.classList.add('hidden');loginBox.classList.remove('hidden')}
+function doReg(){let u=r_id.value,p=r_pass.value;if(!u||!p)return alert('ID Password dalo');localStorage.setItem('bel_'+u,p);alert('Account ban gaya! Ab Login karo');showLogin()}
+function doLogin(){let u=l_id.value,p=l_pass.value;if(localStorage.getItem('bel_'+u)==p){loginBox.classList.add('hidden');billBox.classList.remove('hidden');uname.innerText=u;bdate.valueAsDate=new Date()}else alert('Wrong ID / Password')}
+function logout(){billBox.classList.add('hidden');loginBox.classList.remove('hidden')}
+function addProduct(){
+let name=pfull.value,code=pcode2.value,mrp=+pmrp.value,q=+qty.value,d=+disc.value;
+if(!name||!mrp||!q)return alert('Product Name, MRP, Qty dalo');
+let total=mrp*q-(mrp*q*d/100);
+products.push({name,code,mrp,q,d,total});
+render();
+pfull.value='';pcode2.value='';pmrp.value='';qty.value='';disc.value='';
+}
+function render(){let h='';let gt=0;products.forEach(p=>{gt+=p.total;h+=`<tr><td>${p.name}</td><td>${p.code}</td><td>${p.mrp}</td><td>${p.q}</td><td>${p.d}</td><td>${p.total.toFixed(2)}</td></tr>`});plist.innerHTML=h;gtotal.innerText=gt.toFixed(2)}
+function cancelBill(){products=[];render();preview.classList.add('hidden');alert('Cancel ho gaya')}
+function submitBill(){if(products.length==0)return alert('Pehle Product Add karo');alert('Bill Submit ho gaya! Total Rs '+gtotal.innerText);products=[];render()}
+function updateProduct(){alert('Update ke liye Product dobara Add karo')}
+function previewBill(){preview.classList.remove('hidden');prevText.innerHTML=`Bill No: ${billno.value} | Date: ${bdate.value} | Party: ${pname.value} | Address: ${paddr.value} | Brand: ${brand.value} | Total: Rs ${gtotal.innerText}`;window.scrollTo(0,document.body.scrollHeight)}
+</script></body></html>
