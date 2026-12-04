@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BELZIMA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#fff5f8;text-align:center;padding:20px}
+.box{background:white;padding:20px;border-radius:15px;max-width:350px;margin:auto;box-shadow:0 0 10px #ddd}
+input{width:90%;padding:12px;margin:8px;border:1px solid #ddd;border-radius:10px}
+button{width:95%;padding:12px;background:#d63384;color:white;border:none;border-radius:10px;font-size:16px;margin-top:10px}
+.link{color:#d63384;cursor:pointer;font-size:14px}
+</style>
+</head>
+<body>
+<h1 style="color:#d63384">✨ BELZIMA ✨</h1>
+<div id="loginBox" class="box">
+<h3>Login Karo</h3>
+<input id="loginId" placeholder="User ID">
+<input id="loginPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p class="link" onclick="showCreate()">Naya Account Banana Hai? Create Karo</p>
+<p id="loginMsg" style="color:red"></p>
+</div>
+<div id="createBox" class="box" style="display:none">
+<h3>Naya Account Banao</h3>
+<input id="newId" placeholder="Nayi User ID banao">
+<input id="newPass" type="password" placeholder="Password banao">
+<input id="newName" placeholder="Apna Naam">
+<button onclick="createAccount()">Account Banao</button>
+<p class="link" onclick="showLogin()">Pehle se Account hai? Login Karo</p>
+<p id="createMsg" style="color:green"></p>
+</div>
+<div id="billBox" class="box" style="display:none">
+<h3>Namaste, <span id="userName"></span> 👋</h3>
+<p>Login ID: <b id="showId"></b></p>
+<input id="cust" placeholder="Customer Ka Naam">
+<input id="item" placeholder="Item Ka Naam - Jhumka">
+<input id="price" type="number" placeholder="Price - 500">
+<button onclick="makeBill()">BILL BANAO</button>
+<div id="bill" style="margin-top:15px;text-align:left"></div>
+<button onclick="logout()" style="background:#333">Logout</button>
+</div>
+<script>
+function showCreate(){document.getElementById('loginBox').style.display='none';document.getElementById('createBox').style.display='block';}
+function showLogin(){document.getElementById('createBox').style.display='none';document.getElementById('loginBox').style.display='block';}
+function createAccount(){let id=document.getElementById('newId').value.trim();let pass=document.getElementById('newPass').value;let name=document.getElementById('newName').value.trim();if(!id||!pass||!name){document.getElementById('createMsg').innerText='Sab bharo bhai!';return;}let users=JSON.parse(localStorage.getItem('belzima_users')||'{}');if(users[id]){document.getElementById('createMsg').innerText='Ye ID pehle se hai';return;}users[id]={pass:pass,name:name};localStorage.setItem('belzima_users',JSON.stringify(users));document.getElementById('createMsg').innerText='Ho gaya! Ab Login karo';setTimeout(showLogin,1000);}
+function login(){let id=document.getElementById('loginId').value.trim();let pass=document.getElementById('loginPass').value;let users=JSON.parse(localStorage.getItem('belzima_users')||'{}');if(users[id] && users[id].pass===pass){localStorage.setItem('belzima_login',id);openBill(id,users[id].name);}else{document.getElementById('loginMsg').innerText='Galat ID ya Password!';}}
+function openBill(id,name){document.getElementById('loginBox').style.display='none';document.getElementById('createBox').style.display='none';document.getElementById('billBox').style.display='block';document.getElementById('userName').innerText=name;document.getElementById('showId').innerText=id;}
+function logout(){localStorage.removeItem('belzima_login');location.reload();}
+function makeBill(){let c=document.getElementById('cust').value;let i=document.getElementById('item').value;let p=document.getElementById('price').value;document.getElementById('bill').innerHTML='<hr><b>Customer:</b> '+c+'<br><b>Item:</b> '+i+'<br><b>Total: Rs. '+p+'</b>';}
+</script>
+</body>
+</html>
