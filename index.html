@@ -1,76 +1,74 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>BELZIMA</title>
+<title>F N Enterprises - BELZIMA</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font-family:Arial;background:#fff5f8;text-align:center;padding:20px}
-.box{background:white;padding:20px;border-radius:15px;max-width:350px;margin:auto;box-shadow:0 0 10px #ddd}
-input{width:90%;padding:12px;margin:8px;border:1px solid #ddd;border-radius:10px}
-button{width:95%;padding:12px;background:#d63384;color:white;border:none;border-radius:10px;font-size:16px;margin-top:10px}
-.link{color:#d63384;cursor:pointer;font-size:14px}
+body{font-family:Arial;background:#e8e8e8;margin:0;padding:10px}
+h1{text-align:center;font-style:italic;text-decoration:underline;margin:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:1100px;margin:auto}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.col{background:#d9d9d9;padding:12px;border:1px solid #999}
+.row{display:flex;align-items:center;margin-bottom:10px;gap:8px}
+label{background:#000;color:#fff;padding:10px;width:130px;font-size:13px;font-weight:bold;text-align:center;border-radius:2px}
+input,select{flex:1;padding:11px;border:1px solid #000;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1100px;margin:15px auto}
+button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
+#msg{text-align:center;color:green;font-weight:bold}
 </style>
 </head>
 <body>
-<h1 style="color:#d63384">✨ BELZIMA ✨</h1>
-<div id="loginBox" class="box">
-<h3>Login Karo</h3>
-<input id="loginId" placeholder="User ID">
-<input id="loginPass" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<p class="link" onclick="showCreate()">Naya Account Banana Hai? Create Karo</p>
-<p id="loginMsg" style="color:red"></p>
+<h1>F N Enterprises</h1>
+<div class="grid">
+<div class="col">
+<div class="row"><label>Billing Types</label><select id="billing"><option>Sale</option><option>Return</option><option>Purchase</option></select></div>
+<div class="row"><label>Date</label><input id="date" type="date"></div>
+<div class="row"><label>Sale By</label><input id="saleBy" placeholder="Sale By"></div>
+<div class="row"><label>Bill No.</label><input id="billNo" placeholder="Bill No."></div>
+<div class="row"><label>Brand Name</label><input id="brand" placeholder="BELZIMA"></div>
+<div class="row"><label>Party Code</label><input id="partyCode" placeholder="Party Code"></div>
 </div>
-<div id="createBox" class="box" style="display:none">
-<h3>Naya Account Banao</h3>
-<input id="newId" placeholder="Nayi User ID banao">
-<input id="newPass" type="password" placeholder="Password banao">
-<input id="newName" placeholder="Apna Naam">
-<button onclick="createAccount()">Account Banao</button>
-<p class="link" onclick="showLogin()">Pehle se Account hai? Login Karo</p>
-<p id="createMsg" style="color:green"></p>
+<div class="col">
+<div class="row"><label>Party Name</label><input id="partyName" placeholder="Party Name"></div>
+<div class="row"><label>Party Address</label><input id="partyAddr" placeholder="Party Address"></div>
+<div class="row"><label>Product Type</label><input id="pType" placeholder="e.g. Jhumka"></div>
+<div class="row"><label>Product Sub Type</label><input id="pSub" placeholder="Sub Type"></div>
 </div>
-<div id="billBox" class="box" style="display:none">
-<h3>Namaste, <span id="userName"></span> 👋</h3>
-<p>Login ID: <b id="showId"></b></p>
-<input id="cust" placeholder="Customer Ka Naam">
-<input id="item" placeholder="Item Ka Naam - Jhumka">
-<input id="price" type="number" placeholder="Price - 500">
-<input id="qty" type="number" placeholder="Quantity - 1" value="1">
-<button onclick="makeBill()">BILL BANAO</button>
-<div id="bill" style="margin-top:15px;text-align:left"></div>
-<p id="saveMsg" style="color:green"></p>
-<button onclick="logout()" style="background:#333">Logout</button>
+<div class="col">
+<div class="row"><label>Product Full Name</label><input id="pFull" placeholder="Product Full Name"></div>
+<div class="row"><label>Product Code</label><input id="pCode" placeholder="Product Code"></div>
+<div class="row"><label>Product MRP</label><input id="mrp" type="number" placeholder="MRP"></div>
+<div class="row"><label>Quantity Types</label><select id="qType"><option>Pcs</option><option>Box</option><option>Dozen</option><option>Set</option></select></div>
+<div class="row"><label>Quantity #</label><input id="qty" type="number" value="1"></div>
+<div class="row"><label>Discount %</label><input id="disc" type="number" value="0" placeholder="Discount %"></div>
 </div>
+</div>
+<div class="btns">
+<button onclick="addProduct()">Add Product</button>
+<button onclick="preview()">Preview</button>
+<button onclick="cancelForm()">Cancel</button>
+<button onclick="submitForm()">Submit</button>
+<button onclick="submitForm()">Update Product</button>
+</div>
+<p id="msg"></p>
+<div id="previewBox" style="max-width:1100px;margin:auto;background:#fff;padding:15px;display:none"></div>
 <script>
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbznsltt-q80ihcxqrl8LxgmIL4xccmVK4OzGeuGL31mQsV3nDh5PVWIAT6z5bDIiQEH/exec";
-
-function showCreate(){document.getElementById('loginBox').style.display='none';document.getElementById('createBox').style.display='block';}
-function showLogin(){document.getElementById('createBox').style.display='none';document.getElementById('loginBox').style.display='block';}
-function createAccount(){let id=document.getElementById('newId').value.trim();let pass=document.getElementById('newPass').value;let name=document.getElementById('newName').value.trim();if(!id||!pass||!name){document.getElementById('createMsg').innerText='Sab bharo bhai!';return;}let users=JSON.parse(localStorage.getItem('belzima_users')||'{}');if(users[id]){document.getElementById('createMsg').innerText='Ye ID pehle se hai';return;}users[id]={pass:pass,name:name};localStorage.setItem('belzima_users',JSON.stringify(users));document.getElementById('createMsg').innerText='Ho gaya! Ab Login karo';setTimeout(showLogin,1000);}
-function login(){let id=document.getElementById('loginId').value.trim();let pass=document.getElementById('loginPass').value;let users=JSON.parse(localStorage.getItem('belzima_users')||'{}');if(users[id] && users[id].pass===pass){localStorage.setItem('belzima_login',id);openBill(id,users[id].name);}else{document.getElementById('loginMsg').innerText='Galat ID ya Password!';}}
-function openBill(id,name){document.getElementById('loginBox').style.display='none';document.getElementById('createBox').style.display='none';document.getElementById('billBox').style.display='block';document.getElementById('userName').innerText=name;document.getElementById('showId').innerText=id;}
-function logout(){localStorage.removeItem('belzima_login');location.reload();}
-function makeBill(){
-  let c=document.getElementById('cust').value;
-  let i=document.getElementById('item').value;
-  let p=Number(document.getElementById('price').value||0);
-  let q=Number(document.getElementById('qty').value||1);
-  let total = p*q;
-  let today = new Date().toLocaleDateString('en-IN');
-  document.getElementById('bill').innerHTML='<hr><b>Customer:</b> '+c+'<br><b>Item:</b> '+i+'<br><b>Qty:</b> '+q+'<br><b>Total: Rs. '+total+'</b>';
-  document.getElementById('saveMsg').innerText='Sheet me save ho raha hai...';
-
-  fetch(SHEET_URL, {
-    method:'POST',
-    mode:'no-cors',
-    headers:{'Content-Type':'text/plain'},
-    body: JSON.stringify({date:today, customer:c, product:i, price:p, qty:q, total:total})
-  }).then(()=>{
-    document.getElementById('saveMsg').innerText='✅ Google Sheet me Save ho gaya!';
-  }).catch(()=>{
-    document.getElementById('saveMsg').innerText='❌ Sheet me nahi gaya, Net check karo';
-  });
+const SHEET_URL="https://script.google.com/macros/s/AKfycbznsltt-q80ihcxqrl8LxgmIL4xccmVK4OzGeuGL31mQsV3nDh5PVWIAT6z5bDIiQEH/exec";
+document.getElementById('date').valueAsDate=new Date();
+function getData(){
+let mrp=Number(document.getElementById('mrp').value||0);
+let qty=Number(document.getElementById('qty').value||1);
+let disc=Number(document.getElementById('disc').value||0);
+let total=mrp*qty*(1-disc/100);
+return{billing:document.getElementById('billing').value,date:document.getElementById('date').value,saleBy:document.getElementById('saleBy').value,billNo:document.getElementById('billNo').value,brand:document.getElementById('brand').value,partyCode:document.getElementById('partyCode').value,partyName:document.getElementById('partyName').value,partyAddr:document.getElementById('partyAddr').value,pType:document.getElementById('pType').value,pSub:document.getElementById('pSub').value,pFull:document.getElementById('pFull').value,pCode:document.getElementById('pCode').value,mrp:mrp,qType:document.getElementById('qType').value,qty:qty,disc:disc,total:total,customer:document.getElementById('partyName').value,product:document.getElementById('pFull').value,price:mrp};
+}
+function preview(){let d=getData();let b=document.getElementById('previewBox');b.style.display='block';b.innerHTML='<b>Bill No:</b> '+d.billNo+' | <b>Party:</b> '+d.partyName+' | <b>Product:</b> '+d.pFull+' | <b>Qty:</b> '+d.qty+' '+d.qType+' | <b>MRP:</b> '+d.mrp+' | <b>Discount:</b> '+d.disc+'% | <b>Total: Rs. '+d.total.toFixed(2)+'</b>';}
+function cancelForm(){document.querySelectorAll('input').forEach(e=>{if(e.type!=='date')e.value=''});document.getElementById('previewBox').style.display='none';}
+function addProduct(){preview();document.getElementById('msg').innerText='Product Add ho gaya, ab Submit dabao';}
+function submitForm(){
+let d=getData();
+document.getElementById('msg').innerText='Sheet me save ho raha hai...';
+fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(()=>{document.getElementById('msg').innerText='✅ Google Sheet me Save ho gaya! Bill No: '+d.billNo;}).catch(()=>{document.getElementById('msg').innerText='❌ Sheet me nahi gaya, fir se try karo';});
 }
 </script>
 </body>
