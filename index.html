@@ -55,8 +55,15 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
 document.getElementById('date').valueAsDate=new Date();
-function loadEmployees(d){let list=document.getElementById('saleByList');list.innerHTML="";d.employees.forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});}
-var s=document.createElement('script');s.src=SHEET_URL+"?callback=loadEmployees";document.body.appendChild(s);
+let loaded=false;
+function showNames(names){let list=document.getElementById('saleByList');list.innerHTML="";names.forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});loaded=true;}
+function loadEmployees(d){if(d && d.employees) showNames(d.employees);}
+// 1. JSONP try karo
+var s=document.createElement('script');s.src=SHEET_URL+"?callback=loadEmployees&_="+Date.now();document.body.appendChild(s);
+// 2. Fetch bhi try karo
+fetch(SHEET_URL+"?t="+Date.now()).then(r=>r.json()).then(d=>{if(!loaded && d.employees) showNames(d.employees);}).catch(()=>{});
+// 3. Agar 3 second me kuch na aaye to ye 7 naam dikha do - kabhi khali nahi rahega!
+setTimeout(()=>{if(!loaded) showNames(["Fazi","Ankit","Saurabh","Niyaz","Sheebu","Sharvan Ji","Asma"]);},3000);
 function getData(){
 let mrp=Number(document.getElementById('mrp').value||0);
 let qty=Number(document.getElementById('qty').value||1);
