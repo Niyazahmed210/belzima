@@ -53,7 +53,7 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <p id="msg"></p>
 <div id="previewBox" style="max-width:1100px;margin:auto;background:#fff;padding:15px;display:none"></div>
 <script>
-const SHEET_URL="https://script.google.com/macros/s/AKfycbznsltt-q80ihcxqrl8LxgmIL4xccmVK4OzGeuGL31mQsV3nDh5PVWIAT6z5bDIiQEH/exec";
+const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
 document.getElementById('date').valueAsDate=new Date();
 fetch(SHEET_URL).then(r=>r.json()).then(d=>{let list=document.getElementById('saleByList');list.innerHTML="";d.employees.forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});}).catch(()=>{let list=document.getElementById('saleByList');["Fazi","Ankit","Saurabh","Niyaz","Sheebu"].forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});});
 function getData(){
