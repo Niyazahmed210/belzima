@@ -55,7 +55,8 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
 document.getElementById('date').valueAsDate=new Date();
-fetch(SHEET_URL).then(r=>r.json()).then(d=>{let list=document.getElementById('saleByList');list.innerHTML="";d.employees.forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});}).catch(()=>{let list=document.getElementById('saleByList');["Fazi","Ankit","Saurabh","Niyaz","Sheebu"].forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});});
+function loadEmployees(d){let list=document.getElementById('saleByList');list.innerHTML="";d.employees.forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});}
+var s=document.createElement('script');s.src=SHEET_URL+"?callback=loadEmployees";document.body.appendChild(s);
 function getData(){
 let mrp=Number(document.getElementById('mrp').value||0);
 let qty=Number(document.getElementById('qty').value||1);
