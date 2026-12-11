@@ -23,7 +23,7 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <div class="col">
 <div class="row"><label>Billing Types</label><input list="billingList" id="billing" placeholder="Type karo - GST / IGST..."><datalist id="billingList"><option value="GST"><option value="IGST"><option value="Credit Note - GST"><option value="Credit Note - IGST"><option value="Debit Note - GST"><option value="Debit Note - IGST"></datalist></div>
 <div class="row"><label>Date</label><input id="date" type="date"></div>
-<div class="row"><label>Sale By</label><input id="saleBy" placeholder="Sale By"></div>
+<div class="row"><label>Sale By</label><input list="saleByList" id="saleBy" placeholder="Sale By - Type karo"><datalist id="saleByList"></datalist></div>
 <div class="row"><label>Bill No.</label><input id="billNo" placeholder="Bill No."></div>
 <div class="row"><label>Brand Name</label><input id="brand" placeholder="BELZIMA"></div>
 <div class="row"><label>Party Code</label><input id="partyCode" placeholder="Party Code"></div>
@@ -55,6 +55,7 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbznsltt-q80ihcxqrl8LxgmIL4xccmVK4OzGeuGL31mQsV3nDh5PVWIAT6z5bDIiQEH/exec";
 document.getElementById('date').valueAsDate=new Date();
+fetch(SHEET_URL).then(r=>r.json()).then(d=>{let list=document.getElementById('saleByList');list.innerHTML="";d.employees.forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});}).catch(()=>{let list=document.getElementById('saleByList');["Fazi","Ankit","Saurabh","Niyaz","Sheebu"].forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});});
 function getData(){
 let mrp=Number(document.getElementById('mrp').value||0);
 let qty=Number(document.getElementById('qty').value||1);
