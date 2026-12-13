@@ -10,8 +10,10 @@ h1{text-align:center;font-style:italic;text-decoration:underline;margin:5px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
 .col{background:#d9d9d9;padding:12px;border:1px solid #999}
 .row{display:flex;align-items:center;margin-bottom:10px;gap:8px}
+.row.top{align-items:flex-start}
 label{background:#000;color:#fff;padding:10px;width:130px;font-size:13px;font-weight:bold;text-align:center;border-radius:2px}
-input,select{flex:1;padding:11px;border:1px solid #000;font-size:14px}
+input,select,textarea{flex:1;padding:11px;border:1px solid #000;font-size:14px;font-family:Arial}
+textarea{resize:vertical;min-height:64px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1100px;margin:15px auto}
 button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
 #msg{text-align:center;color:green;font-weight:bold}
@@ -30,17 +32,19 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 </div>
 <div class="col">
 <div class="row"><label>Party Name</label><input list="partyNameList" id="partyName" placeholder="Party Name - Type karo, Area dikhega"><datalist id="partyNameList"></datalist></div>
-<div class="row"><label>Party Address</label><input id="partyAddr" placeholder="Party Address"></div>
+<div class="row top"><label>Party Address</label><textarea id="partyAddr" rows="3" placeholder="Party Address - Pura dikhega"></textarea></div>
 <div class="row"><label>Product Type</label><input id="pType" placeholder="e.g. Jhumka"></div>
 <div class="row"><label>Product Sub Type</label><input id="pSub" placeholder="Sub Type"></div>
+<div class="row top"><label>Product Full Name</label><textarea id="pFull" rows="2" placeholder="Product Full Name"></textarea></div>
+<div class="row"><label>Product Code</label><input id="pCode" placeholder="Product Code"></div>
 </div>
 <div class="col">
-<div class="row"><label>Product Full Name</label><input id="pFull" placeholder="Product Full Name"></div>
-<div class="row"><label>Product Code</label><input id="pCode" placeholder="Product Code"></div>
 <div class="row"><label>Product MRP</label><input id="mrp" type="number" placeholder="MRP"></div>
 <div class="row"><label>Quantity Types</label><select id="qType"><option>Pcs</option><option>Box</option><option>Dozen</option><option>Set</option></select></div>
-<div class="row"><label>Quantity #</label><input id="qty" type="number" value="1"></div>
+<div class="row"><label>Billed Qty</label><input id="qty" type="number" value="1"></div>
+<div class="row"><label>Free Qty</label><input id="freeQty" type="number" value="0" placeholder="Free Qty - Paisa nahi lagega"></div>
 <div class="row"><label>Discount %</label><input id="disc" type="number" value="0" placeholder="Discount %"></div>
+<div class="row"><label>Total Qty</label><input id="totalQty" readonly placeholder="Billed + Free"></div>
 </div>
 </div>
 <div class="btns">
@@ -61,8 +65,6 @@ function loadEmployees(d){if(d && d.employees) showNames(d.employees);}
 var s=document.createElement('script');s.src=SHEET_URL+"?callback=loadEmployees&_="+Date.now();document.body.appendChild(s);
 fetch(SHEET_URL+"?t="+Date.now()).then(r=>r.json()).then(d=>{if(!loaded && d.employees) showNames(d.employees);}).catch(()=>{});
 setTimeout(()=>{if(!loaded) showNames(["Fazi","Ankit","Saurabh","Niyaz","Sheebu","Sharvan Ji","Asma"]);},3000);
-
-// ===== AUTO BILL NO. =====
 document.getElementById('billing').addEventListener('change', autoBillNo);
 document.getElementById('billing').addEventListener('input', autoBillNo);
 document.getElementById('date').addEventListener('change', autoBillNo);
@@ -77,8 +79,6 @@ function autoBillNo(){
   setTimeout(function(){ if(document.getElementById('billNo').value=="Loading..."){ document.getElementById('billNo').value=""; document.getElementById('billNo').placeholder="Bill No. khud likho"; } },8000);
 }
 function gotBillNo(d){ if(d && d.nextBill) document.getElementById('billNo').value=d.nextBill; }
-
-// ===== BRAND LIST =====
 function loadBrands(){
   var sc=document.createElement('script');
   sc.src=SHEET_URL+"?action=brands&callback=gotBrands&_="+Date.now();
@@ -88,13 +88,9 @@ function gotBrands(d){
   if(!d || !d.brands) return;
   var list=document.getElementById('brandList');
   list.innerHTML="";
-  d.brands.forEach(function(b){
-    var o=document.createElement('option'); o.value=b; list.appendChild(o);
-  });
+  d.brands.forEach(function(b){ var o=document.createElement('option'); o.value=b; list.appendChild(o); });
 }
 loadBrands();
-
-// ===== PARTY - DONO TARAF SE AUTO =====
 let ALL_PARTIES=[];
 function loadParties(){
   var sc=document.createElement('script');
@@ -109,9 +105,7 @@ function gotParties(d){
   codeList.innerHTML=""; nameList.innerHTML="";
   ALL_PARTIES.forEach(function(p){
     var o1=document.createElement('option'); o1.value=p.code; codeList.appendChild(o1);
-    var o2=document.createElement('option');
-    o2.value=p.name+" - "+p.area+" - "+p.code;
-    nameList.appendChild(o2);
+    var o2=document.createElement('option'); o2.value=p.name+" - "+p.area+" - "+p.code; nameList.appendChild(o2);
   });
 }
 loadParties();
@@ -121,10 +115,7 @@ function fillByCode(){
   var code=document.getElementById('partyCode').value.trim().toLowerCase();
   if(!code) return;
   var found=ALL_PARTIES.find(function(p){ return p.code.toLowerCase()==code; });
-  if(found){
-    document.getElementById('partyName').value=found.name+" - "+found.area+" - "+found.code;
-    document.getElementById('partyAddr').value=found.addr;
-  }
+  if(found){ document.getElementById('partyName').value=found.name+" - "+found.area+" - "+found.code; document.getElementById('partyAddr').value=found.addr; }
 }
 document.getElementById('partyName').addEventListener('change', fillByName);
 document.getElementById('partyName').addEventListener('input', fillByName);
@@ -134,27 +125,28 @@ function fillByName(){
   var parts=val.split(" - ");
   var code=parts[parts.length-1].trim().toLowerCase();
   var found=ALL_PARTIES.find(function(p){ return p.code.toLowerCase()==code; });
-  if(found){
-    document.getElementById('partyCode').value=found.code;
-    document.getElementById('partyAddr').value=found.addr;
-    return;
-  }
+  if(found){ document.getElementById('partyCode').value=found.code; document.getElementById('partyAddr').value=found.addr; return; }
   var found2=ALL_PARTIES.find(function(p){ return p.name.toLowerCase()==val.trim().toLowerCase(); });
-  if(found2){
-    document.getElementById('partyCode').value=found2.code;
-    document.getElementById('partyAddr').value=found2.addr;
-  }
+  if(found2){ document.getElementById('partyCode').value=found2.code; document.getElementById('partyAddr').value=found2.addr; }
 }
-
+function updateTotalQty(){
+  var q=Number(document.getElementById('qty').value||0);
+  var f=Number(document.getElementById('freeQty').value||0);
+  document.getElementById('totalQty').value = q+f;
+}
+document.getElementById('qty').addEventListener('input', updateTotalQty);
+document.getElementById('freeQty').addEventListener('input', updateTotalQty);
+updateTotalQty();
 function getData(){
 let mrp=Number(document.getElementById('mrp').value||0);
 let qty=Number(document.getElementById('qty').value||1);
+let freeQty=Number(document.getElementById('freeQty').value||0);
 let disc=Number(document.getElementById('disc').value||0);
 let total=mrp*qty*(1-disc/100);
-return{billing:document.getElementById('billing').value,date:document.getElementById('date').value,saleBy:document.getElementById('saleBy').value,billNo:document.getElementById('billNo').value,brand:document.getElementById('brand').value,partyCode:document.getElementById('partyCode').value,partyName:document.getElementById('partyName').value,partyAddr:document.getElementById('partyAddr').value,pType:document.getElementById('pType').value,pSub:document.getElementById('pSub').value,pFull:document.getElementById('pFull').value,pCode:document.getElementById('pCode').value,mrp:mrp,qType:document.getElementById('qType').value,qty:qty,disc:disc,total:total,customer:document.getElementById('partyName').value,product:document.getElementById('pFull').value,price:mrp};
+return{billing:document.getElementById('billing').value,date:document.getElementById('date').value,saleBy:document.getElementById('saleBy').value,billNo:document.getElementById('billNo').value,brand:document.getElementById('brand').value,partyCode:document.getElementById('partyCode').value,partyName:document.getElementById('partyName').value,partyAddr:document.getElementById('partyAddr').value,pType:document.getElementById('pType').value,pSub:document.getElementById('pSub').value,pFull:document.getElementById('pFull').value,pCode:document.getElementById('pCode').value,mrp:mrp,qType:document.getElementById('qType').value,qty:qty,freeQty:freeQty,totalQty:qty+freeQty,disc:disc,total:total,customer:document.getElementById('partyName').value,product:document.getElementById('pFull').value,price:mrp};
 }
-function preview(){let d=getData();let b=document.getElementById('previewBox');b.style.display='block';b.innerHTML='<b>Bill No:</b> '+d.billNo+' | <b>Party:</b> '+d.partyName+' | <b>Product:</b> '+d.pFull+' | <b>Qty:</b> '+d.qty+' '+d.qType+' | <b>MRP:</b> '+d.mrp+' | <b>Discount:</b> '+d.disc+'% | <b>Total: Rs. '+d.total.toFixed(2)+'</b>';}
-function cancelForm(){document.querySelectorAll('input').forEach(e=>{if(e.type!=='date')e.value=''});document.getElementById('previewBox').style.display='none';}
+function preview(){let d=getData();let b=document.getElementById('previewBox');b.style.display='block';b.innerHTML='<b>Bill No:</b> '+d.billNo+' | <b>Party:</b> '+d.partyName+' | <b>Product:</b> '+d.pFull+' | <b>Billed Qty:</b> '+d.qty+' '+d.qType+' | <b>Free Qty:</b> '+d.freeQty+' (Free) | <b>Total Qty:</b> '+d.totalQty+' | <b>MRP:</b> '+d.mrp+' | <b>Discount:</b> '+d.disc+'% | <b>Total: Rs. '+d.total.toFixed(2)+'</b>';}
+function cancelForm(){document.querySelectorAll('input').forEach(e=>{if(e.type!=='date')e.value=''});document.getElementById('partyAddr').value='';document.getElementById('pFull').value='';document.getElementById('freeQty').value=0;document.getElementById('previewBox').style.display='none';}
 function addProduct(){preview();document.getElementById('msg').innerText='Product Add ho gaya, ab Submit dabao';}
 function submitForm(){
 let d=getData();
