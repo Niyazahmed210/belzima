@@ -26,10 +26,10 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <div class="row"><label>Sale By</label><input list="saleByList" id="saleBy" placeholder="Sale By - Type karo"><datalist id="saleByList"></datalist></div>
 <div class="row"><label>Bill No.</label><input id="billNo" placeholder="Bill No. - Auto ayega"></div>
 <div class="row"><label>Brand Name</label><input list="brandList" id="brand" placeholder="Brand - Type karo"><datalist id="brandList"></datalist></div>
-<div class="row"><label>Party Code</label><input id="partyCode" placeholder="Party Code"></div>
+<div class="row"><label>Party Code</label><input list="partyList" id="partyCode" placeholder="Party Code - Type karo"><datalist id="partyList"></datalist></div>
 </div>
 <div class="col">
-<div class="row"><label>Party Name</label><input id="partyName" placeholder="Party Name"></div>
+<div class="row"><label>Party Name</label><input list="partyNameList" id="partyName" placeholder="Party Name - Type karo, Area dikhega"><datalist id="partyNameList"></datalist></div>
 <div class="row"><label>Party Address</label><input id="partyAddr" placeholder="Party Address"></div>
 <div class="row"><label>Product Type</label><input id="pType" placeholder="e.g. Jhumka"></div>
 <div class="row"><label>Product Sub Type</label><input id="pSub" placeholder="Sub Type"></div>
@@ -78,7 +78,7 @@ function autoBillNo(){
 }
 function gotBillNo(d){ if(d && d.nextBill) document.getElementById('billNo').value=d.nextBill; }
 
-// ===== BRAND LIST - Product_Details se =====
+// ===== BRAND LIST =====
 function loadBrands(){
   var sc=document.createElement('script');
   sc.src=SHEET_URL+"?action=brands&callback=gotBrands&_="+Date.now();
@@ -93,6 +93,58 @@ function gotBrands(d){
   });
 }
 loadBrands();
+
+// ===== PARTY - DONO TARAF SE AUTO =====
+let ALL_PARTIES=[];
+function loadParties(){
+  var sc=document.createElement('script');
+  sc.src=SHEET_URL+"?action=parties&callback=gotParties&_="+Date.now();
+  document.body.appendChild(sc);
+}
+function gotParties(d){
+  if(!d || !d.parties) return;
+  ALL_PARTIES=d.parties;
+  var codeList=document.getElementById('partyList');
+  var nameList=document.getElementById('partyNameList');
+  codeList.innerHTML=""; nameList.innerHTML="";
+  ALL_PARTIES.forEach(function(p){
+    var o1=document.createElement('option'); o1.value=p.code; codeList.appendChild(o1);
+    var o2=document.createElement('option');
+    o2.value=p.name+" - "+p.area+" - "+p.code;
+    nameList.appendChild(o2);
+  });
+}
+loadParties();
+document.getElementById('partyCode').addEventListener('change', fillByCode);
+document.getElementById('partyCode').addEventListener('input', fillByCode);
+function fillByCode(){
+  var code=document.getElementById('partyCode').value.trim().toLowerCase();
+  if(!code) return;
+  var found=ALL_PARTIES.find(function(p){ return p.code.toLowerCase()==code; });
+  if(found){
+    document.getElementById('partyName').value=found.name+" - "+found.area+" - "+found.code;
+    document.getElementById('partyAddr').value=found.addr;
+  }
+}
+document.getElementById('partyName').addEventListener('change', fillByName);
+document.getElementById('partyName').addEventListener('input', fillByName);
+function fillByName(){
+  var val=document.getElementById('partyName').value;
+  if(!val) return;
+  var parts=val.split(" - ");
+  var code=parts[parts.length-1].trim().toLowerCase();
+  var found=ALL_PARTIES.find(function(p){ return p.code.toLowerCase()==code; });
+  if(found){
+    document.getElementById('partyCode').value=found.code;
+    document.getElementById('partyAddr').value=found.addr;
+    return;
+  }
+  var found2=ALL_PARTIES.find(function(p){ return p.name.toLowerCase()==val.trim().toLowerCase(); });
+  if(found2){
+    document.getElementById('partyCode').value=found2.code;
+    document.getElementById('partyAddr').value=found2.addr;
+  }
+}
 
 function getData(){
 let mrp=Number(document.getElementById('mrp').value||0);
