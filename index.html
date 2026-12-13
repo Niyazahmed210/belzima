@@ -36,8 +36,8 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <div class="col">
 <div class="row"><label>Party Name</label><input list="partyNameList" id="partyName" placeholder="Party Name - Area dikhega"><datalist id="partyNameList"></datalist></div>
 <div class="row top"><label>Party Address</label><textarea id="partyAddr" placeholder="Party Address - Pura dikhega"></textarea></div>
-<div class="row"><label>Product Type</label><input list="pTypeList" id="pType" placeholder="e.g. Jhumka"><datalist id="pTypeList"></datalist></div>
-<div class="row"><label>Product Sub Type</label><input list="pSubList" id="pSub" placeholder="Sub Type"><datalist id="pSubList"></datalist></div>
+<div class="row"><label>Product Type</label><input list="pTypeList" id="pType" placeholder="Product Type - Unique"><datalist id="pTypeList"></datalist></div>
+<div class="row"><label>Product Sub Type</label><input list="pSubList" id="pSub" placeholder="Sub Type - Unique"><datalist id="pSubList"></datalist></div>
 <div class="row"><label>Product Full Name</label><input list="productNameList" id="pFull" placeholder="Product Name / MRP se Search karo"><datalist id="productNameList"></datalist></div>
 <div class="row"><label>Product Code</label><input list="productCodeList" id="pCode" placeholder="Product Code - Type karo"><datalist id="productCodeList"></datalist></div>
 </div>
@@ -133,7 +133,7 @@ function fillByName(){
   if(found){ document.getElementById('partyCode').value=found.code; document.getElementById('partyAddr').value=found.addr; }
 }
 
-// ===== PRODUCT - A-Z + MRP + Brand Filter =====
+// ===== PRODUCT - A-Z + MRP + Unique Type/Sub =====
 let ALL_PRODUCTS=[];
 let FILTERED_PRODUCTS=[];
 function loadProducts(){
@@ -145,31 +145,105 @@ function gotProducts(d){
   if(!d || !d.products) return;
   ALL_PRODUCTS=d.products;
   buildProductLists(ALL_PRODUCTS);
+  loadTypesFromServer();
+  loadSubsFromServer();
 }
 function buildProductLists(list){
   FILTERED_PRODUCTS=list;
   var codeList=document.getElementById('productCodeList');
   var nameList=document.getElementById('productNameList');
-  var typeList=document.getElementById('pTypeList');
-  var subList=document.getElementById('pSubList');
-  codeList.innerHTML=""; nameList.innerHTML=""; typeList.innerHTML=""; subList.innerHTML="";
-  var seenType={}, seenSub={};
+  codeList.innerHTML=""; nameList.innerHTML="";
   list.forEach(function(p){
     var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
     var o2=document.createElement('option'); o2.value=p.desc; o2.label="Rs."+p.mrp+" - "+p.code+" - "+p.type; nameList.appendChild(o2);
-    if(p.type && !seenType[p.type]){ seenType[p.type]=1; var ot=document.createElement('option'); ot.value=p.type; typeList.appendChild(ot); }
-    if(p.sub && !seenSub[p.sub]){ seenSub[p.sub]=1; var os=document.createElement('option'); os.value=p.sub; subList.appendChild(os); }
   });
+  // Type / Sub - Local se bhi Unique + A-Z, taaki Server slow ho to bhi kaam chale
+  buildTypeSubLocal(list);
+}
+function buildTypeSubLocal(list){
+  var typeList=document.getElementById('pTypeList');
+  var subList=document.getElementById('pSubList');
+  var seenType={}, seenSub={}, types=[], subs=[];
+  list.forEach(function(p){
+    if(p.type){ var k=p.type.trim().toLowerCase(); if(!seenType[k]){ seenType[k]=1; types.push(p.type.trim()); } }
+    if(p.sub){ var k2=p.sub.trim().toLowerCase(); if(!seenSub[k2]){ seenSub[k2]=1; subs.push(p.sub.trim()); } }
+  });
+  types.sort(function(a,b){ return a.toLowerCase().localeCompare(b.toLowerCase()); });
+  subs.sort(function(a,b){ return a.toLowerCase().localeCompare(b.toLowerCase()); });
+  typeList.innerHTML=""; subList.innerHTML="";
+  types.forEach(function(t){ var o=document.createElement('option'); o.value=t; typeList.appendChild(o); });
+  subs.forEach(function(s){ var o=document.createElement('option'); o.value=s; subList.appendChild(o); });
 }
 loadProducts();
+
+// Type / Sub - Server se Unique - Apps Script wale 1F / 1G se
+function loadTypesFromServer(){
+  var brand=document.getElementById('brand').value||"";
+  var sc=document.createElement('script');
+  sc.src=SHEET_URL+"?action=productTypes&brand="+encodeURIComponent(brand)+"&callback=gotTypes&_="+Date.now();
+  document.body.appendChild(sc);
+}
+function gotTypes(d){
+  if(!d || !d.types) return;
+  var typeList=document.getElementById('pTypeList');
+  typeList.innerHTML="";
+  d.types.forEach(function(t){ var o=document.createElement('option'); o.value=t; typeList.appendChild(o); });
+}
+function loadSubsFromServer(){
+  var brand=document.getElementById('brand').value||"";
+  var type=document.getElementById('pType').value||"";
+  var sc=document.createElement('script');
+  sc.src=SHEET_URL+"?action=productSubs&brand="+encodeURIComponent(brand)+"&type="+encodeURIComponent(type)+"&callback=gotSubs&_="+Date.now();
+  document.body.appendChild(sc);
+}
+function gotSubs(d){
+  if(!d || !d.subs) return;
+  var subList=document.getElementById('pSubList');
+  subList.innerHTML="";
+  d.subs.forEach(function(s){ var o=document.createElement('option'); o.value=s; subList.appendChild(o); });
+}
 document.getElementById('brand').addEventListener('change', filterByBrand);
 document.getElementById('brand').addEventListener('input', filterByBrand);
 function filterByBrand(){
   var b=document.getElementById('brand').value.trim().toLowerCase();
-  if(!b){ buildProductLists(ALL_PRODUCTS); return; }
+  if(!b){ buildProductLists(ALL_PRODUCTS); loadTypesFromServer(); loadSubsFromServer(); return; }
   var f=ALL_PRODUCTS.filter(function(p){ return p.brand.toLowerCase()==b; });
-  if(f.length>0) buildProductLists(f);
-  else buildProductLists(ALL_PRODUCTS);
+  if(f.length>0) buildProductLists(f); else buildProductLists(ALL_PRODUCTS);
+  loadTypesFromServer(); loadSubsFromServer();
+}
+document.getElementById('pType').addEventListener('change', filterByType);
+document.getElementById('pType').addEventListener('input', filterByType);
+function filterByType(){
+  var t=document.getElementById('pType').value.trim().toLowerCase();
+  loadSubsFromServer();
+  if(!t) return;
+  var f=ALL_PRODUCTS.filter(function(p){ return p.type.toLowerCase()==t; });
+  if(f.length>0){
+    // Product Code / Name ko usi Type ka kar do, Type/Sub wali List mat bigado
+    var codeList=document.getElementById('productCodeList');
+    var nameList=document.getElementById('productNameList');
+    codeList.innerHTML=""; nameList.innerHTML="";
+    f.forEach(function(p){
+      var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
+      var o2=document.createElement('option'); o2.value=p.desc; o2.label="Rs."+p.mrp+" - "+p.code; nameList.appendChild(o2);
+    });
+  }
+}
+document.getElementById('pSub').addEventListener('change', filterBySub);
+document.getElementById('pSub').addEventListener('input', filterBySub);
+function filterBySub(){
+  var s=document.getElementById('pSub').value.trim().toLowerCase();
+  if(!s) return;
+  var f=ALL_PRODUCTS.filter(function(p){ return p.sub.toLowerCase()==s; });
+  if(f.length>0){
+    var codeList=document.getElementById('productCodeList');
+    var nameList=document.getElementById('productNameList');
+    codeList.innerHTML=""; nameList.innerHTML="";
+    f.forEach(function(p){
+      var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
+      var o2=document.createElement('option'); o2.value=p.desc; o2.label="Rs."+p.mrp+" - "+p.code; nameList.appendChild(o2);
+    });
+  }
 }
 document.getElementById('pCode').addEventListener('change', fillByPCode);
 document.getElementById('pCode').addEventListener('input', fillByPCode);
@@ -187,7 +261,6 @@ function fillByPName(){
   var low=val.toLowerCase();
   var found=ALL_PRODUCTS.find(function(p){ return p.desc.toLowerCase()==low; });
   if(found){ fillProduct(found); return; }
-  // MRP se Search - 190 likha to pehla 190 wala
   if(/^\d+$/.test(val)){
     var byMrp=ALL_PRODUCTS.find(function(p){ return String(p.mrp)==val; });
     if(byMrp) fillProduct(byMrp);
