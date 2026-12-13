@@ -4,26 +4,29 @@
 <title>F N Enterprises - BELZIMA</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
+*{box-sizing:border-box}
 body{font-family:Arial;background:#e8e8e8;margin:0;padding:10px}
-h1{text-align:center;font-style:italic;text-decoration:underline;margin:5px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:1100px;margin:auto}
+h1{text-align:center;font-style:italic;text-decoration:underline;margin:5px 5px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:1150px;margin:auto;align-items:stretch}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
-.col{background:#d9d9d9;padding:12px;border:1px solid #999}
-.row{display:flex;align-items:center;margin-bottom:10px;gap:8px}
-.row.top{align-items:flex-start}
-label{background:#000;color:#fff;padding:10px;width:130px;font-size:13px;font-weight:bold;text-align:center;border-radius:2px}
-input,select,textarea{flex:1;padding:11px;border:1px solid #000;font-size:14px;font-family:Arial}
-textarea{resize:vertical;min-height:64px}
-.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1100px;margin:15px auto}
+.col{background:#d9d9d9;padding:14px;border:1px solid #999;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:stretch;height:52px;gap:8px;flex:none}
+.row.top{align-items:stretch}
+label{background:#000;color:#fff;display:flex;align-items:center;justify-content:center;width:132px;flex:none;font-size:13px;font-weight:bold;text-align:center;border-radius:2px;padding:0 6px}
+input,select,textarea{flex:1;min-width:0;padding:10px;border:1px solid #000;font-size:14px;font-family:Arial;background:#fff;height:100%}
+textarea{resize:none;overflow-y:auto;line-height:1.4}
+textarea:focus{height:90px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1150px;margin:15px auto}
 button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
 #msg{text-align:center;color:green;font-weight:bold}
+#previewBox{max-width:1150px;margin:auto;background:#fff;padding:15px;display:none}
 </style>
 </head>
 <body>
 <h1>F N Enterprises</h1>
 <div class="grid">
 <div class="col">
-<div class="row"><label>Billing Types</label><input list="billingList" id="billing" placeholder="Type karo - GST Invoice / IGST Invoice..."><datalist id="billingList"><option value="GST Invoice"><option value="IGST Invoice"><option value="Credit Note - GST"><option value="Credit Note - IGST"><option value="Debit Note - GST"><option value="Debit Note - IGST"><option value="Estimate Bill"></datalist></div>
+<div class="row"><label>Billing Types</label><input list="billingList" id="billing" placeholder="GST Invoice / IGST Invoice..."><datalist id="billingList"><option value="GST Invoice"><option value="IGST Invoice"><option value="Credit Note - GST"><option value="Credit Note - IGST"><option value="Debit Note - GST"><option value="Debit Note - IGST"><option value="Estimate Bill"></datalist></div>
 <div class="row"><label>Date</label><input id="date" type="date"></div>
 <div class="row"><label>Sale By</label><input list="saleByList" id="saleBy" placeholder="Sale By - Type karo"><datalist id="saleByList"></datalist></div>
 <div class="row"><label>Bill No.</label><input id="billNo" placeholder="Bill No. - Auto ayega"></div>
@@ -31,18 +34,18 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <div class="row"><label>Party Code</label><input list="partyList" id="partyCode" placeholder="Party Code - Type karo"><datalist id="partyList"></datalist></div>
 </div>
 <div class="col">
-<div class="row"><label>Party Name</label><input list="partyNameList" id="partyName" placeholder="Party Name - Type karo, Area dikhega"><datalist id="partyNameList"></datalist></div>
-<div class="row top"><label>Party Address</label><textarea id="partyAddr" rows="3" placeholder="Party Address - Pura dikhega"></textarea></div>
+<div class="row"><label>Party Name</label><input list="partyNameList" id="partyName" placeholder="Party Name - Area dikhega"><datalist id="partyNameList"></datalist></div>
+<div class="row top"><label>Party Address</label><textarea id="partyAddr" placeholder="Party Address - Pura dikhega"></textarea></div>
 <div class="row"><label>Product Type</label><input id="pType" placeholder="e.g. Jhumka"></div>
 <div class="row"><label>Product Sub Type</label><input id="pSub" placeholder="Sub Type"></div>
-<div class="row top"><label>Product Full Name</label><textarea id="pFull" rows="2" placeholder="Product Full Name"></textarea></div>
+<div class="row top"><label>Product Full Name</label><textarea id="pFull" placeholder="Product Full Name"></textarea></div>
 <div class="row"><label>Product Code</label><input id="pCode" placeholder="Product Code"></div>
 </div>
 <div class="col">
 <div class="row"><label>Product MRP</label><input id="mrp" type="number" placeholder="MRP"></div>
 <div class="row"><label>Quantity Types</label><select id="qType"><option>Pcs</option><option>Box</option><option>Dozen</option><option>Set</option></select></div>
 <div class="row"><label>Billed Qty</label><input id="qty" type="number" value="1"></div>
-<div class="row"><label>Free Qty</label><input id="freeQty" type="number" value="0" placeholder="Free Qty - Paisa nahi lagega"></div>
+<div class="row"><label>Free Qty</label><input id="freeQty" type="number" value="0" placeholder="Free - Paisa nahi"></div>
 <div class="row"><label>Discount %</label><input id="disc" type="number" value="0" placeholder="Discount %"></div>
 <div class="row"><label>Total Qty</label><input id="totalQty" readonly placeholder="Billed + Free"></div>
 </div>
@@ -55,7 +58,7 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <button onclick="submitForm()">Update Product</button>
 </div>
 <p id="msg"></p>
-<div id="previewBox" style="max-width:1100px;margin:auto;background:#fff;padding:15px;display:none"></div>
+<div id="previewBox"></div>
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
 document.getElementById('date').valueAsDate=new Date();
