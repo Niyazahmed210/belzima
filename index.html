@@ -89,6 +89,7 @@ function loadBrands(){
 }
 function gotBrands(d){
   if(!d || !d.brands) return;
+  d.brands.sort(function(a,b){ return a.toLowerCase().localeCompare(b.toLowerCase()); });
   var list=document.getElementById('brandList');
   list.innerHTML="";
   d.brands.forEach(function(b){ var o=document.createElement('option'); o.value=b; list.appendChild(o); });
@@ -103,6 +104,8 @@ function loadParties(){
 function gotParties(d){
   if(!d || !d.parties) return;
   ALL_PARTIES=d.parties;
+  // A-Z SORT - YAHI NAYA HAI BHAI
+  ALL_PARTIES.sort(function(a,b){ return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
   var codeList=document.getElementById('partyList');
   var nameList=document.getElementById('partyNameList');
   codeList.innerHTML=""; nameList.innerHTML="";
