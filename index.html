@@ -25,7 +25,7 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <div class="row"><label>Date</label><input id="date" type="date"></div>
 <div class="row"><label>Sale By</label><input list="saleByList" id="saleBy" placeholder="Sale By - Type karo"><datalist id="saleByList"></datalist></div>
 <div class="row"><label>Bill No.</label><input id="billNo" placeholder="Bill No. - Auto ayega"></div>
-<div class="row"><label>Brand Name</label><input id="brand" placeholder="BELZIMA"></div>
+<div class="row"><label>Brand Name</label><input list="brandList" id="brand" placeholder="Brand - Type karo"><datalist id="brandList"></datalist></div>
 <div class="row"><label>Party Code</label><input id="partyCode" placeholder="Party Code"></div>
 </div>
 <div class="col">
@@ -74,8 +74,25 @@ function autoBillNo(){
   var sc=document.createElement('script');
   sc.src=SHEET_URL+"?action=nextBill&billing="+encodeURIComponent(billing)+"&date="+encodeURIComponent(date)+"&callback=gotBillNo&_="+Date.now();
   document.body.appendChild(sc);
+  setTimeout(function(){ if(document.getElementById('billNo').value=="Loading..."){ document.getElementById('billNo').value=""; document.getElementById('billNo').placeholder="Bill No. khud likho"; } },8000);
 }
 function gotBillNo(d){ if(d && d.nextBill) document.getElementById('billNo').value=d.nextBill; }
+
+// ===== BRAND LIST - Product_Details se =====
+function loadBrands(){
+  var sc=document.createElement('script');
+  sc.src=SHEET_URL+"?action=brands&callback=gotBrands&_="+Date.now();
+  document.body.appendChild(sc);
+}
+function gotBrands(d){
+  if(!d || !d.brands) return;
+  var list=document.getElementById('brandList');
+  list.innerHTML="";
+  d.brands.forEach(function(b){
+    var o=document.createElement('option'); o.value=b; list.appendChild(o);
+  });
+}
+loadBrands();
 
 function getData(){
 let mrp=Number(document.getElementById('mrp').value||0);
