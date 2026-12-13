@@ -20,6 +20,15 @@ textarea:focus{height:90px}
 button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
 #msg{text-align:center;color:green;font-weight:bold}
 #previewBox{max-width:1150px;margin:auto;background:#fff;padding:15px;display:none}
+/* TABLE - Excel jaisi */
+#tableBox{max-width:1150px;margin:15px auto;background:#fff;padding:10px;display:none;overflow-x:auto}
+#tableBox h3{text-align:center;margin:5px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+th{background:#000;color:#fff;padding:8px 6px;border:1px solid #999;text-align:center}
+td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
+tr:nth-child(even) td{background:#f2f2f2}
+.delBtn{background:#e74c3c;padding:5px 10px;font-size:12px;border-radius:5px}
+#grandTotal{text-align:right;font-weight:bold;margin-top:10px;font-size:15px}
 </style>
 </head>
 <body>
@@ -37,8 +46,8 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <div class="col">
 <div class="row"><label>Party Name</label><input list="partyNameList" id="partyName" placeholder="Party Name - Area dikhega" autocomplete="off"><datalist id="partyNameList"></datalist></div>
 <div class="row top"><label>Party Address</label><textarea id="partyAddr" placeholder="Party Address - Pura dikhega" autocomplete="off"></textarea></div>
-<div class="row"><label>Product Type</label><input list="pTypeList" id="pType" placeholder="Product Type - dim likho" autocomplete="off"><datalist id="pTypeList"></datalist></div>
-<div class="row"><label>Product Sub Type</label><input list="pSubList" id="pSub" placeholder="Sub Type - Unique" autocomplete="off"><datalist id="pSubList"></datalist></div>
+<div class="row"><label>Product Type</label><input list="pTypeList" id="pType" placeholder="Product Type" autocomplete="off"><datalist id="pTypeList"></datalist></div>
+<div class="row"><label>Product Sub Type</label><input list="pSubList" id="pSub" placeholder="Sub Type" autocomplete="off"><datalist id="pSubList"></datalist></div>
 <div class="row"><label>Product Full Name</label><input list="productNameList" id="pFull" placeholder="Product Name / MRP se Search karo" autocomplete="off"><datalist id="productNameList"></datalist></div>
 <div class="row"><label>Product Code</label><input list="productCodeList" id="pCode" placeholder="Product Code - Type karo" autocomplete="off"><datalist id="productCodeList"></datalist></div>
 </div>
@@ -60,6 +69,19 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 </div>
 <p id="msg"></p>
 <div id="previewBox"></div>
+
+<!-- TABLE - Add Product karne pe yahan aayega -->
+<div id="tableBox">
+<h3>Bill Details - Product List</h3>
+<table>
+<thead>
+<tr><th>S.No</th><th>Bill Type</th><th>Date</th><th>Sale By</th><th>Bill No.</th><th>Party Code</th><th>Product Code</th><th>Product Name</th><th>Billed Qty</th><th>Free Qty</th><th>Discount %</th><th>Total</th><th>Delete</th></tr>
+</thead>
+<tbody id="productTableBody"></tbody>
+</table>
+<div id="grandTotal"></div>
+</div>
+
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
 document.getElementById('date').valueAsDate=new Date();
@@ -249,13 +271,56 @@ let disc=Number(document.getElementById('disc').value||0);
 let total=mrp*qty*(1-disc/100);
 return{billing:document.getElementById('billing').value,date:document.getElementById('date').value,saleBy:document.getElementById('saleBy').value,billNo:document.getElementById('billNo').value,brand:document.getElementById('brand').value,partyCode:document.getElementById('partyCode').value,partyName:document.getElementById('partyName').value,partyAddr:document.getElementById('partyAddr').value,pType:document.getElementById('pType').value,pSub:document.getElementById('pSub').value,pFull:document.getElementById('pFull').value,pCode:document.getElementById('pCode').value,mrp:mrp,qType:document.getElementById('qType').value,qty:qty,freeQty:freeQty,totalQty:qty+freeQty,disc:disc,total:total,customer:document.getElementById('partyName').value,product:document.getElementById('pFull').value,price:mrp};
 }
+
+// ===== TABLE WALA - NAYA HAI BHAI =====
+let ADDED_PRODUCTS=[];
+function addProduct(){
+  let d=getData();
+  if(!d.pCode || !d.pFull){ document.getElementById('msg').innerText='Pehle Product Code / Name chuno!'; return; }
+  ADDED_PRODUCTS.push(d);
+  renderTable();
+  document.getElementById('msg').innerText='Product Add ho gaya - S.No ' + ADDED_PRODUCTS.length;
+  // Sirf Product wale saaf karo - Bill / Party mat chhedo
+  document.getElementById('pType').value='';
+  document.getElementById('pSub').value='';
+  document.getElementById('pFull').value='';
+  document.getElementById('pCode').value='';
+  document.getElementById('mrp').value='';
+  document.getElementById('qty').value=1;
+  document.getElementById('freeQty').value=0;
+  document.getElementById('disc').value=0;
+  document.getElementById('totalQty').value=1;
+  document.getElementById('pType').focus();
+}
+function renderTable(){
+  if(ADDED_PRODUCTS.length==0){ document.getElementById('tableBox').style.display='none'; return; }
+  document.getElementById('tableBox').style.display='block';
+  var tbody=document.getElementById('productTableBody');
+  tbody.innerHTML="";
+  var grand=0;
+  ADDED_PRODUCTS.forEach(function(d,i){
+    grand+=d.total;
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+(i+1)+'</td><td>'+d.billing+'</td><td>'+d.date+'</td><td>'+d.saleBy+'</td><td>'+d.billNo+'</td><td>'+d.partyCode+'</td><td>'+d.pCode+'</td><td style="text-align:left">'+d.pFull+'</td><td>'+d.qty+'</td><td>'+d.freeQty+'</td><td>'+d.disc+'%</td><td>Rs. '+d.total.toFixed(2)+'</td><td><button class="delBtn" onclick="deleteRow('+i+')">X</button></td>';
+    tbody.appendChild(tr);
+  });
+  document.getElementById('grandTotal').innerText='Grand Total: Rs. '+grand.toFixed(2);
+}
+function deleteRow(i){ ADDED_PRODUCTS.splice(i,1); renderTable(); }
 function preview(){let d=getData();let b=document.getElementById('previewBox');b.style.display='block';b.innerHTML='<b>Bill No:</b> '+d.billNo+' | <b>Party:</b> '+d.partyName+' | <b>Product:</b> '+d.pFull+' | <b>Billed Qty:</b> '+d.qty+' '+d.qType+' | <b>Free Qty:</b> '+d.freeQty+' (Free) | <b>Total Qty:</b> '+d.totalQty+' | <b>MRP:</b> '+d.mrp+' | <b>Discount:</b> '+d.disc+'% | <b>Total: Rs. '+d.total.toFixed(2)+'</b>';}
-function cancelForm(){document.querySelectorAll('input').forEach(e=>{if(e.type!=='date')e.value=''});document.getElementById('partyAddr').value='';document.getElementById('pFull').value='';document.getElementById('freeQty').value=0;document.getElementById('previewBox').style.display='none';}
-function addProduct(){preview();document.getElementById('msg').innerText='Product Add ho gaya, ab Submit dabao';}
+function cancelForm(){
+  document.querySelectorAll('input').forEach(e=>{if(e.type!=='date')e.value=''});
+  document.getElementById('partyAddr').value='';document.getElementById('pFull').value='';document.getElementById('freeQty').value=0;document.getElementById('previewBox').style.display='none';
+  ADDED_PRODUCTS=[]; renderTable();
+}
 function submitForm(){
-let d=getData();
-document.getElementById('msg').innerText='Sheet me save ho raha hai...';
-fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(()=>{document.getElementById('msg').innerText='✅ Google Sheet me Save ho gaya! Bill No: '+d.billNo;}).catch(()=>{document.getElementById('msg').innerText='❌ Sheet me nahi gaya, fir se try karo';});
+  // Agar Table me Product hai to saare jayenge, nahi to jo abhi Box me hai wo jayega
+  let list = ADDED_PRODUCTS.length>0 ? ADDED_PRODUCTS : [getData()];
+  document.getElementById('msg').innerText='Sheet me save ho raha hai... '+list.length+' product...';
+  let promises = list.map(function(d){
+    return fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)});
+  });
+  Promise.all(promises).then(()=>{document.getElementById('msg').innerText='✅ Google Sheet me Save ho gaya! Bill No: '+list[0].billNo+' - '+list.length+' Product!';}).catch(()=>{document.getElementById('msg').innerText='❌ Sheet me nahi gaya, fir se try karo';});
 }
 </script>
 </body>
