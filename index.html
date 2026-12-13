@@ -24,7 +24,7 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <div class="row"><label>Billing Types</label><input list="billingList" id="billing" placeholder="Type karo - GST Invoice / IGST Invoice..."><datalist id="billingList"><option value="GST Invoice"><option value="IGST Invoice"><option value="Credit Note - GST"><option value="Credit Note - IGST"><option value="Debit Note - GST"><option value="Debit Note - IGST"><option value="Estimate Bill"></datalist></div>
 <div class="row"><label>Date</label><input id="date" type="date"></div>
 <div class="row"><label>Sale By</label><input list="saleByList" id="saleBy" placeholder="Sale By - Type karo"><datalist id="saleByList"></datalist></div>
-<div class="row"><label>Bill No.</label><input id="billNo" placeholder="Bill No."></div>
+<div class="row"><label>Bill No.</label><input id="billNo" placeholder="Bill No. - Auto ayega"></div>
 <div class="row"><label>Brand Name</label><input id="brand" placeholder="BELZIMA"></div>
 <div class="row"><label>Party Code</label><input id="partyCode" placeholder="Party Code"></div>
 </div>
@@ -58,12 +58,25 @@ document.getElementById('date').valueAsDate=new Date();
 let loaded=false;
 function showNames(names){let list=document.getElementById('saleByList');list.innerHTML="";names.forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});loaded=true;}
 function loadEmployees(d){if(d && d.employees) showNames(d.employees);}
-// 1. JSONP try karo
 var s=document.createElement('script');s.src=SHEET_URL+"?callback=loadEmployees&_="+Date.now();document.body.appendChild(s);
-// 2. Fetch bhi try karo
 fetch(SHEET_URL+"?t="+Date.now()).then(r=>r.json()).then(d=>{if(!loaded && d.employees) showNames(d.employees);}).catch(()=>{});
-// 3. Agar 3 second me kuch na aaye to ye 7 naam dikha do - kabhi khali nahi rahega!
 setTimeout(()=>{if(!loaded) showNames(["Fazi","Ankit","Saurabh","Niyaz","Sheebu","Sharvan Ji","Asma"]);},3000);
+
+// ===== AUTO BILL NO. =====
+document.getElementById('billing').addEventListener('change', autoBillNo);
+document.getElementById('billing').addEventListener('input', autoBillNo);
+document.getElementById('date').addEventListener('change', autoBillNo);
+function autoBillNo(){
+  var billing=document.getElementById('billing').value;
+  var date=document.getElementById('date').value;
+  if(!billing) return;
+  document.getElementById('billNo').value="Loading...";
+  var sc=document.createElement('script');
+  sc.src=SHEET_URL+"?action=nextBill&billing="+encodeURIComponent(billing)+"&date="+encodeURIComponent(date)+"&callback=gotBillNo&_="+Date.now();
+  document.body.appendChild(sc);
+}
+function gotBillNo(d){ if(d && d.nextBill) document.getElementById('billNo').value=d.nextBill; }
+
 function getData(){
 let mrp=Number(document.getElementById('mrp').value||0);
 let qty=Number(document.getElementById('qty').value||1);
