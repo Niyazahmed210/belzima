@@ -23,30 +23,31 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 </style>
 </head>
 <body>
+<div style="display:none"><input type="text" name="fake-name"><input type="text" name="fake-address"></div>
 <h1>F N Enterprises</h1>
 <div class="grid">
 <div class="col">
-<div class="row"><label>Billing Types</label><input list="billingList" id="billing" placeholder="GST Invoice / IGST Invoice..."><datalist id="billingList"><option value="GST Invoice"><option value="IGST Invoice"><option value="Credit Note - GST"><option value="Credit Note - IGST"><option value="Debit Note - GST"><option value="Debit Note - IGST"><option value="Estimate Bill"></datalist></div>
-<div class="row"><label>Date</label><input id="date" type="date"></div>
-<div class="row"><label>Sale By</label><input list="saleByList" id="saleBy" placeholder="Sale By - Type karo"><datalist id="saleByList"></datalist></div>
-<div class="row"><label>Bill No.</label><input id="billNo" placeholder="Bill No. - Auto ayega"></div>
-<div class="row"><label>Brand Name</label><input list="brandList" id="brand" placeholder="Brand - Type karo"><datalist id="brandList"></datalist></div>
-<div class="row"><label>Party Code</label><input list="partyList" id="partyCode" placeholder="Party Code - Type karo"><datalist id="partyList"></datalist></div>
+<div class="row"><label>Billing Types</label><input list="billingList" id="billing" placeholder="GST Invoice / IGST Invoice..." autocomplete="off"><datalist id="billingList"><option value="GST Invoice"><option value="IGST Invoice"><option value="Credit Note - GST"><option value="Credit Note - IGST"><option value="Debit Note - GST"><option value="Debit Note - IGST"><option value="Estimate Bill"></datalist></div>
+<div class="row"><label>Date</label><input id="date" type="date" autocomplete="off"></div>
+<div class="row"><label>Sale By</label><input list="saleByList" id="saleBy" placeholder="Sale By - Type karo" autocomplete="off"><datalist id="saleByList"></datalist></div>
+<div class="row"><label>Bill No.</label><input id="billNo" placeholder="Bill No. - Auto ayega" autocomplete="off"></div>
+<div class="row"><label>Brand Name</label><input list="brandList" id="brand" placeholder="Brand - Type karo" autocomplete="off"><datalist id="brandList"></datalist></div>
+<div class="row"><label>Party Code</label><input list="partyList" id="partyCode" placeholder="Party Code - Type karo" autocomplete="off"><datalist id="partyList"></datalist></div>
 </div>
 <div class="col">
-<div class="row"><label>Party Name</label><input list="partyNameList" id="partyName" placeholder="Party Name - Area dikhega"><datalist id="partyNameList"></datalist></div>
-<div class="row top"><label>Party Address</label><textarea id="partyAddr" placeholder="Party Address - Pura dikhega"></textarea></div>
-<div class="row"><label>Product Type</label><input list="pTypeList" id="pType" placeholder="Product Type - Unique"><datalist id="pTypeList"></datalist></div>
-<div class="row"><label>Product Sub Type</label><input list="pSubList" id="pSub" placeholder="Sub Type - Unique"><datalist id="pSubList"></datalist></div>
-<div class="row"><label>Product Full Name</label><input list="productNameList" id="pFull" placeholder="Product Name / MRP se Search karo"><datalist id="productNameList"></datalist></div>
-<div class="row"><label>Product Code</label><input list="productCodeList" id="pCode" placeholder="Product Code - Type karo"><datalist id="productCodeList"></datalist></div>
+<div class="row"><label>Party Name</label><input list="partyNameList" id="partyName" placeholder="Party Name - Area dikhega" autocomplete="off"><datalist id="partyNameList"></datalist></div>
+<div class="row top"><label>Party Address</label><textarea id="partyAddr" placeholder="Party Address - Pura dikhega" autocomplete="off"></textarea></div>
+<div class="row"><label>Product Type</label><input list="pTypeList" id="pType" placeholder="Product Type - dim likho" autocomplete="off"><datalist id="pTypeList"></datalist></div>
+<div class="row"><label>Product Sub Type</label><input list="pSubList" id="pSub" placeholder="Sub Type - Unique" autocomplete="off"><datalist id="pSubList"></datalist></div>
+<div class="row"><label>Product Full Name</label><input list="productNameList" id="pFull" placeholder="Product Name / MRP se Search karo" autocomplete="off"><datalist id="productNameList"></datalist></div>
+<div class="row"><label>Product Code</label><input list="productCodeList" id="pCode" placeholder="Product Code - Type karo" autocomplete="off"><datalist id="productCodeList"></datalist></div>
 </div>
 <div class="col">
-<div class="row"><label>Product MRP</label><input id="mrp" type="number" placeholder="MRP"></div>
+<div class="row"><label>Product MRP</label><input id="mrp" type="number" placeholder="MRP" autocomplete="off"></div>
 <div class="row"><label>Quantity Types</label><select id="qType"><option>Pcs</option><option>Box</option><option>Dozen</option><option>Set</option></select></div>
-<div class="row"><label>Billed Qty</label><input id="qty" type="number" value="1"></div>
-<div class="row"><label>Free Qty</label><input id="freeQty" type="number" value="0" placeholder="Free - Paisa nahi"></div>
-<div class="row"><label>Discount %</label><input id="disc" type="number" value="0" placeholder="Discount %"></div>
+<div class="row"><label>Billed Qty</label><input id="qty" type="number" value="1" autocomplete="off"></div>
+<div class="row"><label>Free Qty</label><input id="freeQty" type="number" value="0" placeholder="Free - Paisa nahi" autocomplete="off"></div>
+<div class="row"><label>Discount %</label><input id="disc" type="number" value="0" placeholder="Discount %" autocomplete="off"></div>
 <div class="row"><label>Total Qty</label><input id="totalQty" readonly placeholder="Billed + Free"></div>
 </div>
 </div>
@@ -69,7 +70,6 @@ var s=document.createElement('script');s.src=SHEET_URL+"?callback=loadEmployees&
 fetch(SHEET_URL+"?t="+Date.now()).then(r=>r.json()).then(d=>{if(!loaded && d.employees) showNames(d.employees);}).catch(()=>{});
 setTimeout(()=>{if(!loaded) showNames(["Fazi","Ankit","Saurabh","Niyaz","Sheebu","Sharvan Ji","Asma"]);},3000);
 document.getElementById('billing').addEventListener('change', autoBillNo);
-document.getElementById('billing').addEventListener('input', autoBillNo);
 document.getElementById('date').addEventListener('change', autoBillNo);
 function autoBillNo(){
   var billing=document.getElementById('billing').value;
@@ -95,8 +95,6 @@ function gotBrands(d){
   d.brands.forEach(function(b){ var o=document.createElement('option'); o.value=b; list.appendChild(o); });
 }
 loadBrands();
-
-// ===== PARTY - A-Z + Label wala =====
 let ALL_PARTIES=[];
 function loadParties(){
   var sc=document.createElement('script');
@@ -117,7 +115,6 @@ function gotParties(d){
 }
 loadParties();
 document.getElementById('partyCode').addEventListener('change', fillByCode);
-document.getElementById('partyCode').addEventListener('input', fillByCode);
 function fillByCode(){
   var code=document.getElementById('partyCode').value.trim().toLowerCase();
   if(!code) return;
@@ -125,17 +122,13 @@ function fillByCode(){
   if(found){ document.getElementById('partyName').value=found.name; document.getElementById('partyAddr').value=found.addr; }
 }
 document.getElementById('partyName').addEventListener('change', fillByName);
-document.getElementById('partyName').addEventListener('input', fillByName);
 function fillByName(){
   var val=document.getElementById('partyName').value.trim().toLowerCase();
   if(!val) return;
   var found=ALL_PARTIES.find(function(p){ return p.name.toLowerCase()==val; });
   if(found){ document.getElementById('partyCode').value=found.code; document.getElementById('partyAddr').value=found.addr; }
 }
-
-// ===== PRODUCT - A-Z + MRP + Unique Type/Sub =====
 let ALL_PRODUCTS=[];
-let FILTERED_PRODUCTS=[];
 function loadProducts(){
   var sc=document.createElement('script');
   sc.src=SHEET_URL+"?action=products&callback=gotProducts&_="+Date.now();
@@ -145,20 +138,16 @@ function gotProducts(d){
   if(!d || !d.products) return;
   ALL_PRODUCTS=d.products;
   buildProductLists(ALL_PRODUCTS);
-  loadTypesFromServer();
-  loadSubsFromServer();
+  buildTypeSubLocal(ALL_PRODUCTS);
 }
 function buildProductLists(list){
-  FILTERED_PRODUCTS=list;
   var codeList=document.getElementById('productCodeList');
   var nameList=document.getElementById('productNameList');
   codeList.innerHTML=""; nameList.innerHTML="";
   list.forEach(function(p){
     var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
-    var o2=document.createElement('option'); o2.value=p.desc; o2.label="Rs."+p.mrp+" - "+p.code+" - "+p.type; nameList.appendChild(o2);
+    var o2=document.createElement('option'); o2.value=p.desc+" | Rs."+p.mrp; nameList.appendChild(o2);
   });
-  // Type / Sub - Local se bhi Unique + A-Z, taaki Server slow ho to bhi kaam chale
-  buildTypeSubLocal(list);
 }
 function buildTypeSubLocal(list){
   var typeList=document.getElementById('pTypeList');
@@ -175,78 +164,49 @@ function buildTypeSubLocal(list){
   subs.forEach(function(s){ var o=document.createElement('option'); o.value=s; subList.appendChild(o); });
 }
 loadProducts();
-
-// Type / Sub - Server se Unique - Apps Script wale 1F / 1G se
-function loadTypesFromServer(){
-  var brand=document.getElementById('brand').value||"";
-  var sc=document.createElement('script');
-  sc.src=SHEET_URL+"?action=productTypes&brand="+encodeURIComponent(brand)+"&callback=gotTypes&_="+Date.now();
-  document.body.appendChild(sc);
-}
-function gotTypes(d){
-  if(!d || !d.types) return;
-  var typeList=document.getElementById('pTypeList');
-  typeList.innerHTML="";
-  d.types.forEach(function(t){ var o=document.createElement('option'); o.value=t; typeList.appendChild(o); });
-}
-function loadSubsFromServer(){
-  var brand=document.getElementById('brand').value||"";
-  var type=document.getElementById('pType').value||"";
-  var sc=document.createElement('script');
-  sc.src=SHEET_URL+"?action=productSubs&brand="+encodeURIComponent(brand)+"&type="+encodeURIComponent(type)+"&callback=gotSubs&_="+Date.now();
-  document.body.appendChild(sc);
-}
-function gotSubs(d){
-  if(!d || !d.subs) return;
-  var subList=document.getElementById('pSubList');
-  subList.innerHTML="";
-  d.subs.forEach(function(s){ var o=document.createElement('option'); o.value=s; subList.appendChild(o); });
-}
 document.getElementById('brand').addEventListener('change', filterByBrand);
-document.getElementById('brand').addEventListener('input', filterByBrand);
 function filterByBrand(){
   var b=document.getElementById('brand').value.trim().toLowerCase();
-  if(!b){ buildProductLists(ALL_PRODUCTS); loadTypesFromServer(); loadSubsFromServer(); return; }
+  if(!b){ buildProductLists(ALL_PRODUCTS); buildTypeSubLocal(ALL_PRODUCTS); return; }
   var f=ALL_PRODUCTS.filter(function(p){ return p.brand.toLowerCase()==b; });
   if(f.length>0) buildProductLists(f); else buildProductLists(ALL_PRODUCTS);
-  loadTypesFromServer(); loadSubsFromServer();
+  buildTypeSubLocal(ALL_PRODUCTS);
 }
 document.getElementById('pType').addEventListener('change', filterByType);
-document.getElementById('pType').addEventListener('input', filterByType);
 function filterByType(){
   var t=document.getElementById('pType').value.trim().toLowerCase();
-  loadSubsFromServer();
   if(!t) return;
   var f=ALL_PRODUCTS.filter(function(p){ return p.type.toLowerCase()==t; });
-  if(f.length>0){
-    // Product Code / Name ko usi Type ka kar do, Type/Sub wali List mat bigado
-    var codeList=document.getElementById('productCodeList');
-    var nameList=document.getElementById('productNameList');
-    codeList.innerHTML=""; nameList.innerHTML="";
-    f.forEach(function(p){
-      var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
-      var o2=document.createElement('option'); o2.value=p.desc; o2.label="Rs."+p.mrp+" - "+p.code; nameList.appendChild(o2);
-    });
-  }
+  if(f.length==0) return;
+  var codeList=document.getElementById('productCodeList');
+  var nameList=document.getElementById('productNameList');
+  codeList.innerHTML=""; nameList.innerHTML="";
+  f.forEach(function(p){
+    var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
+    var o2=document.createElement('option'); o2.value=p.desc+" | Rs."+p.mrp; nameList.appendChild(o2);
+  });
+  var subList=document.getElementById('pSubList');
+  var seen={}, subs=[];
+  f.forEach(function(p){ if(p.sub){ var k=p.sub.trim().toLowerCase(); if(!seen[k]){ seen[k]=1; subs.push(p.sub.trim()); } } });
+  subs.sort(function(a,b){ return a.toLowerCase().localeCompare(b.toLowerCase()); });
+  subList.innerHTML="";
+  subs.forEach(function(s){ var o=document.createElement('option'); o.value=s; subList.appendChild(o); });
 }
 document.getElementById('pSub').addEventListener('change', filterBySub);
-document.getElementById('pSub').addEventListener('input', filterBySub);
 function filterBySub(){
   var s=document.getElementById('pSub').value.trim().toLowerCase();
   if(!s) return;
   var f=ALL_PRODUCTS.filter(function(p){ return p.sub.toLowerCase()==s; });
-  if(f.length>0){
-    var codeList=document.getElementById('productCodeList');
-    var nameList=document.getElementById('productNameList');
-    codeList.innerHTML=""; nameList.innerHTML="";
-    f.forEach(function(p){
-      var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
-      var o2=document.createElement('option'); o2.value=p.desc; o2.label="Rs."+p.mrp+" - "+p.code; nameList.appendChild(o2);
-    });
-  }
+  if(f.length==0) return;
+  var codeList=document.getElementById('productCodeList');
+  var nameList=document.getElementById('productNameList');
+  codeList.innerHTML=""; nameList.innerHTML="";
+  f.forEach(function(p){
+    var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
+    var o2=document.createElement('option'); o2.value=p.desc+" | Rs."+p.mrp; nameList.appendChild(o2);
+  });
 }
 document.getElementById('pCode').addEventListener('change', fillByPCode);
-document.getElementById('pCode').addEventListener('input', fillByPCode);
 function fillByPCode(){
   var code=document.getElementById('pCode').value.trim().toLowerCase();
   if(!code) return;
@@ -254,12 +214,11 @@ function fillByPCode(){
   if(found) fillProduct(found);
 }
 document.getElementById('pFull').addEventListener('change', fillByPName);
-document.getElementById('pFull').addEventListener('input', fillByPName);
 function fillByPName(){
-  var val=document.getElementById('pFull').value.trim();
-  if(!val) return;
-  var low=val.toLowerCase();
-  var found=ALL_PRODUCTS.find(function(p){ return p.desc.toLowerCase()==low; });
+  var raw=document.getElementById('pFull').value.trim();
+  if(!raw) return;
+  var val=raw.split("|")[0].trim().toLowerCase();
+  var found=ALL_PRODUCTS.find(function(p){ return p.desc.toLowerCase()==val; });
   if(found){ fillProduct(found); return; }
   if(/^\d+$/.test(val)){
     var byMrp=ALL_PRODUCTS.find(function(p){ return String(p.mrp)==val; });
