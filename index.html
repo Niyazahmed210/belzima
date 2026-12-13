@@ -36,10 +36,10 @@ button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius
 <div class="col">
 <div class="row"><label>Party Name</label><input list="partyNameList" id="partyName" placeholder="Party Name - Area dikhega"><datalist id="partyNameList"></datalist></div>
 <div class="row top"><label>Party Address</label><textarea id="partyAddr" placeholder="Party Address - Pura dikhega"></textarea></div>
-<div class="row"><label>Product Type</label><input id="pType" placeholder="e.g. Jhumka"></div>
-<div class="row"><label>Product Sub Type</label><input id="pSub" placeholder="Sub Type"></div>
-<div class="row top"><label>Product Full Name</label><textarea id="pFull" placeholder="Product Full Name"></textarea></div>
-<div class="row"><label>Product Code</label><input id="pCode" placeholder="Product Code"></div>
+<div class="row"><label>Product Type</label><input list="pTypeList" id="pType" placeholder="e.g. Jhumka"><datalist id="pTypeList"></datalist></div>
+<div class="row"><label>Product Sub Type</label><input list="pSubList" id="pSub" placeholder="Sub Type"><datalist id="pSubList"></datalist></div>
+<div class="row"><label>Product Full Name</label><input list="productNameList" id="pFull" placeholder="Product Name / MRP se Search karo"><datalist id="productNameList"></datalist></div>
+<div class="row"><label>Product Code</label><input list="productCodeList" id="pCode" placeholder="Product Code - Type karo"><datalist id="productCodeList"></datalist></div>
 </div>
 <div class="col">
 <div class="row"><label>Product MRP</label><input id="mrp" type="number" placeholder="MRP"></div>
@@ -95,6 +95,8 @@ function gotBrands(d){
   d.brands.forEach(function(b){ var o=document.createElement('option'); o.value=b; list.appendChild(o); });
 }
 loadBrands();
+
+// ===== PARTY - A-Z + Label wala =====
 let ALL_PARTIES=[];
 function loadParties(){
   var sc=document.createElement('script');
@@ -104,14 +106,13 @@ function loadParties(){
 function gotParties(d){
   if(!d || !d.parties) return;
   ALL_PARTIES=d.parties;
-  // A-Z SORT - YAHI NAYA HAI BHAI
   ALL_PARTIES.sort(function(a,b){ return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
   var codeList=document.getElementById('partyList');
   var nameList=document.getElementById('partyNameList');
   codeList.innerHTML=""; nameList.innerHTML="";
   ALL_PARTIES.forEach(function(p){
-    var o1=document.createElement('option'); o1.value=p.code; codeList.appendChild(o1);
-    var o2=document.createElement('option'); o2.value=p.name+" - "+p.area+" - "+p.code; nameList.appendChild(o2);
+    var o1=document.createElement('option'); o1.value=p.code; o1.label=p.name+" - "+p.area; codeList.appendChild(o1);
+    var o2=document.createElement('option'); o2.value=p.name; o2.label=p.area+" - "+p.code; nameList.appendChild(o2);
   });
 }
 loadParties();
@@ -121,19 +122,84 @@ function fillByCode(){
   var code=document.getElementById('partyCode').value.trim().toLowerCase();
   if(!code) return;
   var found=ALL_PARTIES.find(function(p){ return p.code.toLowerCase()==code; });
-  if(found){ document.getElementById('partyName').value=found.name+" - "+found.area+" - "+found.code; document.getElementById('partyAddr').value=found.addr; }
+  if(found){ document.getElementById('partyName').value=found.name; document.getElementById('partyAddr').value=found.addr; }
 }
 document.getElementById('partyName').addEventListener('change', fillByName);
 document.getElementById('partyName').addEventListener('input', fillByName);
 function fillByName(){
-  var val=document.getElementById('partyName').value;
+  var val=document.getElementById('partyName').value.trim().toLowerCase();
   if(!val) return;
-  var parts=val.split(" - ");
-  var code=parts[parts.length-1].trim().toLowerCase();
-  var found=ALL_PARTIES.find(function(p){ return p.code.toLowerCase()==code; });
-  if(found){ document.getElementById('partyCode').value=found.code; document.getElementById('partyAddr').value=found.addr; return; }
-  var found2=ALL_PARTIES.find(function(p){ return p.name.toLowerCase()==val.trim().toLowerCase(); });
-  if(found2){ document.getElementById('partyCode').value=found2.code; document.getElementById('partyAddr').value=found2.addr; }
+  var found=ALL_PARTIES.find(function(p){ return p.name.toLowerCase()==val; });
+  if(found){ document.getElementById('partyCode').value=found.code; document.getElementById('partyAddr').value=found.addr; }
+}
+
+// ===== PRODUCT - A-Z + MRP + Brand Filter =====
+let ALL_PRODUCTS=[];
+let FILTERED_PRODUCTS=[];
+function loadProducts(){
+  var sc=document.createElement('script');
+  sc.src=SHEET_URL+"?action=products&callback=gotProducts&_="+Date.now();
+  document.body.appendChild(sc);
+}
+function gotProducts(d){
+  if(!d || !d.products) return;
+  ALL_PRODUCTS=d.products;
+  buildProductLists(ALL_PRODUCTS);
+}
+function buildProductLists(list){
+  FILTERED_PRODUCTS=list;
+  var codeList=document.getElementById('productCodeList');
+  var nameList=document.getElementById('productNameList');
+  var typeList=document.getElementById('pTypeList');
+  var subList=document.getElementById('pSubList');
+  codeList.innerHTML=""; nameList.innerHTML=""; typeList.innerHTML=""; subList.innerHTML="";
+  var seenType={}, seenSub={};
+  list.forEach(function(p){
+    var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
+    var o2=document.createElement('option'); o2.value=p.desc; o2.label="Rs."+p.mrp+" - "+p.code+" - "+p.type; nameList.appendChild(o2);
+    if(p.type && !seenType[p.type]){ seenType[p.type]=1; var ot=document.createElement('option'); ot.value=p.type; typeList.appendChild(ot); }
+    if(p.sub && !seenSub[p.sub]){ seenSub[p.sub]=1; var os=document.createElement('option'); os.value=p.sub; subList.appendChild(os); }
+  });
+}
+loadProducts();
+document.getElementById('brand').addEventListener('change', filterByBrand);
+document.getElementById('brand').addEventListener('input', filterByBrand);
+function filterByBrand(){
+  var b=document.getElementById('brand').value.trim().toLowerCase();
+  if(!b){ buildProductLists(ALL_PRODUCTS); return; }
+  var f=ALL_PRODUCTS.filter(function(p){ return p.brand.toLowerCase()==b; });
+  if(f.length>0) buildProductLists(f);
+  else buildProductLists(ALL_PRODUCTS);
+}
+document.getElementById('pCode').addEventListener('change', fillByPCode);
+document.getElementById('pCode').addEventListener('input', fillByPCode);
+function fillByPCode(){
+  var code=document.getElementById('pCode').value.trim().toLowerCase();
+  if(!code) return;
+  var found=ALL_PRODUCTS.find(function(p){ return p.code.toLowerCase()==code; });
+  if(found) fillProduct(found);
+}
+document.getElementById('pFull').addEventListener('change', fillByPName);
+document.getElementById('pFull').addEventListener('input', fillByPName);
+function fillByPName(){
+  var val=document.getElementById('pFull').value.trim();
+  if(!val) return;
+  var low=val.toLowerCase();
+  var found=ALL_PRODUCTS.find(function(p){ return p.desc.toLowerCase()==low; });
+  if(found){ fillProduct(found); return; }
+  // MRP se Search - 190 likha to pehla 190 wala
+  if(/^\d+$/.test(val)){
+    var byMrp=ALL_PRODUCTS.find(function(p){ return String(p.mrp)==val; });
+    if(byMrp) fillProduct(byMrp);
+  }
+}
+function fillProduct(p){
+  document.getElementById('pCode').value=p.code;
+  document.getElementById('pFull').value=p.desc;
+  document.getElementById('pType').value=p.type;
+  document.getElementById('pSub').value=p.sub;
+  document.getElementById('mrp').value=p.mrp;
+  if(!document.getElementById('brand').value) document.getElementById('brand').value=p.brand;
 }
 function updateTotalQty(){
   var q=Number(document.getElementById('qty').value||0);
