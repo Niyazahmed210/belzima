@@ -20,7 +20,6 @@ textarea:focus{height:90px}
 button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
 #msg{text-align:center;color:green;font-weight:bold}
 #previewBox{max-width:1150px;margin:auto;background:#fff;padding:15px;display:none}
-/* TABLE - Excel jaisi */
 #tableBox{max-width:1150px;margin:15px auto;background:#fff;padding:10px;display:none;overflow-x:auto}
 #tableBox h3{text-align:center;margin:5px 0 10px}
 table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
@@ -69,8 +68,6 @@ tr:nth-child(even) td{background:#f2f2f2}
 </div>
 <p id="msg"></p>
 <div id="previewBox"></div>
-
-<!-- TABLE - Add Product karne pe yahan aayega -->
 <div id="tableBox">
 <h3>Bill Details - Product List</h3>
 <table>
@@ -81,7 +78,6 @@ tr:nth-child(even) td{background:#f2f2f2}
 </table>
 <div id="grandTotal"></div>
 </div>
-
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
 document.getElementById('date').valueAsDate=new Date();
@@ -271,16 +267,25 @@ let disc=Number(document.getElementById('disc').value||0);
 let total=mrp*qty*(1-disc/100);
 return{billing:document.getElementById('billing').value,date:document.getElementById('date').value,saleBy:document.getElementById('saleBy').value,billNo:document.getElementById('billNo').value,brand:document.getElementById('brand').value,partyCode:document.getElementById('partyCode').value,partyName:document.getElementById('partyName').value,partyAddr:document.getElementById('partyAddr').value,pType:document.getElementById('pType').value,pSub:document.getElementById('pSub').value,pFull:document.getElementById('pFull').value,pCode:document.getElementById('pCode').value,mrp:mrp,qType:document.getElementById('qType').value,qty:qty,freeQty:freeQty,totalQty:qty+freeQty,disc:disc,total:total,customer:document.getElementById('partyName').value,product:document.getElementById('pFull').value,price:mrp};
 }
-
-// ===== TABLE WALA - NAYA HAI BHAI =====
 let ADDED_PRODUCTS=[];
 function addProduct(){
   let d=getData();
   if(!d.pCode || !d.pFull){ document.getElementById('msg').innerText='Pehle Product Code / Name chuno!'; return; }
-  ADDED_PRODUCTS.push(d);
+  if(d.qty > 0){
+    let billedRow = Object.assign({}, d);
+    billedRow.qty = d.qty; billedRow.freeQty = 0; billedRow.totalQty = d.qty;
+    billedRow.total = d.mrp * d.qty * (1 - d.disc/100);
+    ADDED_PRODUCTS.push(billedRow);
+  }
+  if(d.freeQty > 0){
+    let freeRow = Object.assign({}, d);
+    freeRow.qty = 0; freeRow.freeQty = d.freeQty; freeRow.totalQty = d.freeQty;
+    freeRow.disc = 0; freeRow.total = 0;
+    ADDED_PRODUCTS.push(freeRow);
+  }
+  if(d.qty==0 && d.freeQty==0){ ADDED_PRODUCTS.push(d); }
   renderTable();
-  document.getElementById('msg').innerText='Product Add ho gaya - S.No ' + ADDED_PRODUCTS.length;
-  // Sirf Product wale saaf karo - Bill / Party mat chhedo
+  document.getElementById('msg').innerText='Product Add ho gaya - Ab '+ADDED_PRODUCTS.length+' Row hai';
   document.getElementById('pType').value='';
   document.getElementById('pSub').value='';
   document.getElementById('pFull').value='';
@@ -314,7 +319,6 @@ function cancelForm(){
   ADDED_PRODUCTS=[]; renderTable();
 }
 function submitForm(){
-  // Agar Table me Product hai to saare jayenge, nahi to jo abhi Box me hai wo jayega
   let list = ADDED_PRODUCTS.length>0 ? ADDED_PRODUCTS : [getData()];
   document.getElementById('msg').innerText='Sheet me save ho raha hai... '+list.length+' product...';
   let promises = list.map(function(d){
