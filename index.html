@@ -56,7 +56,7 @@ tr:nth-child(even) td{background:#f2f2f2}
 <div class="row"><label>Billed Qty</label><input id="qty" type="number" value="1" autocomplete="off"></div>
 <div class="row"><label>Free Qty</label><input id="freeQty" type="number" value="0" placeholder="Free - Paisa nahi" autocomplete="off"></div>
 <div class="row"><label>Discount %</label><input id="disc" type="number" value="0" placeholder="Discount %" autocomplete="off"></div>
-<div class="row"><label>Total Qty</label><input id="totalQty" readonly placeholder="Billed + Free"></div>
+<div class="row"><label>Actual Amount</label><input id="actualAmt" type="number" placeholder="Purchase wala Rate - Auto ayega" autocomplete="off"></div>
 </div>
 </div>
 <div class="btns">
@@ -72,7 +72,7 @@ tr:nth-child(even) td{background:#f2f2f2}
 <h3>Bill Details - Product List</h3>
 <table>
 <thead>
-<tr><th>S.No</th><th>Bill Type</th><th>Date</th><th>Sale By</th><th>Bill No.</th><th>Party Code</th><th>Product Code</th><th>Product Name</th><th>Billed Qty</th><th>Free Qty</th><th>Discount %</th><th>Total</th><th>Delete</th></tr>
+<tr><th>S.No</th><th>Bill Type</th><th>Date</th><th>Sale By</th><th>Bill No.</th><th>Party Code</th><th>Product Code</th><th>Product Name</th><th>HSN</th><th>Billed Qty</th><th>Free Qty</th><th>Discount %</th><th>Actual Amt</th><th>Total</th><th>Delete</th></tr>
 </thead>
 <tbody id="productTableBody"></tbody>
 </table>
@@ -249,23 +249,17 @@ function fillProduct(p){
   document.getElementById('pType').value=p.type;
   document.getElementById('pSub').value=p.sub;
   document.getElementById('mrp').value=p.mrp;
+  document.getElementById('actualAmt').value = p.actualAmt || 0;
+  window.CUR_HSN = p.hsn || "";
   if(!document.getElementById('brand').value) document.getElementById('brand').value=p.brand;
 }
-function updateTotalQty(){
-  var q=Number(document.getElementById('qty').value||0);
-  var f=Number(document.getElementById('freeQty').value||0);
-  document.getElementById('totalQty').value = q+f;
-}
-document.getElementById('qty').addEventListener('input', updateTotalQty);
-document.getElementById('freeQty').addEventListener('input', updateTotalQty);
-updateTotalQty();
 function getData(){
 let mrp=Number(document.getElementById('mrp').value||0);
 let qty=Number(document.getElementById('qty').value||1);
 let freeQty=Number(document.getElementById('freeQty').value||0);
 let disc=Number(document.getElementById('disc').value||0);
 let total=mrp*qty*(1-disc/100);
-return{billing:document.getElementById('billing').value,date:document.getElementById('date').value,saleBy:document.getElementById('saleBy').value,billNo:document.getElementById('billNo').value,brand:document.getElementById('brand').value,partyCode:document.getElementById('partyCode').value,partyName:document.getElementById('partyName').value,partyAddr:document.getElementById('partyAddr').value,pType:document.getElementById('pType').value,pSub:document.getElementById('pSub').value,pFull:document.getElementById('pFull').value,pCode:document.getElementById('pCode').value,mrp:mrp,qType:document.getElementById('qType').value,qty:qty,freeQty:freeQty,totalQty:qty+freeQty,disc:disc,total:total,customer:document.getElementById('partyName').value,product:document.getElementById('pFull').value,price:mrp};
+return{billing:document.getElementById('billing').value,date:document.getElementById('date').value,saleBy:document.getElementById('saleBy').value,billNo:document.getElementById('billNo').value,brand:document.getElementById('brand').value,partyCode:document.getElementById('partyCode').value,partyName:document.getElementById('partyName').value,partyAddr:document.getElementById('partyAddr').value,pType:document.getElementById('pType').value,pSub:document.getElementById('pSub').value,pFull:document.getElementById('pFull').value,pCode:document.getElementById('pCode').value,hsn:window.CUR_HSN||"",actualAmount:Number(document.getElementById('actualAmt').value||0),mrp:mrp,qType:document.getElementById('qType').value,qty:qty,freeQty:freeQty,totalQty:qty+freeQty,disc:disc,total:total,customer:document.getElementById('partyName').value,product:document.getElementById('pFull').value,price:mrp};
 }
 let ADDED_PRODUCTS=[];
 function addProduct(){
@@ -291,10 +285,10 @@ function addProduct(){
   document.getElementById('pFull').value='';
   document.getElementById('pCode').value='';
   document.getElementById('mrp').value='';
+  document.getElementById('actualAmt').value='';
   document.getElementById('qty').value=1;
   document.getElementById('freeQty').value=0;
   document.getElementById('disc').value=0;
-  document.getElementById('totalQty').value=1;
   document.getElementById('pType').focus();
 }
 function renderTable(){
@@ -306,13 +300,13 @@ function renderTable(){
   ADDED_PRODUCTS.forEach(function(d,i){
     grand+=d.total;
     var tr=document.createElement('tr');
-    tr.innerHTML='<td>'+(i+1)+'</td><td>'+d.billing+'</td><td>'+d.date+'</td><td>'+d.saleBy+'</td><td>'+d.billNo+'</td><td>'+d.partyCode+'</td><td>'+d.pCode+'</td><td style="text-align:left">'+d.pFull+'</td><td>'+d.qty+'</td><td>'+d.freeQty+'</td><td>'+d.disc+'%</td><td>Rs. '+d.total.toFixed(2)+'</td><td><button class="delBtn" onclick="deleteRow('+i+')">X</button></td>';
+    tr.innerHTML='<td>'+(i+1)+'</td><td>'+d.billing+'</td><td>'+d.date+'</td><td>'+d.saleBy+'</td><td>'+d.billNo+'</td><td>'+d.partyCode+'</td><td>'+d.pCode+'</td><td style="text-align:left">'+d.pFull+'</td><td>'+(d.hsn||"")+'</td><td>'+d.qty+'</td><td>'+d.freeQty+'</td><td>'+d.disc+'%</td><td>'+(d.actualAmount||0)+'</td><td>Rs. '+d.total.toFixed(2)+'</td><td><button class="delBtn" onclick="deleteRow('+i+')">X</button></td>';
     tbody.appendChild(tr);
   });
   document.getElementById('grandTotal').innerText='Grand Total: Rs. '+grand.toFixed(2);
 }
 function deleteRow(i){ ADDED_PRODUCTS.splice(i,1); renderTable(); }
-function preview(){let d=getData();let b=document.getElementById('previewBox');b.style.display='block';b.innerHTML='<b>Bill No:</b> '+d.billNo+' | <b>Party:</b> '+d.partyName+' | <b>Product:</b> '+d.pFull+' | <b>Billed Qty:</b> '+d.qty+' '+d.qType+' | <b>Free Qty:</b> '+d.freeQty+' (Free) | <b>Total Qty:</b> '+d.totalQty+' | <b>MRP:</b> '+d.mrp+' | <b>Discount:</b> '+d.disc+'% | <b>Total: Rs. '+d.total.toFixed(2)+'</b>';}
+function preview(){let d=getData();let b=document.getElementById('previewBox');b.style.display='block';b.innerHTML='<b>Bill No:</b> '+d.billNo+' | <b>Party:</b> '+d.partyName+' | <b>Product:</b> '+d.pFull+' | <b>HSN:</b> '+d.hsn+' | <b>Billed Qty:</b> '+d.qty+' '+d.qType+' | <b>Free Qty:</b> '+d.freeQty+' (Free) | <b>MRP:</b> '+d.mrp+' | <b>Actual Amt:</b> '+d.actualAmount+' | <b>Discount:</b> '+d.disc+'% | <b>Total: Rs. '+d.total.toFixed(2)+'</b>';}
 function cancelForm(){
   document.querySelectorAll('input').forEach(e=>{if(e.type!=='date')e.value=''});
   document.getElementById('partyAddr').value='';document.getElementById('pFull').value='';document.getElementById('freeQty').value=0;document.getElementById('previewBox').style.display='none';
