@@ -72,7 +72,7 @@ tr:nth-child(even) td{background:#f2f2f2}
 <h3>Bill Details - Product List</h3>
 <table>
 <thead>
-<tr><th>S.No</th><th>Bill Type</th><th>Date</th><th>Sale By</th><th>Bill No.</th><th>Party Code</th><th>Product Code</th><th>Product Name</th><th>HSN</th><th>Billed Qty</th><th>Free Qty</th><th>Discount %</th><th>Actual Amt</th><th>Total</th><th>Delete</th></tr>
+<tr><th>S.No</th><th>Bill Type</th><th>Date</th><th>Sale By</th><th>Bill No.</th><th>Party Code</th><th>Product Code</th><th>Product Name</th><th>HSN</th><th>Billed Qty</th><th>Free Qty</th><th>Discount %</th><th>Total</th><th>Actual Amt</th><th>Actual Total</th><th>Net Profit</th><th>Delete</th></tr>
 </thead>
 <tbody id="productTableBody"></tbody>
 </table>
@@ -258,8 +258,12 @@ let mrp=Number(document.getElementById('mrp').value||0);
 let qty=Number(document.getElementById('qty').value||1);
 let freeQty=Number(document.getElementById('freeQty').value||0);
 let disc=Number(document.getElementById('disc').value||0);
+let actualAmount=Number(document.getElementById('actualAmt').value||0);
 let total=mrp*qty*(1-disc/100);
-return{billing:document.getElementById('billing').value,date:document.getElementById('date').value,saleBy:document.getElementById('saleBy').value,billNo:document.getElementById('billNo').value,brand:document.getElementById('brand').value,partyCode:document.getElementById('partyCode').value,partyName:document.getElementById('partyName').value,partyAddr:document.getElementById('partyAddr').value,pType:document.getElementById('pType').value,pSub:document.getElementById('pSub').value,pFull:document.getElementById('pFull').value,pCode:document.getElementById('pCode').value,hsn:window.CUR_HSN||"",actualAmount:Number(document.getElementById('actualAmt').value||0),mrp:mrp,qType:document.getElementById('qType').value,qty:qty,freeQty:freeQty,totalQty:qty+freeQty,disc:disc,total:total,customer:document.getElementById('partyName').value,product:document.getElementById('pFull').value,price:mrp};
+let totalQty=qty+freeQty;
+let actualTotal=actualAmount*totalQty;
+let netProfit=total-actualTotal;
+return{billing:document.getElementById('billing').value,date:document.getElementById('date').value,saleBy:document.getElementById('saleBy').value,billNo:document.getElementById('billNo').value,brand:document.getElementById('brand').value,partyCode:document.getElementById('partyCode').value,partyName:document.getElementById('partyName').value,partyAddr:document.getElementById('partyAddr').value,pType:document.getElementById('pType').value,pSub:document.getElementById('pSub').value,pFull:document.getElementById('pFull').value,pCode:document.getElementById('pCode').value,hsn:window.CUR_HSN||"",actualAmount:actualAmount,actualTotal:actualTotal,netProfit:netProfit,mrp:mrp,qType:document.getElementById('qType').value,qty:qty,freeQty:freeQty,totalQty:totalQty,disc:disc,total:total,customer:document.getElementById('partyName').value,product:document.getElementById('pFull').value,price:mrp};
 }
 let ADDED_PRODUCTS=[];
 function addProduct(){
@@ -269,12 +273,16 @@ function addProduct(){
     let billedRow = Object.assign({}, d);
     billedRow.qty = d.qty; billedRow.freeQty = 0; billedRow.totalQty = d.qty;
     billedRow.total = d.mrp * d.qty * (1 - d.disc/100);
+    billedRow.actualTotal = d.actualAmount * d.qty;
+    billedRow.netProfit = billedRow.total - billedRow.actualTotal;
     ADDED_PRODUCTS.push(billedRow);
   }
   if(d.freeQty > 0){
     let freeRow = Object.assign({}, d);
     freeRow.qty = 0; freeRow.freeQty = d.freeQty; freeRow.totalQty = d.freeQty;
     freeRow.disc = 0; freeRow.total = 0;
+    freeRow.actualTotal = d.actualAmount * d.freeQty;
+    freeRow.netProfit = 0 - freeRow.actualTotal;
     ADDED_PRODUCTS.push(freeRow);
   }
   if(d.qty==0 && d.freeQty==0){ ADDED_PRODUCTS.push(d); }
@@ -296,41 +304,48 @@ function renderTable(){
   document.getElementById('tableBox').style.display='block';
   var tbody=document.getElementById('productTableBody');
   tbody.innerHTML="";
-  var grand=0;
+  var grand=0; var grandActual=0; var grandProfit=0;
   ADDED_PRODUCTS.forEach(function(d,i){
-    grand+=d.total;
+    grand+=d.total; grandActual+=d.actualTotal; grandProfit+=d.netProfit;
     var tr=document.createElement('tr');
-    tr.innerHTML='<td>'+(i+1)+'</td><td>'+d.billing+'</td><td>'+d.date+'</td><td>'+d.saleBy+'</td><td>'+d.billNo+'</td><td>'+d.partyCode+'</td><td>'+d.pCode+'</td><td style="text-align:left">'+d.pFull+'</td><td>'+(d.hsn||"")+'</td><td>'+d.qty+'</td><td>'+d.freeQty+'</td><td>'+d.disc+'%</td><td>'+(d.actualAmount||0)+'</td><td>Rs. '+d.total.toFixed(2)+'</td><td><button class="delBtn" onclick="deleteRow('+i+')">X</button></td>';
+    tr.innerHTML='<td>'+(i+1)+'</td><td>'+d.billing+'</td><td>'+d.date+'</td><td>'+d.saleBy+'</td><td>'+d.billNo+'</td><td>'+d.partyCode+'</td><td>'+d.pCode+'</td><td style="text-align:left">'+d.pFull+'</td><td>'+(d.hsn||"")+'</td><td>'+d.qty+'</td><td>'+d.freeQty+'</td><td>'+d.disc+'%</td><td>Rs. '+d.total.toFixed(2)+'</td><td>'+(d.actualAmount||0)+'</td><td>Rs. '+d.actualTotal.toFixed(2)+'</td><td>Rs. '+d.netProfit.toFixed(2)+'</td><td><button class="delBtn" onclick="deleteRow('+i+')">X</button></td>';
     tbody.appendChild(tr);
   });
-  document.getElementById('grandTotal').innerText='Grand Total: Rs. '+grand.toFixed(2);
+  document.getElementById('grandTotal').innerText='Grand Total: Rs. '+grand.toFixed(2)+' | Actual Total: Rs. '+grandActual.toFixed(2)+' | Net Profit: Rs. '+grandProfit.toFixed(2);
 }
 function deleteRow(i){ ADDED_PRODUCTS.splice(i,1); renderTable(); }
-function preview(){let d=getData();let b=document.getElementById('previewBox');b.style.display='block';b.innerHTML='<b>Bill No:</b> '+d.billNo+' | <b>Party:</b> '+d.partyName+' | <b>Product:</b> '+d.pFull+' | <b>HSN:</b> '+d.hsn+' | <b>Billed Qty:</b> '+d.qty+' '+d.qType+' | <b>Free Qty:</b> '+d.freeQty+' (Free) | <b>MRP:</b> '+d.mrp+' | <b>Actual Amt:</b> '+d.actualAmount+' | <b>Discount:</b> '+d.disc+'% | <b>Total: Rs. '+d.total.toFixed(2)+'</b>';}
+function preview(){let d=getData();let b=document.getElementById('previewBox');b.style.display='block';b.innerHTML='<b>Bill No:</b> '+d.billNo+' | <b>Party:</b> '+d.partyName+' | <b>Product:</b> '+d.pFull+' | <b>HSN:</b> '+d.hsn+' | <b>Billed Qty:</b> '+d.qty+' '+d.qType+' | <b>Free Qty:</b> '+d.freeQty+' (Free) | <b>MRP:</b> '+d.mrp+' | <b>Actual Amt:</b> '+d.actualAmount+' | <b>Actual Total:</b> '+d.actualTotal.toFixed(2)+' | <b>Net Profit:</b> '+d.netProfit.toFixed(2)+' | <b>Discount:</b> '+d.disc+'% | <b>Total: Rs. '+d.total.toFixed(2)+'</b>';}
 function cancelForm(){
   document.querySelectorAll('input').forEach(e=>{if(e.type!=='date')e.value=''});
   document.getElementById('partyAddr').value='';document.getElementById('pFull').value='';document.getElementById('freeQty').value=0;document.getElementById('previewBox').style.display='none';
   ADDED_PRODUCTS=[]; renderTable();
 }
-let saveCount = 0;
-let saveTotal = 0;
+let saveQueue = [];
+let saveIndex = 0;
 function submitForm(){
-  let list = ADDED_PRODUCTS.length>0 ? ADDED_PRODUCTS : [getData()];
-  saveTotal = list.length; saveCount = 0;
-  document.getElementById('msg').innerText='Sheet me save ho raha hai... '+saveTotal+' product...';
-  list.forEach(function(d){
-    var sc=document.createElement('script');
-    sc.src=SHEET_URL+"?action=save&data="+encodeURIComponent(JSON.stringify(d))+"&callback=saveDone&_="+Date.now();
-    document.body.appendChild(sc);
-  });
+  saveQueue = ADDED_PRODUCTS.length>0 ? ADDED_PRODUCTS.slice() : [getData()];
+  saveIndex = 0;
+  document.getElementById('msg').innerText='Sheet me save ho raha hai... 0/'+saveQueue.length;
+  sendNextSave();
+}
+function sendNextSave(){
+  if(saveIndex >= saveQueue.length){
+    document.getElementById('msg').innerText='✅ Sach me Google Sheet me Save ho gaya! Bill No: '+document.getElementById('billNo').value+' - '+saveQueue.length+' Product!';
+    return;
+  }
+  var d = saveQueue[saveIndex];
+  var sc=document.createElement('script');
+  sc.src=SHEET_URL+"?action=save&data="+encodeURIComponent(JSON.stringify(d))+"&callback=saveDone&_="+Date.now()+"_"+saveIndex;
+  document.body.appendChild(sc);
 }
 function saveDone(res){
-  saveCount++;
   if(res && res.result=="error"){ document.getElementById('msg').innerText='❌ Sheet me nahi gaya: '+res.error; return; }
-  if(saveCount >= saveTotal){
-    document.getElementById('msg').innerText='✅ Sach me Google Sheet me Save ho gaya! Bill No: '+document.getElementById('billNo').value+' - '+saveTotal+' Product!';
+  saveIndex++;
+  if(saveIndex < saveQueue.length){
+    document.getElementById('msg').innerText='Sheet me save ho raha hai... '+saveIndex+'/'+saveQueue.length;
+    sendNextSave();
   } else {
-    document.getElementById('msg').innerText='Sheet me save ho raha hai... '+saveCount+'/'+saveTotal;
+    document.getElementById('msg').innerText='✅ Sach me Google Sheet me Save ho gaya! Bill No: '+document.getElementById('billNo').value+' - '+saveQueue.length+' Product!';
   }
 }
 </script>
