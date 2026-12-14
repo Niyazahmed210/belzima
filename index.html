@@ -318,13 +318,26 @@ function cancelForm(){
   document.getElementById('partyAddr').value='';document.getElementById('pFull').value='';document.getElementById('freeQty').value=0;document.getElementById('previewBox').style.display='none';
   ADDED_PRODUCTS=[]; renderTable();
 }
+let saveCount = 0;
+let saveTotal = 0;
 function submitForm(){
   let list = ADDED_PRODUCTS.length>0 ? ADDED_PRODUCTS : [getData()];
-  document.getElementById('msg').innerText='Sheet me save ho raha hai... '+list.length+' product...';
-  let promises = list.map(function(d){
-    return fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)});
+  saveTotal = list.length; saveCount = 0;
+  document.getElementById('msg').innerText='Sheet me save ho raha hai... '+saveTotal+' product...';
+  list.forEach(function(d){
+    var sc=document.createElement('script');
+    sc.src=SHEET_URL+"?action=save&data="+encodeURIComponent(JSON.stringify(d))+"&callback=saveDone&_="+Date.now();
+    document.body.appendChild(sc);
   });
-  Promise.all(promises).then(()=>{document.getElementById('msg').innerText='✅ Google Sheet me Save ho gaya! Bill No: '+list[0].billNo+' - '+list.length+' Product!';}).catch(()=>{document.getElementById('msg').innerText='❌ Sheet me nahi gaya, fir se try karo';});
+}
+function saveDone(res){
+  saveCount++;
+  if(res && res.result=="error"){ document.getElementById('msg').innerText='❌ Sheet me nahi gaya: '+res.error; return; }
+  if(saveCount >= saveTotal){
+    document.getElementById('msg').innerText='✅ Sach me Google Sheet me Save ho gaya! Bill No: '+document.getElementById('billNo').value+' - '+saveTotal+' Product!';
+  } else {
+    document.getElementById('msg').innerText='Sheet me save ho raha hai... '+saveCount+'/'+saveTotal;
+  }
 }
 </script>
 </body>
