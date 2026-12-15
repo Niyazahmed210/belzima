@@ -31,7 +31,6 @@ tr:nth-child(even) td{background:#f2f2f2}
 #invoiceBox{font-size:12px}
 #invoiceBox td,#invoiceBox th{font-size:11px!important;line-height:1.3}
 #invoiceBox #invTitle{font-size:19px!important}
-/* INVOICE KA HEADER - KALA NAHI, GREY HI RAHEGA */
 #invoiceBox th{background:#e8e8e8!important;color:#000!important;border:none!important;border-bottom:1px solid #000!important}
 #invoiceBox td{background:#fff!important;border:none!important}
 @page{ size:A4; margin:0; }
@@ -41,9 +40,11 @@ tr:nth-child(even) td{background:#f2f2f2}
   #loginBox,#mainApp{display:none!important}
   #invoicePage{display:block!important;width:210mm!important;max-width:210mm!important;margin:0!important;padding:0!important}
   .noPrint{display:none!important}
-  #invoiceBox{display:flex!important;flex-direction:column!important;margin:0!important;max-width:210mm!important;width:210mm!important;min-height:297mm!important;height:297mm!important;border:none!important;border:1px solid #000!important;box-sizing:border-box;page-break-inside:avoid;break-inside:avoid}
+  #invoiceBox{display:flex!important;flex-direction:column!important;margin:0!important;max-width:210mm!important;width:210mm!important;min-height:297mm!important;height:297mm!important;border:none!important;border:1px solid #000!important;box-sizing:border-box;page-break-inside:avoid;break-inside:avoid;overflow:hidden!important}
   #invoiceBox *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   #invFill{flex:1!important}
+  #invItemTable{width:100%!important;table-layout:fixed!important}
+  #invItemTable th,#invItemTable td{word-break:break-word!important;overflow-wrap:break-word!important;padding:4px 2px!important;font-size:10px!important}
 }
 </style>
 </head>
@@ -125,16 +126,16 @@ tr:nth-child(even) td{background:#f2f2f2}
 <button onclick="doLogout()" style="background:#e74c3c;padding:10px 22px">Logout</button>
 </div>
 <div id="invoiceBox" style="max-width:900px;margin:0 auto;background:#fff;border:1px solid #000;font-family:Arial;color:#000;display:flex;flex-direction:column">
-<div id="invTitle" style="background:#e8e8e8;color:#000;text-align:center;padding:8px;font-weight:bold;font-size:19px;letter-spacing:2px;border-bottom:1px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact">TEX INVOICE</div>
+<div id="invTitle" style="background:#4a4a4a;color:#fff;text-align:center;padding:8px;font-weight:bold;font-size:19px;letter-spacing:2px;border-bottom:1px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact">TEX INVOICE</div>
 <div style="display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #000">
 <div><div style="font-size:28px;font-weight:900;font-style:italic;text-decoration:underline">F N ENTERPRISES</div><div style="font-size:12px;line-height:1.5">177/98 Golaganj Gwyne Road, Lucknow - 226018<br>Contact No. 7459944567/ 9839434251<br>Email id : fnenterprises001@gmail.com</div></div>
 <div style="text-align:right;font-size:12px;font-weight:bold;line-height:1.6">GSTIN : 09DFQPA8517E1ZA<br><span id="invCopyType">Original Copy</span></div>
 </div>
 <div style="display:flex;border-bottom:1px solid #000;font-size:12px">
-<div style="flex:1.3;padding:0;border-right:1px solid #000;background:#efefef;-webkit-print-color-adjust:exact;print-color-adjust:exact"><div style="background:#e0e0e0;font-weight:bold;padding:5px 10px;border-bottom:1px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact">Details of Receiver</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:12px;background:#efefef"><tbody id="invReceiverTbl"></tbody></table></div>
-<div style="flex:1;padding:0;background:#efefef;-webkit-print-color-adjust:exact;print-color-adjust:exact"><div style="background:#e0e0e0;font-weight:bold;padding:5px 10px;border-bottom:1px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact">Others Details</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:12px;background:#efefef"><tbody id="invOtherTbl"></tbody></table></div>
+<div style="flex:1.3;padding:0;border-right:1px solid #000;background:#fff"><div style="background:#e8e8e8;font-weight:bold;padding:5px 10px;border-bottom:1px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact">Details of Receiver</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:12px;background:#fff"><tbody id="invReceiverTbl"></tbody></table></div>
+<div style="flex:1;padding:0;background:#fff"><div style="background:#e8e8e8;font-weight:bold;padding:5px 10px;border-bottom:1px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact">Others Details</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:12px;background:#fff"><tbody id="invOtherTbl"></tbody></table></div>
 </div>
-<div style="overflow-x:auto"><table id="invItemTable" style="width:100%;border-collapse:collapse;font-size:11px;white-space:normal;table-layout:fixed"><thead id="invHead"></thead><tbody id="invBody"></tbody></table></div>
+<div style="overflow:visible;width:100%"><table id="invItemTable" style="width:100%;border-collapse:collapse;font-size:10px;white-space:normal;table-layout:fixed"><thead id="invHead"></thead><tbody id="invBody"></tbody></table></div>
 <div id="invFill" style="flex:1;min-height:40px"></div>
 <div style="display:flex;border-top:1px solid #000;font-size:12px"><div style="flex:1"></div><div style="width:340px;max-width:55%;border-left:1px solid #000" id="invTotals"></div></div>
 <table style="width:100%;border-collapse:collapse;border-top:1px solid #000;font-size:12px;white-space:normal;table-layout:fixed"><tr><td style="border:none;padding:6px 12px;line-height:1.5;vertical-align:top;text-align:left;color:#000;width:68%"><b>Bank Details :-</b><br>Firm Name : F N Enterprises<br>Account Number : 42968903840<br>Bank Name : State Bank of India<br>IFSC Code : SBIN0001526<br>Branch Name : Aminabad<br><b>Note : Cheque Return Chages 500/- Rs.</b></td><td style="border:none;padding:8px;text-align:center;vertical-align:middle;width:32%"><img src="qr.png" onerror="this.style.display='none';document.getElementById('qrFail').style.display='block'" style="width:120px;height:120px;border:1px solid #000"><div id="qrFail" style="display:none;font-size:11px;color:red">QR nahi mila - qr.png upload karo</div><div style="font-size:9px">Scan to Pay</div></td></tr></table>
@@ -487,18 +488,18 @@ function showInvoice(){
     return ds;
   }
   function row2(label, value){
-    return '<tr><td style="border:none!important;padding:4px 4px 4px 10px;vertical-align:top;white-space:nowrap;font-weight:bold;width:112px;font-size:12px;background:#efefef!important">'+label+'</td><td style="border:none!important;padding:4px 2px;vertical-align:top;width:10px;background:#efefef!important">:</td><td style="border:none!important;padding:4px 10px 4px 2px;vertical-align:top;word-break:break-word;font-size:12px;background:#efefef!important">'+(value||"")+'</td></tr>';
+    return '<tr><td style="border:none!important;padding:4px 4px 4px 10px;vertical-align:top;white-space:nowrap;font-weight:bold;width:112px;font-size:12px;background:#fff!important">'+label+'</td><td style="border:none!important;padding:4px 2px;vertical-align:top;width:10px;background:#fff!important">:</td><td style="border:none!important;padding:4px 10px 4px 2px;vertical-align:top;word-break:break-word;font-size:12px;background:#fff!important">'+(value||"")+'</td></tr>';
   }
   var noLabel = isCredit ? 'Credit Note No.' : isDebit ? 'Debit Note No.' : isEstimate ? 'Estimate No.' : 'Invoice No.';
   document.getElementById('invReceiverTbl').innerHTML = row2("Contact Person", party.name||"") + row2("Party Details", party.partyName||d0.partyName||"") + row2("Address", d0.partyAddr||"");
   document.getElementById('invOtherTbl').innerHTML = row2("GSTIN", isEstimate ? '-' : (party.gstin||'-')) + row2("Contact No.", party.phone||"") + row2(noLabel, d0.billNo) + row2("Date", fmtDate(d0.date)) + row2("Place of Supply", party.city||'Lucknow') + row2("Party Code", d0.partyCode);
   var invItemTable = document.getElementById('invItemTable');
   if(isEstimate){
-    invItemTable.innerHTML = '<colgroup><col style="width:35px"><col style="width:280px"><col style="width:80px"><col style="width:80px"><col style="width:45px"><col style="width:80px"><col style="width:70px"><col style="width:100px"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
+    invItemTable.innerHTML = '<colgroup><col style="width:5%"><col style="width:35%"><col style="width:10%"><col style="width:10%"><col style="width:6%"><col style="width:10%"><col style="width:9%"><col style="width:15%"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
   } else if(isIGST){
-    invItemTable.innerHTML = '<colgroup><col style="width:35px"><col style="width:250px"><col style="width:75px"><col style="width:70px"><col style="width:35px"><col style="width:70px"><col style="width:65px"><col style="width:85px"><col style="width:50px"><col style="width:75px"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
+    invItemTable.innerHTML = '<colgroup><col style="width:4%"><col style="width:28%"><col style="width:9%"><col style="width:8%"><col style="width:5%"><col style="width:8%"><col style="width:8%"><col style="width:10%"><col style="width:8%"><col style="width:12%"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
   } else {
-    invItemTable.innerHTML = '<colgroup><col style="width:32px"><col style="width:230px"><col style="width:68px"><col style="width:62px"><col style="width:32px"><col style="width:62px"><col style="width:58px"><col style="width:78px"><col style="width:42px"><col style="width:62px"><col style="width:42px"><col style="width:62px"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
+    invItemTable.innerHTML = '<colgroup><col style="width:4%"><col style="width:24%"><col style="width:8%"><col style="width:7%"><col style="width:4%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:6%"><col style="width:8%"><col style="width:6%"><col style="width:10%"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
   }
   var head = document.getElementById('invHead');
   var body = document.getElementById('invBody');
@@ -517,28 +518,35 @@ function showInvoice(){
     if(qty==0) return;
     var mrpTotal = d.mrp * qty;
     var afterDisc = isFreeRow ? 0 : mrpTotal * (1 - (d.disc||0)/100);
-    if(isEstimate){
-      var rateE = isFreeRow ? 0 : afterDisc / qty;
-      if(!isFreeRow){ mrpAmt+=mrpTotal; discAmt+=(mrpTotal-afterDisc); taxableTot+=afterDisc; }
-      var trE = document.createElement('tr');
-      trE.innerHTML = '<td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:center;background:#fff!important">'+(i+1)+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;word-break:break-word;overflow-wrap:break-word;line-height:1.3;background:#fff!important">'+d.pFull+(isFreeRow?' <b>(FREE)</b>':'')+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:center;background:#fff!important">'+(d.hsn||"")+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:right;background:#fff!important">'+(isFreeRow?'0.00':d.mrp.toFixed(2))+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:center;background:#fff!important">'+qty+(isFreeRow?' Free':'')+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:right;background:#fff!important">'+rateE.toFixed(2)+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:center;background:#fff!important">'+(isFreeRow?'FREE':(d.disc||0)+'.00%')+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:right;background:#fff!important">'+afterDisc.toFixed(2)+'</td>';
-      body.appendChild(trE);
-      return;
-    }
     var cgstRate = Number(d.cgst||0), sgstRate = Number(d.sgst||0), igstRate = Number(d.igst||0);
     var gst = isIGST ? igstRate : (cgstRate + sgstRate);
     if(!gst) gst = 18;
-    var rate = isFreeRow ? 0 : afterDisc / qty / (1 + gst/100);
+    var displayRate = isFreeRow ? (d.mrp / (1 + gst/100)) : (afterDisc / qty / (1 + gst/100));
+    if(isEstimate) displayRate = isFreeRow ? d.mrp : (afterDisc / qty);
+    if(isEstimate){
+      var rateE = displayRate;
+      if(!isFreeRow){ mrpAmt+=mrpTotal; discAmt+=(mrpTotal-afterDisc); taxableTot+=afterDisc; }
+      var trE = document.createElement('tr');
+      trE.innerHTML = '<td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:center;background:#fff!important">'+(i+1)+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;word-break:break-word;overflow-wrap:break-word;line-height:1.3;background:#fff!important">'+d.pFull+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:center;background:#fff!important">'+(d.hsn||"")+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:right;background:#fff!important">'+d.mrp.toFixed(2)+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:center;background:#fff!important">'+qty+(isFreeRow?' Free':'')+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:right;background:#fff!important">'+rateE.toFixed(2)+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:center;background:#fff!important">'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;text-align:right;background:#fff!important">'+afterDisc.toFixed(2)+'</td>';
+      body.appendChild(trE);
+      return;
+    }
+    var rate = displayRate;
     var taxable = isFreeRow ? 0 : rate * qty;
     var cgstAmt=0, sgstAmt=0, igstAmt=0;
-    if(isIGST){ igstAmt = isFreeRow ? 0 : taxable * (igstRate/100); cgstRate = 0; sgstRate = 0; } else { cgstAmt = isFreeRow ? 0 : taxable * (cgstRate/100); sgstAmt = isFreeRow ? 0 : taxable * (sgstRate/100); igstRate = 0; }
-    if(!isFreeRow){ mrpAmt+=mrpTotal; discAmt+=(mrpTotal-afterDisc); taxableTot+=taxable; cgstTot+=cgstAmt; sgstTot+=sgstAmt; igstTot+=igstAmt; }
+    var showCgstRate = isFreeRow ? 0 : cgstRate;
+    var showSgstRate = isFreeRow ? 0 : sgstRate;
+    var showIgstRate = isFreeRow ? 0 : igstRate;
+    if(!isFreeRow){
+      if(isIGST){ igstAmt = taxable * (igstRate/100); } else { cgstAmt = taxable * (cgstRate/100); sgstAmt = taxable * (sgstRate/100); }
+      mrpAmt+=mrpTotal; discAmt+=(mrpTotal-afterDisc); taxableTot+=taxable; cgstTot+=cgstAmt; sgstTot+=sgstAmt; igstTot+=igstAmt;
+    }
     var tr = document.createElement('tr');
     var cell = 'style="border:none!important;border-bottom:1px solid #ddd!important;padding:6px 4px;background:#fff!important';
     if(isIGST){
-      tr.innerHTML = '<td '+cell+';text-align:center">'+(i+1)+'</td><td '+cell+';word-break:break-word;overflow-wrap:break-word;line-height:1.3">'+d.pFull+(isFreeRow?' <b>(FREE)</b>':'')+'</td><td '+cell+';text-align:center">'+(d.hsn||"")+'</td><td '+cell+';text-align:right">'+(isFreeRow?'0.00':d.mrp.toFixed(2))+'</td><td '+cell+';text-align:center">'+qty+(isFreeRow?' Free':'')+'</td><td '+cell+';text-align:right">'+rate.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'FREE':(d.disc||0)+'.00%')+'</td><td '+cell+';text-align:right">'+taxable.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'0%':igstRate+'%')+'</td><td '+cell+';text-align:right">'+igstAmt.toFixed(2)+'</td>';
+      tr.innerHTML = '<td '+cell+';text-align:center">'+(i+1)+'</td><td '+cell+';word-break:break-word;overflow-wrap:break-word;line-height:1.3">'+d.pFull+'</td><td '+cell+';text-align:center">'+(d.hsn||"")+'</td><td '+cell+';text-align:right">'+d.mrp.toFixed(2)+'</td><td '+cell+';text-align:center">'+qty+(isFreeRow?' Free':'')+'</td><td '+cell+';text-align:right">'+rate.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+';text-align:right">'+taxable.toFixed(2)+'</td><td '+cell+';text-align:center">'+showIgstRate+'%</td><td '+cell+';text-align:right">'+igstAmt.toFixed(2)+'</td>';
     } else {
-      tr.innerHTML = '<td '+cell+';text-align:center">'+(i+1)+'</td><td '+cell+';word-break:break-word;overflow-wrap:break-word;line-height:1.3">'+d.pFull+(isFreeRow?' <b>(FREE)</b>':'')+'</td><td '+cell+';text-align:center">'+(d.hsn||"")+'</td><td '+cell+';text-align:right">'+(isFreeRow?'0.00':d.mrp.toFixed(2))+'</td><td '+cell+';text-align:center">'+qty+(isFreeRow?' Free':'')+'</td><td '+cell+';text-align:right">'+rate.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'FREE':(d.disc||0)+'.00%')+'</td><td '+cell+';text-align:right">'+taxable.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'0%':cgstRate+'%')+'</td><td '+cell+';text-align:right">'+cgstAmt.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'0%':sgstRate+'%')+'</td><td '+cell+';text-align:right">'+sgstAmt.toFixed(2)+'</td>';
+      tr.innerHTML = '<td '+cell+';text-align:center">'+(i+1)+'</td><td '+cell+';word-break:break-word;overflow-wrap:break-word;line-height:1.3">'+d.pFull+'</td><td '+cell+';text-align:center">'+(d.hsn||"")+'</td><td '+cell+';text-align:right">'+d.mrp.toFixed(2)+'</td><td '+cell+';text-align:center">'+qty+(isFreeRow?' Free':'')+'</td><td '+cell+';text-align:right">'+rate.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+';text-align:right">'+taxable.toFixed(2)+'</td><td '+cell+';text-align:center">'+showCgstRate+'%</td><td '+cell+';text-align:right">'+cgstAmt.toFixed(2)+'</td><td '+cell+';text-align:center">'+showSgstRate+'%</td><td '+cell+';text-align:right">'+sgstAmt.toFixed(2)+'</td>';
     }
     body.appendChild(tr);
   });
