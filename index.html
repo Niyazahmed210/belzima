@@ -1,40 +1,51 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>F N Enterprises - BELZIMA</title>
+<title>Tax Invoice</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial;background:#e8e8e8;margin:0;padding:10px}
-h1{text-align:center;font-style:italic;text-decoration:underline;margin:5px 5px 12px}
+h1{text-align:center;font-style:italic;text-decoration:underline;margin:5px 5px 12px;font-size:26px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:1150px;margin:auto;align-items:stretch}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
 .col{background:#d9d9d9;padding:14px;border:1px solid #999;display:flex;flex-direction:column;gap:10px}
 .row{display:flex;align-items:stretch;height:52px;gap:8px;flex:none}
 .row.top{align-items:stretch}
-label{background:#000;color:#fff;display:flex;align-items:center;justify-content:center;width:132px;flex:none;font-size:13px;font-weight:bold;text-align:center;border-radius:2px;padding:0 6px}
-input,select,textarea{flex:1;min-width:0;padding:10px;border:1px solid #000;font-size:14px;font-family:Arial;background:#fff;height:100%}
+label{background:#000;color:#fff;display:flex;align-items:center;justify-content:center;width:132px;flex:none;font-size:13px!important;line-height:1.2;font-weight:bold;text-align:center;border-radius:2px;padding:0 6px}
+input,select,textarea{flex:1;min-width:0;padding:10px;border:1px solid #000;font-size:14px!important;font-family:Arial;background:#fff;height:100%}
 textarea{resize:none;overflow-y:auto;line-height:1.4}
 textarea:focus{height:90px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1150px;margin:15px auto}
-button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
-#msg{text-align:center;color:green;font-weight:bold}
+button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius:10px;font-size:14px!important;font-weight:bold;cursor:pointer}
+#msg{text-align:center;color:green;font-weight:bold;font-size:14px}
 #tableBox{max-width:1150px;margin:15px auto;background:#fff;padding:10px;display:none;overflow-x:auto}
-#tableBox h3{text-align:center;margin:5px 0 10px}
+#tableBox h3{text-align:center;margin:5px 0 10px;font-size:16px}
 table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
-th{background:#000;color:#fff;padding:8px 6px;border:1px solid #999;text-align:center}
-td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
+th{background:#000;color:#fff;padding:8px 6px;border:1px solid #999;text-align:center;font-size:13px}
+td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff;font-size:13px}
 tr:nth-child(even) td{background:#f2f2f2}
 .delBtn{background:#e74c3c;padding:5px 10px;font-size:12px;border-radius:5px}
-#grandTotal{text-align:right;font-weight:bold;margin-top:10px;font-size:15px}
+#grandTotal{text-align:right;font-weight:bold;margin-top:10px;font-size:14px}
 .loginInput{width:100%;padding:12px;margin-bottom:10px;font-size:15px}
-@media print{ body{background:#fff;padding:0} #loginBox,#mainApp .grid,#mainApp .btns,#mainApp #msg,#mainApp #tableBox,#mainApp h1,#mainApp #topBar,.noPrint{display:none!important} #invoiceBox{display:block!important;margin:0;max-width:none;border:none} }
+#invoiceBox{font-size:12px}
+#invoiceBox td,#invoiceBox th{font-size:11px!important;line-height:1.3}
+#invoiceBox #invTitle{font-size:19px!important}
+@page{ size:A4; margin:6mm; }
+@media print{
+  body{background:#fff;padding:0;margin:0}
+  #loginBox,#mainApp{display:none!important}
+  #invoicePage{display:block!important}
+  .noPrint{display:none!important}
+  #invoiceBox{display:block!important;margin:0 auto!important;max-width:100%!important;width:100%!important;border:2px solid #000!important;box-sizing:border-box;page-break-inside:avoid;break-inside:avoid}
+  #invoiceBox *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
 </style>
 </head>
 <body>
 <div style="display:none"><input type="text" name="fake-name"><input type="text" name="fake-address"></div>
 <div id="loginBox" style="max-width:420px;margin:60px auto;background:#fff;padding:25px;border:1px solid #999;border-radius:10px;text-align:center">
-<h2 style="margin:0 0 15px">F N Enterprises - Login</h2>
+<h2 style="margin:0 0 15px;font-size:20px">F N Enterprises - Login</h2>
 <div id="loginForm">
 <input id="loginUserId" class="loginInput" placeholder="User ID" autocomplete="off">
 <input id="loginPass" class="loginInput" type="password" placeholder="Password" autocomplete="off">
@@ -49,11 +60,11 @@ tr:nth-child(even) td{background:#f2f2f2}
 <button onclick="sendRequest()" style="width:100%">Request Bhejo</button>
 <p style="font-size:13px"><a href="#" onclick="showLogin();return false;">Wapas Login pe jao</a></p>
 </div>
-<p id="loginMsg" style="color:green;font-weight:bold"></p>
+<p id="loginMsg" style="color:green;font-weight:bold;font-size:14px"></p>
 </div>
 <div id="mainApp" style="display:none">
 <div id="topBar" style="display:flex;justify-content:space-between;align-items:center;max-width:1150px;margin:auto;padding:5px">
-<span id="userInfo" style="font-weight:bold">Welcome!</span>
+<span id="userInfo" style="font-weight:bold;font-size:14px">Welcome!</span>
 <button onclick="doLogout()" style="background:#e74c3c;padding:8px 18px;font-size:14px">Logout</button>
 </div>
 <h1>F N Enterprises</h1>
@@ -101,22 +112,29 @@ tr:nth-child(even) td{background:#f2f2f2}
 </table>
 <div id="grandTotal"></div>
 </div>
-<div id="invoiceBox" style="display:none;max-width:900px;margin:20px auto;background:#fff;border:2px solid #000;font-family:Arial;color:#000">
-<div id="invTitle" style="background:#808080;color:#fff;text-align:center;padding:8px;font-weight:bold;font-size:18px;letter-spacing:1px">TEX INVOICE</div>
+</div>
+<div id="invoicePage" style="display:none">
+<div class="noPrint" style="display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto 10px;padding:5px">
+<button onclick="backToBill()" style="background:#333;padding:10px 22px">← Back</button>
+<span style="font-weight:bold;font-size:14px">Invoice Preview</span>
+<button onclick="doLogout()" style="background:#e74c3c;padding:10px 22px">Logout</button>
+</div>
+<div id="invoiceBox" style="max-width:900px;margin:0 auto;background:#fff;border:2px solid #000;font-family:Arial;color:#000">
+<div id="invTitle" style="background:#000;color:#fff;text-align:center;padding:8px;font-weight:900;font-size:19px;letter-spacing:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact">TEX INVOICE</div>
 <div style="display:flex;justify-content:space-between;padding:10px 12px;border-bottom:2px solid #000">
 <div><div style="font-size:28px;font-weight:900;font-style:italic;text-decoration:underline">F N ENTERPRISES</div><div style="font-size:12px;line-height:1.5">177/98 Golaganj Gwyne Road, Lucknow - 226018<br>Contact No. 7459944567/ 9839434251<br>Email id : fnenterprises001@gmail.com</div></div>
 <div style="text-align:right;font-size:12px;font-weight:bold;line-height:1.6">GSTIN : 09DFQPA8517E1ZA<br><span id="invCopyType">Original Copy</span></div>
 </div>
 <div style="display:flex;border-bottom:2px solid #000;font-size:12px">
-<div style="flex:1.3;padding:0;border-right:2px solid #000"><div style="background:#d9d9d9;font-weight:bold;padding:5px 10px;border-bottom:1px solid #000">Details of Receiver</div><div id="invReceiver" style="padding:8px 10px;line-height:1.7"></div></div>
-<div style="flex:1;padding:0"><div style="background:#d9d9d9;font-weight:bold;padding:5px 10px;border-bottom:1px solid #000">Others Details</div><div id="invOther" style="padding:8px 10px;line-height:1.7"></div></div>
+<div style="flex:1.3;padding:0;border-right:2px solid #000"><div style="background:#d9d9d9;font-weight:bold;padding:5px 10px;border-bottom:1px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact">Details of Receiver</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:12px"><tbody id="invReceiverTbl"></tbody></table></div>
+<div style="flex:1;padding:0"><div style="background:#d9d9d9;font-weight:bold;padding:5px 10px;border-bottom:1px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact">Others Details</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:12px"><tbody id="invOtherTbl"></tbody></table></div>
 </div>
-<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px;white-space:normal"><thead id="invHead"></thead><tbody id="invBody"></tbody></table></div>
-<div style="min-height:200px"></div>
-<div style="display:flex;border-top:2px solid #000;font-size:12px"><div style="flex:1"></div><div style="width:360px;border-left:2px solid #000" id="invTotals"></div></div>
-<div style="display:flex;border-top:2px solid #000;font-size:12px"><div style="flex:1;padding:8px 12px;line-height:1.6"><b>Bank Details :-</b><br>Firm Name : F N Enterprises<br>Account Number : 42968903840<br>Bank Name : State Bank of India<br>IFSC Code : SBIN0001526<br>Branch Name : Aminabad<br><b>Note : Cheque Return Chages 500/- Rs.</b></div><div style="width:150px;text-align:center;padding:10px"><div style="font-size:38px;line-height:1">▦▦▦<br>QR CODE</div><div style="font-size:9px">Scan to Pay</div></div></div>
-<div style="display:flex;justify-content:space-between;border-top:2px solid #000;font-size:12px;padding:10px 12px;min-height:80px"><span><br><br><b>Receiver's Signature &nbsp; :</b></span><span style="text-align:right"><b>For F N Enterprises</b><br><br><br><b>Authorised Signatory</b></span></div>
-<div class="noPrint" style="text-align:center;padding:10px"><button onclick="window.print()" style="background:#000">Print / PDF</button> <button onclick="document.getElementById('invoiceBox').style.display='none'">Band Karo</button></div>
+<div style="overflow-x:auto"><table id="invItemTable" style="width:100%;border-collapse:collapse;font-size:11px;white-space:normal;table-layout:fixed"><thead id="invHead"></thead><tbody id="invBody"></tbody></table></div>
+<div style="min-height:40px"></div>
+<div style="display:flex;border-top:2px solid #000;font-size:12px"><div style="flex:1"></div><div style="width:340px;max-width:55%;border-left:2px solid #000" id="invTotals"></div></div>
+<table style="width:100%;border-collapse:collapse;border-top:2px solid #000;font-size:12px;white-space:normal;table-layout:fixed"><tr><td style="border:none;padding:6px 12px;line-height:1.5;vertical-align:top;text-align:left;color:#000;width:68%"><b>Bank Details :-</b><br>Firm Name : F N Enterprises<br>Account Number : 42968903840<br>Bank Name : State Bank of India<br>IFSC Code : SBIN0001526<br>Branch Name : Aminabad<br><b>Note : Cheque Return Chages 500/- Rs.</b></td><td style="border:none;padding:8px;text-align:center;vertical-align:middle;width:32%"><img src="qr.png" onerror="this.style.display='none';document.getElementById('qrFail').style.display='block'" style="width:120px;height:120px;border:1px solid #000"><div id="qrFail" style="display:none;font-size:11px;color:red">QR nahi mila - qr.png upload karo</div><div style="font-size:9px">Scan to Pay</div></td></tr></table>
+<div style="display:flex;justify-content:space-between;border-top:2px solid #000;font-size:12px;padding:6px 12px;min-height:55px"><span><br><br><b>Receiver's Signature &nbsp; :</b></span><span style="text-align:right"><b>For F N Enterprises</b><br><br><br><b>Authorised Signatory</b></span></div>
+<div class="noPrint" style="text-align:center;padding:10px"><button onclick="window.print()" style="background:#000">Print / PDF</button> <button onclick="backToBill()">Band Karo / Back</button></div>
 </div>
 </div>
 <script>
@@ -157,7 +175,13 @@ function loginDone(res){
   else if(res.result=="notfound"){ document.getElementById('loginMsg').innerText='❌ User ID nahi mila - Pehle Request bhejo!'; }
   else { document.getElementById('loginMsg').innerText='❌ '+res.error; }
 }
+function backToBill(){
+  document.getElementById('invoicePage').style.display='none';
+  document.getElementById('mainApp').style.display='block';
+  window.scrollTo(0,0);
+}
 function doLogout(){
+  document.getElementById('invoicePage').style.display='none';
   document.getElementById('mainApp').style.display='none';
   document.getElementById('loginBox').style.display='block';
   document.getElementById('loginUserId').value='';
@@ -450,18 +474,36 @@ function showInvoice(){
   else if(isEstimate) document.getElementById('invTitle').innerText = 'ESTIMATE BILL';
   else document.getElementById('invTitle').innerText = 'TEX INVOICE';
   document.getElementById('invCopyType').innerText = isCredit ? 'Credit Note - Original Copy' : isDebit ? 'Debit Note - Original Copy' : isEstimate ? '' : 'Original Copy';
-  var noLabel = isCredit ? 'Credit Note No.' : isDebit ? 'Debit Note No.' : isEstimate ? 'Estimate No.' : 'Invoice No.';
-  document.getElementById('invReceiver').innerHTML = '<b>Contact Person :</b> &nbsp; '+(party.name||'')+'<br><b>Party Details &nbsp; :</b> &nbsp; '+(party.partyName||d0.partyName||'')+'<br><b>Address &nbsp; :</b> &nbsp; '+(d0.partyAddr||'');
-  document.getElementById('invOther').innerHTML = '<b>GSTIN</b> &nbsp; : &nbsp; '+(isEstimate ? '-' : (party.gstin||'-'))+'<br><b>Contact No.</b> &nbsp; : &nbsp; '+(party.phone||'')+'<br><b>'+noLabel+'</b> &nbsp; : &nbsp; '+d0.billNo+'<br><b>Date</b> &nbsp; : &nbsp; '+d0.date+'<br><b>Place of Supply</b> &nbsp; : &nbsp; '+(party.city||'Faizabad')+'<br><b>Party Code</b> &nbsp; : &nbsp; '+d0.partyCode;
-  var head = document.getElementById('invHead');
-  if(isEstimate){
-    head.innerHTML = '<tr style="background:#d9d9d9"><th style="border:1px solid #000;padding:5px">S.No</th><th style="border:1px solid #000;padding:5px;text-align:left">Description of Goods</th><th style="border:1px solid #000;padding:5px">HSN code</th><th style="border:1px solid #000;padding:5px">MRP / Piece</th><th style="border:1px solid #000;padding:5px">Qty</th><th style="border:1px solid #000;padding:5px">Rate</th><th style="border:1px solid #000;padding:5px">Discount</th><th style="border:1px solid #000;padding:5px">Amount</th></tr>';
-  } else if(isIGST){
-    head.innerHTML = '<tr style="background:#d9d9d9"><th style="border:1px solid #000;padding:5px">S.No</th><th style="border:1px solid #000;padding:5px;text-align:left">Description of Goods</th><th style="border:1px solid #000;padding:5px">HSN code</th><th style="border:1px solid #000;padding:5px">MRP / Piece</th><th style="border:1px solid #000;padding:5px">Qty</th><th style="border:1px solid #000;padding:5px">Rate</th><th style="border:1px solid #000;padding:5px">Discount</th><th style="border:1px solid #000;padding:5px">Taxable Value</th><th colspan="2" style="border:1px solid #000;padding:5px">IGST</th></tr><tr style="background:#d9d9d9"><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000;padding:3px">Rate</th><th style="border:1px solid #000;padding:3px">Amount</th></tr>';
-  } else {
-    head.innerHTML = '<tr style="background:#d9d9d9"><th style="border:1px solid #000;padding:5px">S.No</th><th style="border:1px solid #000;padding:5px;text-align:left">Description of Goods</th><th style="border:1px solid #000;padding:5px">HSN code</th><th style="border:1px solid #000;padding:5px">MRP / Piece</th><th style="border:1px solid #000;padding:5px">Qty</th><th style="border:1px solid #000;padding:5px">Rate</th><th style="border:1px solid #000;padding:5px">Discount</th><th style="border:1px solid #000;padding:5px">Taxable Value</th><th colspan="2" style="border:1px solid #000;padding:5px">CGST</th><th colspan="2" style="border:1px solid #000;padding:5px">SGST</th></tr><tr style="background:#d9d9d9"><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000;padding:3px">Rate</th><th style="border:1px solid #000;padding:3px">Amount</th><th style="border:1px solid #000;padding:3px">Rate</th><th style="border:1px solid #000;padding:3px">Amount</th></tr>';
+  var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmtDate(ds){
+    if(!ds) return "";
+    var parts = String(ds).split("-");
+    if(parts.length==3) return parts[2]+"-"+months[Number(parts[1])-1]+"-"+parts[0].slice(2);
+    return ds;
   }
+  function row2(label, value){
+    return '<tr><td style="border:none;padding:4px 4px 4px 10px;vertical-align:top;white-space:nowrap;font-weight:bold;width:112px;font-size:12px">'+label+'</td><td style="border:none;padding:4px 2px;vertical-align:top;width:10px">:</td><td style="border:none;padding:4px 10px 4px 2px;vertical-align:top;word-break:break-word;font-size:12px">'+(value||"")+'</td></tr>';
+  }
+  var noLabel = isCredit ? 'Credit Note No.' : isDebit ? 'Debit Note No.' : isEstimate ? 'Estimate No.' : 'Invoice No.';
+  document.getElementById('invReceiverTbl').innerHTML = row2("Contact Person", party.name||"") + row2("Party Details", party.partyName||d0.partyName||"") + row2("Address", d0.partyAddr||"");
+  document.getElementById('invOtherTbl').innerHTML = row2("GSTIN", isEstimate ? '-' : (party.gstin||'-')) + row2("Contact No.", party.phone||"") + row2(noLabel, d0.billNo) + row2("Date", fmtDate(d0.date)) + row2("Place of Supply", party.city||'Lucknow') + row2("Party Code", d0.partyCode);
+  var invItemTable = document.getElementById('invItemTable');
+  if(isEstimate){
+    invItemTable.innerHTML = '<colgroup><col style="width:35px"><col style="width:280px"><col style="width:80px"><col style="width:80px"><col style="width:45px"><col style="width:80px"><col style="width:70px"><col style="width:100px"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
+  } else if(isIGST){
+    invItemTable.innerHTML = '<colgroup><col style="width:35px"><col style="width:250px"><col style="width:75px"><col style="width:70px"><col style="width:35px"><col style="width:70px"><col style="width:65px"><col style="width:85px"><col style="width:50px"><col style="width:75px"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
+  } else {
+    invItemTable.innerHTML = '<colgroup><col style="width:32px"><col style="width:230px"><col style="width:68px"><col style="width:62px"><col style="width:32px"><col style="width:62px"><col style="width:58px"><col style="width:78px"><col style="width:42px"><col style="width:62px"><col style="width:42px"><col style="width:62px"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
+  }
+  var head = document.getElementById('invHead');
   var body = document.getElementById('invBody');
+  if(isEstimate){
+    head.innerHTML = '<tr style="background:#d9d9d9;-webkit-print-color-adjust:exact;print-color-adjust:exact"><th style="border:1px solid #000;padding:5px">S.No</th><th style="border:1px solid #000;padding:5px;text-align:left">Description of Goods</th><th style="border:1px solid #000;padding:5px">HSN code</th><th style="border:1px solid #000;padding:5px">MRP / Piece</th><th style="border:1px solid #000;padding:5px">Qty</th><th style="border:1px solid #000;padding:5px">Rate</th><th style="border:1px solid #000;padding:5px">Discount</th><th style="border:1px solid #000;padding:5px">Amount</th></tr>';
+  } else if(isIGST){
+    head.innerHTML = '<tr style="background:#d9d9d9;-webkit-print-color-adjust:exact;print-color-adjust:exact"><th style="border:1px solid #000;padding:5px">S.No</th><th style="border:1px solid #000;padding:5px;text-align:left">Description of Goods</th><th style="border:1px solid #000;padding:5px">HSN code</th><th style="border:1px solid #000;padding:5px">MRP / Piece</th><th style="border:1px solid #000;padding:5px">Qty</th><th style="border:1px solid #000;padding:5px">Rate</th><th style="border:1px solid #000;padding:5px">Discount</th><th style="border:1px solid #000;padding:5px">Taxable Value</th><th colspan="2" style="border:1px solid #000;padding:5px">IGST</th></tr><tr style="background:#d9d9d9;-webkit-print-color-adjust:exact;print-color-adjust:exact"><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000;padding:3px">Rate</th><th style="border:1px solid #000;padding:3px">Amount</th></tr>';
+  } else {
+    head.innerHTML = '<tr style="background:#d9d9d9;-webkit-print-color-adjust:exact;print-color-adjust:exact"><th style="border:1px solid #000;padding:5px">S.No</th><th style="border:1px solid #000;padding:5px;text-align:left">Description of Goods</th><th style="border:1px solid #000;padding:5px">HSN code</th><th style="border:1px solid #000;padding:5px">MRP / Piece</th><th style="border:1px solid #000;padding:5px">Qty</th><th style="border:1px solid #000;padding:5px">Rate</th><th style="border:1px solid #000;padding:5px">Discount</th><th style="border:1px solid #000;padding:5px">Taxable Value</th><th colspan="2" style="border:1px solid #000;padding:5px">CGST</th><th colspan="2" style="border:1px solid #000;padding:5px">SGST</th></tr><tr style="background:#d9d9d9;-webkit-print-color-adjust:exact;print-color-adjust:exact"><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000"></th><th style="border:1px solid #000;padding:3px">Rate</th><th style="border:1px solid #000;padding:3px">Amount</th><th style="border:1px solid #000;padding:3px">Rate</th><th style="border:1px solid #000;padding:3px">Amount</th></tr>';
+  }
   body.innerHTML = "";
   var mrpAmt=0, discAmt=0, taxableTot=0, cgstTot=0, sgstTot=0, igstTot=0;
   list.forEach(function(d,i){
@@ -473,7 +515,7 @@ function showInvoice(){
       var rateE = afterDisc / qty;
       mrpAmt+=mrpTotal; discAmt+=(mrpTotal-afterDisc); taxableTot+=afterDisc;
       var trE = document.createElement('tr');
-      trE.innerHTML = '<td style="border:1px solid #000;padding:4px;text-align:center">'+(i+1)+'</td><td style="border:1px solid #000;padding:4px">'+d.pFull+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+(d.hsn||"")+'</td><td style="border:1px solid #000;padding:4px;text-align:right">'+d.mrp.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+qty+'</td><td style="border:1px solid #000;padding:4px;text-align:right">'+rateE.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+(d.disc||0)+'.00%</td><td style="border:1px solid #000;padding:4px;text-align:right">'+afterDisc.toFixed(2)+'</td>';
+      trE.innerHTML = '<td style="border:1px solid #000;padding:4px;text-align:center">'+(i+1)+'</td><td style="border:1px solid #000;padding:4px;word-break:break-word;overflow-wrap:break-word;line-height:1.3">'+d.pFull+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+(d.hsn||"")+'</td><td style="border:1px solid #000;padding:4px;text-align:right">'+d.mrp.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+qty+'</td><td style="border:1px solid #000;padding:4px;text-align:right">'+rateE.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+(d.disc||0)+'.00%</td><td style="border:1px solid #000;padding:4px;text-align:right">'+afterDisc.toFixed(2)+'</td>';
       body.appendChild(trE);
       return;
     }
@@ -487,9 +529,9 @@ function showInvoice(){
     mrpAmt+=mrpTotal; discAmt+=(mrpTotal-afterDisc); taxableTot+=taxable; cgstTot+=cgstAmt; sgstTot+=sgstAmt; igstTot+=igstAmt;
     var tr = document.createElement('tr');
     if(isIGST){
-      tr.innerHTML = '<td style="border:1px solid #000;padding:4px;text-align:center">'+(i+1)+'</td><td style="border:1px solid #000;padding:4px">'+d.pFull+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+(d.hsn||"")+'</td><td style="border:1px solid #000;padding:4px;text-align:right">'+d.mrp.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+qty+'</td><td style="border:1px solid #000;padding:4px;text-align:right">'+rate.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+(d.disc||0)+'.00%</td><td style="border:1px solid #000;padding:4px;text-align:right">'+taxable.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+igstRate+'%</td><td style="border:1px solid #000;padding:4px;text-align:right">'+igstAmt.toFixed(2)+'</td>';
+      tr.innerHTML = '<td style="border:1px solid #000;padding:4px;text-align:center">'+(i+1)+'</td><td style="border:1px solid #000;padding:4px;word-break:break-word;overflow-wrap:break-word;line-height:1.3">'+d.pFull+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+(d.hsn||"")+'</td><td style="border:1px solid #000;padding:4px;text-align:right">'+d.mrp.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+qty+'</td><td style="border:1px solid #000;padding:4px;text-align:right">'+rate.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+(d.disc||0)+'.00%</td><td style="border:1px solid #000;padding:4px;text-align:right">'+taxable.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+igstRate+'%</td><td style="border:1px solid #000;padding:4px;text-align:right">'+igstAmt.toFixed(2)+'</td>';
     } else {
-      tr.innerHTML = '<td style="border:1px solid #000;padding:4px;text-align:center">'+(i+1)+'</td><td style="border:1px solid #000;padding:4px">'+d.pFull+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+(d.hsn||"")+'</td><td style="border:1px solid #000;padding:4px;text-align:right">'+d.mrp.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+qty+'</td><td style="border:1px solid #000;padding:4px;text-align:right">'+rate.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+(d.disc||0)+'.00%</td><td style="border:1px solid #000;padding:4px;text-align:right">'+taxable.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+cgstRate+'%</td><td style="border:1px solid #000;padding:4px;text-align:right">'+cgstAmt.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+sgstRate+'%</td><td style="border:1px solid #000;padding:4px;text-align:right">'+sgstAmt.toFixed(2)+'</td>';
+      tr.innerHTML = '<td style="border:1px solid #000;padding:4px;text-align:center">'+(i+1)+'</td><td style="border:1px solid #000;padding:4px;word-break:break-word;overflow-wrap:break-word;line-height:1.3">'+d.pFull+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+(d.hsn||"")+'</td><td style="border:1px solid #000;padding:4px;text-align:right">'+d.mrp.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+qty+'</td><td style="border:1px solid #000;padding:4px;text-align:right">'+rate.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+(d.disc||0)+'.00%</td><td style="border:1px solid #000;padding:4px;text-align:right">'+taxable.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+cgstRate+'%</td><td style="border:1px solid #000;padding:4px;text-align:right">'+cgstAmt.toFixed(2)+'</td><td style="border:1px solid #000;padding:4px;text-align:center">'+sgstRate+'%</td><td style="border:1px solid #000;padding:4px;text-align:right">'+sgstAmt.toFixed(2)+'</td>';
     }
     body.appendChild(tr);
   });
@@ -502,8 +544,9 @@ function showInvoice(){
   } else {
     totals.innerHTML = '<div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px dashed #000"><b>MRP AMOUNT</b><span>: &nbsp; '+fmt(mrpAmt)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px dashed #000"><b>DISCOUNT AMOUNT</b><span>: &nbsp; '+fmt(discAmt)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px dashed #000"><b>TAXABLE AMOUNT</b><span>: &nbsp; '+fmt(taxableTot)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px dashed #000"><b>CGST AMOUNT</b><span>: &nbsp; '+fmt(cgstTot)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px dashed #000"><b>SGST AMOUNT</b><span>: &nbsp; '+fmt(sgstTot)+'</span></div><div style="display:flex;justify-content:space-between;padding:4px 8px;font-weight:bold"><b>TOTAL AMOUNT</b><span>: &nbsp; '+fmt(total)+'</span></div>';
   }
-  document.getElementById('invoiceBox').style.display='block';
-  document.getElementById('invoiceBox').scrollIntoView();
+  document.getElementById('mainApp').style.display='none';
+  document.getElementById('invoicePage').style.display='block';
+  window.scrollTo(0,0);
 }
 </script>
 </body>
