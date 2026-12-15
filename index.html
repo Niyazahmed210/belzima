@@ -19,7 +19,6 @@ textarea:focus{height:90px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1150px;margin:15px auto}
 button{background:#5b8fd6;color:#fff;border:none;padding:13px 20px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
 #msg{text-align:center;color:green;font-weight:bold}
-#previewBox{max-width:1150px;margin:auto;background:#fff;padding:15px;display:none}
 #tableBox{max-width:1150px;margin:15px auto;background:#fff;padding:10px;display:none;overflow-x:auto}
 #tableBox h3{text-align:center;margin:5px 0 10px}
 table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
@@ -28,10 +27,30 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 tr:nth-child(even) td{background:#f2f2f2}
 .delBtn{background:#e74c3c;padding:5px 10px;font-size:12px;border-radius:5px}
 #grandTotal{text-align:right;font-weight:bold;margin-top:10px;font-size:15px}
+.loginInput{width:100%;padding:12px;margin-bottom:10px;font-size:15px}
 </style>
 </head>
 <body>
 <div style="display:none"><input type="text" name="fake-name"><input type="text" name="fake-address"></div>
+<div id="loginBox" style="max-width:420px;margin:60px auto;background:#fff;padding:25px;border:1px solid #999;border-radius:10px;text-align:center">
+<h2 style="margin:0 0 15px">F N Enterprises - Login</h2>
+<div id="loginForm">
+<input id="loginUserId" class="loginInput" placeholder="User ID" autocomplete="off">
+<input id="loginPass" class="loginInput" type="password" placeholder="Password" autocomplete="off">
+<button onclick="doLogin()" style="width:100%">Login</button>
+<p style="font-size:13px">Naya User hai? <a href="#" onclick="showRegister();return false;">Request bhejo</a></p>
+</div>
+<div id="registerForm" style="display:none">
+<input id="regName" class="loginInput" placeholder="Full Name" autocomplete="off">
+<input id="regUserId" class="loginInput" placeholder="User ID banao" autocomplete="off">
+<input id="regMobile" class="loginInput" placeholder="Mobile Number" autocomplete="off">
+<input id="regPass" class="loginInput" type="password" placeholder="Password banao" autocomplete="off">
+<button onclick="sendRequest()" style="width:100%">Request Bhejo</button>
+<p style="font-size:13px"><a href="#" onclick="showLogin();return false;">Wapas Login pe jao</a></p>
+</div>
+<p id="loginMsg" style="color:green;font-weight:bold"></p>
+</div>
+<div id="mainApp" style="display:none">
 <h1>F N Enterprises</h1>
 <div class="grid">
 <div class="col">
@@ -61,13 +80,11 @@ tr:nth-child(even) td{background:#f2f2f2}
 </div>
 <div class="btns">
 <button onclick="addProduct()">Add Product</button>
-<button onclick="preview()">Preview</button>
 <button onclick="cancelForm()">Cancel</button>
 <button onclick="submitForm()">Submit</button>
 <button onclick="submitForm()">Update Product</button>
 </div>
 <p id="msg"></p>
-<div id="previewBox"></div>
 <div id="tableBox">
 <h3>Bill Details - Product List</h3>
 <table>
@@ -78,8 +95,44 @@ tr:nth-child(even) td{background:#f2f2f2}
 </table>
 <div id="grandTotal"></div>
 </div>
+</div>
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
+function showRegister(){ document.getElementById('loginForm').style.display='none'; document.getElementById('registerForm').style.display='block'; }
+function showLogin(){ document.getElementById('registerForm').style.display='none'; document.getElementById('loginForm').style.display='block'; }
+function sendRequest(){
+  var d = {fullName: document.getElementById('regName').value.trim(), userId: document.getElementById('regUserId').value.trim(), mobile: document.getElementById('regMobile').value.trim(), password: document.getElementById('regPass').value};
+  if(!d.fullName || !d.userId || !d.mobile || !d.password){ document.getElementById('loginMsg').innerText='Sab bhariye!'; return; }
+  document.getElementById('loginMsg').innerText='Request bheji ja rahi hai...';
+  var sc=document.createElement('script');
+  sc.src=SHEET_URL+"?action=requestAccess&data="+encodeURIComponent(JSON.stringify(d))+"&callback=reqDone&_="+Date.now();
+  document.body.appendChild(sc);
+}
+function reqDone(res){
+  if(res.result=="success"){ document.getElementById('loginMsg').innerText='✅ Request bhej di! Admin ke Accept karne ke baad Login hoga.'; showLogin(); }
+  else if(res.result=="exists"){ document.getElementById('loginMsg').innerText='Ye User ID pehle se hai - Status: '+res.status; }
+  else { document.getElementById('loginMsg').innerText='❌ '+res.error; }
+}
+function doLogin(){
+  var d = {userId: document.getElementById('loginUserId').value.trim(), password: document.getElementById('loginPass').value};
+  if(!d.userId || !d.password){ document.getElementById('loginMsg').innerText='User ID aur Password dalo!'; return; }
+  document.getElementById('loginMsg').innerText='Login ho raha hai...';
+  var sc=document.createElement('script');
+  sc.src=SHEET_URL+"?action=login&data="+encodeURIComponent(JSON.stringify(d))+"&callback=loginDone&_="+Date.now();
+  document.body.appendChild(sc);
+}
+function loginDone(res){
+  if(res.result=="success"){
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('mainApp').style.display='block';
+    document.getElementById('msg').innerText='Welcome '+res.fullName+'!';
+  }
+  else if(res.result=="pending"){ document.getElementById('loginMsg').innerText='⏳ Request Pending hai - Admin ne abhi Accept nahi kiya!'; }
+  else if(res.result=="rejected"){ document.getElementById('loginMsg').innerText='❌ Request Reject ho gayi!'; }
+  else if(res.result=="wrongpass"){ document.getElementById('loginMsg').innerText='❌ Password galat hai!'; }
+  else if(res.result=="notfound"){ document.getElementById('loginMsg').innerText='❌ User ID nahi mila - Pehle Request bhejo!'; }
+  else { document.getElementById('loginMsg').innerText='❌ '+res.error; }
+}
 document.getElementById('date').valueAsDate=new Date();
 let loaded=false;
 function showNames(names){let list=document.getElementById('saleByList');list.innerHTML="";names.forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});loaded=true;}
@@ -314,10 +367,9 @@ function renderTable(){
   document.getElementById('grandTotal').innerText='Grand Total: Rs. '+grand.toFixed(2)+' | Actual Total: Rs. '+grandActual.toFixed(2)+' | Net Profit: Rs. '+grandProfit.toFixed(2);
 }
 function deleteRow(i){ ADDED_PRODUCTS.splice(i,1); renderTable(); }
-function preview(){let d=getData();let b=document.getElementById('previewBox');b.style.display='block';b.innerHTML='<b>Bill No:</b> '+d.billNo+' | <b>Party:</b> '+d.partyName+' | <b>Product:</b> '+d.pFull+' | <b>HSN:</b> '+d.hsn+' | <b>Billed Qty:</b> '+d.qty+' '+d.qType+' | <b>Free Qty:</b> '+d.freeQty+' (Free) | <b>MRP:</b> '+d.mrp+' | <b>Actual Amt:</b> '+d.actualAmount+' | <b>Actual Total:</b> '+d.actualTotal.toFixed(2)+' | <b>Net Profit:</b> '+d.netProfit.toFixed(2)+' | <b>Discount:</b> '+d.disc+'% | <b>Total: Rs. '+d.total.toFixed(2)+'</b>';}
 function cancelForm(){
-  document.querySelectorAll('input').forEach(e=>{if(e.type!=='date')e.value=''});
-  document.getElementById('partyAddr').value='';document.getElementById('pFull').value='';document.getElementById('freeQty').value=0;document.getElementById('previewBox').style.display='none';
+  document.querySelectorAll('#mainApp input').forEach(e=>{if(e.type!=='date')e.value=''});
+  document.getElementById('partyAddr').value='';document.getElementById('pFull').value='';document.getElementById('freeQty').value=0;
   ADDED_PRODUCTS=[]; renderTable();
 }
 let saveQueue = [];
