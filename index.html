@@ -615,10 +615,10 @@ function showInvoice(){
   var total = taxableTot + cgstTot + sgstTot + igstTot;
   var totals = document.getElementById('invTotals');
     function totRow(label, val){
-    return '<div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px dotted #000"><b>'+label+'</b><span>: &nbsp; '+fmt(val)+'</span></div>';
+    return '<div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px dashed #000"><b>'+label+'</b><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;text-align:center;font-family:monospace;font-weight:bold">:</span><span style="min-width:110px;text-align:right">'+fmt(val)+'</span></span></div>';
   }
   function totRowLast(label, val){
-    return '<div style="display:flex;justify-content:space-between;padding:4px 8px;font-weight:bold"><b>'+label+'</b><span>: &nbsp; '+fmt(val)+'</span></div>';
+   return '<div style="display:flex;justify-content:space-between;padding:4px 8px;font-weight:bold"><b>'+label+'</b><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;text-align:center;font-family:monospace;font-weight:bold">:</span><span style="min-width:110px;text-align:right">'+fmt(val)+'</span></span></div>';
   }
   if(isEstimate){
     totals.innerHTML = totRow('MRP AMOUNT',mrpAmt) + totRow('DISCOUNT AMOUNT',discAmt) + totRowLast('TOTAL AMOUNT',taxableTot);
