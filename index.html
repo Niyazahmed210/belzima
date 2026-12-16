@@ -233,10 +233,17 @@ function loadBrands(){
 }
 function gotBrands(d){
   if(!d || !d.brands) return;
+  var activeBrands = {};
+  ALL_PRODUCTS.forEach(function(p){
+    var st = (p.status||"").trim().toLowerCase();
+    if(st=="active" && p.brand) activeBrands[p.brand.trim().toLowerCase()] = p.brand.trim();
+  });
+  var list = Object.values(activeBrands);
+  if(list.length>0) d.brands = list;
   d.brands.sort(function(a,b){ return a.toLowerCase().localeCompare(b.toLowerCase()); });
-  var list=document.getElementById('brandList');
-  list.innerHTML="";
-  d.brands.forEach(function(b){ var o=document.createElement('option'); o.value=b; list.appendChild(o); });
+  var listEl=document.getElementById('brandList');
+  listEl.innerHTML="";
+  d.brands.forEach(function(b){ var o=document.createElement('option'); o.value=b; listEl.appendChild(o); });
 }
 loadBrands();
 let ALL_PARTIES=[];
@@ -272,6 +279,14 @@ function fillByName(){
   if(found){ document.getElementById('partyCode').value=found.code; document.getElementById('partyAddr').value=found.addr; }
 }
 let ALL_PRODUCTS=[];
+let CURRENT_PRODUCTS=[];
+function isActive(p){ var st=(p.status||"").trim().toLowerCase(); return st!="inactive" && st!="in-active"; }
+function getCurrentList(){
+  var b=document.getElementById('brand').value.trim().toLowerCase();
+  var base=ALL_PRODUCTS.filter(isActive);
+  if(!b) return base;
+  return base.filter(function(p){ return (p.brand||"").trim().toLowerCase()==b; });
+}
 function loadProducts(){
   var sc=document.createElement('script');
   sc.src=SHEET_URL+"?action=products&callback=gotProducts&_="+Date.now();
@@ -279,7 +294,8 @@ function loadProducts(){
 }
 function gotProducts(d){
   if(!d || !d.products) return;
-  ALL_PRODUCTS=d.products;
+  ALL_PRODUCTS=d.products.filter(isActive);
+  CURRENT_PRODUCTS=ALL_PRODUCTS;
   buildProductLists(ALL_PRODUCTS);
   buildTypeSubLocal(ALL_PRODUCTS);
 }
@@ -309,18 +325,25 @@ function buildTypeSubLocal(list){
 loadProducts();
 document.getElementById('brand').addEventListener('change', filterByBrand);
 function filterByBrand(){
-  var b=document.getElementById('brand').value.trim().toLowerCase();
-  if(!b){ buildProductLists(ALL_PRODUCTS); buildTypeSubLocal(ALL_PRODUCTS); return; }
-  var f=ALL_PRODUCTS.filter(function(p){ return p.brand.toLowerCase()==b; });
-  if(f.length>0) buildProductLists(f); else buildProductLists(ALL_PRODUCTS);
-  buildTypeSubLocal(ALL_PRODUCTS);
+  document.getElementById('pType').value='';
+  document.getElementById('pSub').value='';
+  document.getElementById('pFull').value='';
+  document.getElementById('pCode').value='';
+  document.getElementById('mrp').value='';
+  document.getElementById('actualAmt').value='';
+  window.CUR_HSN=""; window.CUR_CGST=0; window.CUR_SGST=0; window.CUR_IGST=0;
+  CURRENT_PRODUCTS=getCurrentList();
+  buildProductLists(CURRENT_PRODUCTS);
+  buildTypeSubLocal(CURRENT_PRODUCTS);
 }
 document.getElementById('pType').addEventListener('change', filterByType);
 function filterByType(){
   var t=document.getElementById('pType').value.trim().toLowerCase();
   if(!t) return;
-  var f=ALL_PRODUCTS.filter(function(p){ return p.type.toLowerCase()==t; });
+  var base=getCurrentList();
+  var f=base.filter(function(p){ return (p.type||"").toLowerCase()==t; });
   if(f.length==0) return;
+  CURRENT_PRODUCTS=f;
   var codeList=document.getElementById('productCodeList');
   var nameList=document.getElementById('productNameList');
   codeList.innerHTML=""; nameList.innerHTML="";
@@ -334,13 +357,22 @@ function filterByType(){
   subs.sort(function(a,b){ return a.toLowerCase().localeCompare(b.toLowerCase()); });
   subList.innerHTML="";
   subs.forEach(function(s){ var o=document.createElement('option'); o.value=s; subList.appendChild(o); });
+  document.getElementById('pFull').value=''; document.getElementById('pCode').value='';
+  document.getElementById('pSub').value='';
 }
 document.getElementById('pSub').addEventListener('change', filterBySub);
 function filterBySub(){
   var s=document.getElementById('pSub').value.trim().toLowerCase();
   if(!s) return;
-  var f=ALL_PRODUCTS.filter(function(p){ return p.sub.toLowerCase()==s; });
+  var base=getCurrentList();
+  var t=document.getElementById('pType').value.trim().toLowerCase();
+  var f=base.filter(function(p){
+    var okSub=(p.sub||"").toLowerCase()==s;
+    var okType=!t || (p.type||"").toLowerCase()==t;
+    return okSub && okType;
+  });
   if(f.length==0) return;
+  CURRENT_PRODUCTS=f;
   var codeList=document.getElementById('productCodeList');
   var nameList=document.getElementById('productNameList');
   codeList.innerHTML=""; nameList.innerHTML="";
@@ -348,23 +380,40 @@ function filterBySub(){
     var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
     var o2=document.createElement('option'); o2.value=p.desc+" | Rs."+p.mrp; nameList.appendChild(o2);
   });
+  document.getElementById('pFull').value=''; document.getElementById('pCode').value='';
 }
 document.getElementById('pCode').addEventListener('change', fillByPCode);
 function fillByPCode(){
   var code=document.getElementById('pCode').value.trim().toLowerCase();
   if(!code) return;
-  var found=ALL_PRODUCTS.find(function(p){ return p.code.toLowerCase()==code; });
-  if(found) fillProduct(found);
+  var base=getCurrentList();
+  var found=base.find(function(p){ return p.code.toLowerCase()==code; });
+  if(!found) found=ALL_PRODUCTS.find(function(p){ return p.code.toLowerCase()==code; });
+  if(found){
+    if((found.brand||"").trim() && document.getElementById('brand').value.trim().toLowerCase() != (found.brand||"").trim().toLowerCase()){
+      document.getElementById('brand').value=found.brand;
+      filterByBrand();
+    }
+    fillProduct(found);
+  }
 }
 document.getElementById('pFull').addEventListener('change', fillByPName);
 function fillByPName(){
   var raw=document.getElementById('pFull').value.trim();
   if(!raw) return;
   var val=raw.split("|")[0].trim().toLowerCase();
-  var found=ALL_PRODUCTS.find(function(p){ return p.desc.toLowerCase()==val; });
-  if(found){ fillProduct(found); return; }
+  var base=getCurrentList();
+  var found=base.find(function(p){ return p.desc.toLowerCase()==val; });
+  if(!found) found=ALL_PRODUCTS.find(function(p){ return p.desc.toLowerCase()==val; });
+  if(found){
+    if((found.brand||"").trim() && document.getElementById('brand').value.trim().toLowerCase() != (found.brand||"").trim().toLowerCase()){
+      document.getElementById('brand').value=found.brand;
+      filterByBrand();
+    }
+    fillProduct(found); return;
+  }
   if(/^\d+$/.test(val)){
-    var byMrp=ALL_PRODUCTS.find(function(p){ return String(p.mrp)==val; });
+    var byMrp=base.find(function(p){ return String(p.mrp)==val; });
     if(byMrp) fillProduct(byMrp);
   }
 }
@@ -565,12 +614,18 @@ function showInvoice(){
   });
   var total = taxableTot + cgstTot + sgstTot + igstTot;
   var totals = document.getElementById('invTotals');
+  function totRow(label, val, bold){
+    return '<div style="display:flex;align-items:flex-end;padding:3px 8px;border-bottom:2px solid #000;'+(bold?'font-weight:bold;':'')+'"><b>'+label+'</b><span style="flex:1;border-bottom:1.5px dotted #000;margin:0 6px 3px"></span><span>: &nbsp; '+fmt(val)+'</span></div>';
+  }
+  function totRowLast(label, val){
+    return '<div style="display:flex;align-items:flex-end;padding:4px 8px;font-weight:bold"><b>'+label+'</b><span style="flex:1;border-bottom:1.5px dotted #000;margin:0 6px 3px"></span><span>: &nbsp; '+fmt(val)+'</span></div>';
+  }
   if(isEstimate){
-    totals.innerHTML = '<div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>MRP AMOUNT</b><span>: &nbsp; '+fmt(mrpAmt)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>DISCOUNT AMOUNT</b><span>: &nbsp; '+fmt(discAmt)+'</span></div><div style="display:flex;justify-content:space-between;padding:4px 8px;font-weight:bold"><b>TOTAL AMOUNT</b><span>: &nbsp; '+fmt(taxableTot)+'</span></div>';
+    totals.innerHTML = totRow('MRP AMOUNT',mrpAmt) + totRow('DISCOUNT AMOUNT',discAmt) + totRowLast('TOTAL AMOUNT',taxableTot);
   } else if(isIGST){
-    totals.innerHTML = '<div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>MRP AMOUNT</b><span>: &nbsp; '+fmt(mrpAmt)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>DISCOUNT AMOUNT</b><span>: &nbsp; '+fmt(discAmt)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>TAXABLE AMOUNT</b><span>: &nbsp; '+fmt(taxableTot)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>CGST AMOUNT</b><span>: &nbsp; '+fmt(0)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>SGST AMOUNT</b><span>: &nbsp; '+fmt(0)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>IGST AMOUNT</b><span>: &nbsp; '+fmt(igstTot)+'</span></div><div style="display:flex;justify-content:space-between;padding:4px 8px;font-weight:bold"><b>TOTAL AMOUNT</b><span>: &nbsp; '+fmt(total)+'</span></div>';
+    totals.innerHTML = totRow('MRP AMOUNT',mrpAmt) + totRow('DISCOUNT AMOUNT',discAmt) + totRow('TAXABLE AMOUNT',taxableTot) + totRow('CGST AMOUNT',0) + totRow('SGST AMOUNT',0) + totRow('IGST AMOUNT',igstTot) + totRowLast('TOTAL AMOUNT',total);
   } else {
-    totals.innerHTML = '<div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>MRP AMOUNT</b><span>: &nbsp; '+fmt(mrpAmt)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>DISCOUNT AMOUNT</b><span>: &nbsp; '+fmt(discAmt)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>TAXABLE AMOUNT</b><span>: &nbsp; '+fmt(taxableTot)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>CGST AMOUNT</b><span>: &nbsp; '+fmt(cgstTot)+'</span></div><div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px solid #000"><b>SGST AMOUNT</b><span>: &nbsp; '+fmt(sgstTot)+'</span></div><div style="display:flex;justify-content:space-between;padding:4px 8px;font-weight:bold"><b>TOTAL AMOUNT</b><span>: &nbsp; '+fmt(total)+'</span></div>';
+    totals.innerHTML = totRow('MRP AMOUNT',mrpAmt) + totRow('DISCOUNT AMOUNT',discAmt) + totRow('TAXABLE AMOUNT',taxableTot) + totRow('CGST AMOUNT',cgstTot) + totRow('SGST AMOUNT',sgstTot) + totRowLast('TOTAL AMOUNT',total);
   }
   document.getElementById('mainApp').style.display='none';
   document.getElementById('invoicePage').style.display='block';
