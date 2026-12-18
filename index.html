@@ -35,7 +35,7 @@ tr:nth-child(even) td{background:#f2f2f2}
 #invoiceBox td{background:#fff!important;border:none!important}
 #invItemTable th,#invItemTable td{padding:5px 4px!important;font-variant-numeric:tabular-nums!important;letter-spacing:0}
 #invItemTable th,#invItemTable td{text-align:center!important}
-#invBody td{border:none!important;border-bottom:none!important}
+#invBody td{border:none!important;border-bottom:none!important;vertical-align:middle!important}
 #invItemTable td{border-bottom:none!important}
 #invReceiverTbl td,#invOtherTbl td{text-align:left!important}
 #invReceiverTbl td:first-child,#invOtherTbl td:first-child{text-align:left!important}
@@ -44,6 +44,8 @@ tr:nth-child(even) td{background:#f2f2f2}
 #invTotals div:last-child{border-bottom:none!important}
 #invTotals{border-left:1px dashed #aaa!important;border-color:#aaa!important}
 #amtWordsRow{border-top:1px dashed #aaa!important;border-color:#aaa!important}
+#totalsWrap{page-break-inside:avoid;break-inside:avoid}
+thead{display:table-header-group}
 @page{ size:A4; margin:0; }
 @media print{
   html,body{width:210mm;height:297mm;margin:0!important;padding:0!important;background:#fff}
@@ -53,11 +55,15 @@ tr:nth-child(even) td{background:#f2f2f2}
   .noPrint{display:none!important}
   #invoiceBox{display:flex!important;flex-direction:column!important;margin:0!important;max-width:210mm!important;width:210mm!important;min-height:297mm!important;height:297mm!important;border:none!important;border:2px solid #000!important;box-sizing:border-box;page-break-inside:avoid;break-inside:avoid;overflow:hidden!important}
   #invoiceBox *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #invoiceBoxDup{display:flex!important;flex-direction:column!important;margin:0!important;max-width:210mm!important;width:210mm!important;min-height:297mm!important;height:297mm!important;border:2px solid #000!important;box-sizing:border-box;page-break-before:always!important;page-break-inside:avoid;break-inside:avoid;overflow:hidden!important}
+  #invoiceBoxDup *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   #invFill{flex:1!important}
   #invItemTable{width:100%!important;table-layout:fixed!important}
   #invItemTable th,#invItemTable td{word-break:break-word!important;overflow-wrap:break-word!important;padding:5px 4px!important;font-size:10px!important;text-align:center!important}
   #invBody td{border:none!important}
   #invReceiverTbl td,#invOtherTbl td{text-align:left!important}
+  thead{display:table-header-group!important}
+  #totalsWrap{page-break-inside:avoid!important;break-inside:avoid!important}
 }
 </style>
 </head>
@@ -150,12 +156,15 @@ tr:nth-child(even) td{background:#f2f2f2}
 </div>
 <div style="overflow:visible;width:100%"><table id="invItemTable" style="width:100%;border-collapse:collapse;font-size:10px;white-space:normal;table-layout:fixed"><thead id="invHead"></thead><tbody id="invBody"></tbody></table></div>
 <div id="invFill" style="flex:1;min-height:40px"></div>
-<div style="display:flex;border-top:2px solid #000;font-size:12px"><div style="flex:1"></div><div style="width:340px;max-width:55%;border-left:1px dashed #aaa" id="invTotals"></div></div>
-<div id="amtWordsRow" style="padding:7px 12px;border-top:1px dashed #aaa;font-size:12px;text-align:left"><b>Amount in Words:</b> Rupees <span id="amtWords"></span> Only</div>
+<div id="totalsWrap">
+<div style="display:flex;border-top:2px solid #000;font-size:12px"><div style="flex:1"></div><div style="width:340px;max-width:55%;border-left:1px dashed #aaa;font-size:11px" id="invTotals"></div></div>
+<div id="amtWordsRow" style="padding:7px 12px;border-top:1px dashed #aaa;font-size:13.5px;text-align:left"><b>Amount in Words:</b> Rupees <span id="amtWords"></span> Only</div>
+</div>
 <table style="width:100%;border-collapse:collapse;border-top:2px solid #000;font-size:12px;white-space:normal;table-layout:fixed"><tr><td style="border:none;padding:6px 12px;line-height:1.5;vertical-align:top;text-align:left;color:#000;width:68%"><b>Bank Details :-</b><br>Firm Name : F N Enterprises<br>Account Number : 42968903840<br>Bank Name : State Bank of India<br>IFSC Code : SBIN0001526<br>Branch Name : Aminabad<br><b>Note : Cheque Return Chages 500/- Rs.</b></td><td style="border:none;padding:8px;text-align:center;vertical-align:middle;width:32%"><img src="qr.png" onerror="this.style.display='none';document.getElementById('qrFail').style.display='block'" style="width:120px;height:120px;border:1px solid #000"><div id="qrFail" style="display:none;font-size:11px;color:red">QR nahi mila - qr.png upload karo</div><div style="font-size:9px">Scan to Pay</div></td></tr></table>
 <div style="display:flex;justify-content:space-between;border-top:2px solid #000;border-bottom:2px solid #000;font-size:12px;padding:6px 12px;min-height:55px"><span><br><br><b>Receiver's Signature &nbsp; :</b></span><span style="text-align:right"><b>For F N Enterprises</b><br><br><br><b>Authorised Signatory</b></span></div>
 <div class="noPrint" style="text-align:center;padding:10px"><button onclick="window.print()" style="background:#000">Print / PDF</button> <button onclick="backToBill()">Band Karo / Back</button></div>
 </div>
+<div id="invoiceBoxDup" style="max-width:900px;margin:20px auto 0;background:#fff;border:2px solid #000;font-family:Arial;color:#000;display:flex;flex-direction:column"></div>
 </div>
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
@@ -573,11 +582,11 @@ function showInvoice(){
   document.getElementById('invOtherTbl').innerHTML = row2("GSTIN", isEstimate ? '-' : (party.gstin||'-')) + row2("Contact No.", party.phone||"") + row2(noLabel, d0.billNo) + row2("Date", fmtDate(d0.date)) + row2("Place of Supply", party.city||'Lucknow') + row2("Party Code", d0.partyCode);
   var invItemTable = document.getElementById('invItemTable');
   if(isEstimate){
-    invItemTable.innerHTML = '<colgroup><col style="width:5%"><col style="width:35%"><col style="width:10%"><col style="width:10%"><col style="width:6%"><col style="width:10%"><col style="width:9%"><col style="width:15%"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
+    invItemTable.innerHTML = '<colgroup><col style="width:5%"><col style="width:40%"><col style="width:9%"><col style="width:9%"><col style="width:6%"><col style="width:9%"><col style="width:8%"><col style="width:14%"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
   } else if(isIGST){
-    invItemTable.innerHTML = '<colgroup><col style="width:4%"><col style="width:28%"><col style="width:9%"><col style="width:8%"><col style="width:5%"><col style="width:8%"><col style="width:8%"><col style="width:10%"><col style="width:8%"><col style="width:12%"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
+    invItemTable.innerHTML = '<colgroup><col style="width:4%"><col style="width:34%"><col style="width:8%"><col style="width:7%"><col style="width:5%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:7%"><col style="width:12%"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
   } else {
-    invItemTable.innerHTML = '<colgroup><col style="width:4%"><col style="width:24%"><col style="width:8%"><col style="width:7%"><col style="width:4%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:6%"><col style="width:8%"><col style="width:6%"><col style="width:10%"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
+    invItemTable.innerHTML = '<colgroup><col style="width:4%"><col style="width:32%"><col style="width:7%"><col style="width:7%"><col style="width:4%"><col style="width:6%"><col style="width:6%"><col style="width:8%"><col style="width:5%"><col style="width:7%"><col style="width:5%"><col style="width:9%"></colgroup><thead id="invHead"></thead><tbody id="invBody"></tbody>';
   }
   var head = document.getElementById('invHead');
   var body = document.getElementById('invBody');
@@ -647,6 +656,11 @@ function showInvoice(){
   }
   var grandForWords = isEstimate ? taxableTot : total;
   document.getElementById('amtWords').textContent = inWords(grandForWords);
+  var dupBox = document.getElementById('invoiceBoxDup');
+  if(dupBox){
+    dupBox.innerHTML = document.getElementById('invoiceBox').innerHTML;
+    dupBox.innerHTML = dupBox.innerHTML.replace('Original Copy','Duplicate Copy').replace('Credit Note - Original Copy','Credit Note - Duplicate Copy').replace('Debit Note - Original Copy','Debit Note - Duplicate Copy');
+  }
   document.getElementById('mainApp').style.display='none';
   document.getElementById('invoicePage').style.display='block';
   window.scrollTo(0,0);
