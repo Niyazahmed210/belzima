@@ -71,7 +71,6 @@ tr{page-break-inside:avoid;break-inside:avoid}
 </head>
 <body>
 <div style="display:none"><input type="text" name="fake-name"><input type="text" name="fake-address"></div>
-<!-- ===== 1. LOGIN KA CODE ===== -->
 <div id="loginBox" style="max-width:420px;margin:60px auto;background:#fff;padding:25px;border:1px solid #999;border-radius:10px;text-align:center">
 <h2 style="margin:0 0 15px;font-size:20px">F N Enterprises - Login</h2>
 <div id="loginForm">
@@ -90,7 +89,6 @@ tr{page-break-inside:avoid;break-inside:avoid}
 </div>
 <p id="loginMsg" style="color:green;font-weight:bold;font-size:14px"></p>
 </div>
-<!-- ===== 2. BILLING KA CODE ===== -->
 <div id="mainApp" style="display:none">
 <div id="topBar" style="display:flex;justify-content:space-between;align-items:center;max-width:1150px;margin:auto;padding:5px">
 <span id="userInfo" style="font-weight:bold;font-size:14px">Welcome!</span>
@@ -142,7 +140,6 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <div id="grandTotal"></div>
 </div>
 </div>
-<!-- ===== 3. INVOICE / PRINT KA CODE ===== -->
 <div id="invoicePage" style="display:none">
 <div class="noPrint" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto 10px;padding:5px">
 <button onclick="backToBill()" style="background:#333;padding:10px 18px">← Back</button>
@@ -158,7 +155,6 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <div id="invoiceBoxDup" style="max-width:900px;margin:20px auto 0"></div>
 </div>
 <script>
-// ===== 4. SCRIPT KA CODE =====
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
 function printOriginal(){ document.body.classList.remove('print-duplicate'); document.body.classList.add('print-original'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('print-original'); },500); },100); }
 function printDuplicate(){ document.body.classList.remove('print-original'); document.body.classList.add('print-duplicate'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('print-duplicate'); },500); },100); }
@@ -593,6 +589,13 @@ function showInvoice(){
     colGroup = '<colgroup><col style="width:4%"><col style="width:28%"><col style="width:8%"><col style="width:7%"><col style="width:5%"><col style="width:7%"><col style="width:6%"><col style="width:9%"><col style="width:4%"><col style="width:7%"><col style="width:4%"><col style="width:11%"></colgroup>';
     headHTML = '<tr style="background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact"><th style="border-bottom:2px solid #000!important;padding:5px;text-align:center">S.No</th><th style="border-bottom:2px solid #000!important;padding:5px;text-align:center">Description of Goods</th><th style="border-bottom:2px solid #000!important;padding:5px;text-align:center">HSN code</th><th style="border-bottom:2px solid #000!important;padding:5px;text-align:center">MRP / Piece</th><th style="border-bottom:2px solid #000!important;padding:5px;text-align:center">Qty</th><th style="border-bottom:2px solid #000!important;padding:5px;text-align:center">Rate</th><th style="border-bottom:2px solid #000!important;padding:5px;text-align:center">Disc.</th><th style="border-bottom:2px solid #000!important;padding:5px;text-align:center">Taxable Value</th><th colspan="2" style="border-bottom:2px solid #000!important;padding:5px;text-align:center">CGST</th><th colspan="2" style="border-bottom:2px solid #000!important;padding:5px;text-align:center">SGST</th></tr><tr style="background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact"><th style="border-bottom:2px solid #000!important"></th><th style="border-bottom:2px solid #000!important"></th><th style="border-bottom:2px solid #000!important"></th><th style="border-bottom:2px solid #000!important"></th><th style="border-bottom:2px solid #000!important"></th><th style="border-bottom:2px solid #000!important"></th><th style="border-bottom:2px solid #000!important"></th><th style="border-bottom:2px solid #000!important"></th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Rate</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Amount</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Rate</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Amount</th></tr>';
   }
+  // ===== 3 CONDITION - Font Size Auto =====
+  // Condition 1: 16 tak - Normal, Condition 2: 17-20 - Chota Font ek Page pe, Condition 3: 21+ - 18 per Page
+  var totalCount = list.filter(function(d){ return (d.qty||0)>0 || (d.freeQty||0)>0; }).length;
+  if(totalCount==0) totalCount = list.length;
+  var isCompact = (totalCount > 16 && totalCount <= 20);
+  var ROW_PAD = isCompact ? '3px' : '6px';
+  var ROW_FONT = isCompact ? '9px' : '10px';
   var mrpAmt=0, discAmt=0, taxableTot=0, cgstTot=0, sgstTot=0, igstTot=0;
   var allRows = [];
   list.forEach(function(d,i){
@@ -609,7 +612,7 @@ function showInvoice(){
     if(isEstimate){
       if(isFreeRow){ mrpAmt+=mrpTotal; discAmt+=mrpTotal; }
       else { mrpAmt+=mrpTotal; discAmt+=(mrpTotal-afterDisc); taxableTot+=afterDisc; }
-      allRows.push('<tr><td style="border:none!important;padding:6px 4px;text-align:center;background:#fff!important">'+(allRows.length+1)+'</td><td style="border:none!important;padding:6px 8px;background:#fff!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:10px!important">'+d.pFull+'</td><td style="border:none!important;padding:6px 4px;text-align:center;background:#fff!important;white-space:nowrap!important">'+(d.hsn||"")+'</td><td style="border:none!important;padding:6px 4px;text-align:center;background:#fff!important">'+d.mrp.toFixed(2)+'</td><td style="border:none!important;padding:6px 4px;text-align:center;background:#fff!important">'+qty+'</td><td style="border:none!important;padding:6px 4px;text-align:center;background:#fff!important">'+displayRate.toFixed(2)+'</td><td style="border:none!important;padding:6px 4px;text-align:center;background:#fff!important">'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td style="border:none!important;padding:6px 4px;text-align:center;background:#fff!important">'+afterDisc.toFixed(2)+'</td></tr>');
+      allRows.push('<tr><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;font-size:'+ROW_FONT+'!important">'+(allRows.length+1)+'</td><td style="border:none!important;padding:'+ROW_PAD+' 8px;background:#fff!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:'+ROW_FONT+'!important">'+d.pFull+'</td><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;white-space:nowrap!important;font-size:'+ROW_FONT+'!important">'+(d.hsn||"")+'</td><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;font-size:'+ROW_FONT+'!important">'+d.mrp.toFixed(2)+'</td><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;font-size:'+ROW_FONT+'!important">'+qty+'</td><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;font-size:'+ROW_FONT+'!important">'+displayRate.toFixed(2)+'</td><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;font-size:'+ROW_FONT+'!important">'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;font-size:'+ROW_FONT+'!important">'+afterDisc.toFixed(2)+'</td></tr>');
       return;
     }
     var rate = displayRate;
@@ -623,11 +626,11 @@ function showInvoice(){
       if(isIGST){ igstAmt = taxable * (igstRate/100); } else { cgstAmt = taxable * (cgstRate/100); sgstAmt = taxable * (sgstRate/100); }
       mrpAmt+=mrpTotal; discAmt+=(mrpTotal-afterDisc); taxableTot+=taxable; cgstTot+=cgstAmt; sgstTot+=sgstAmt; igstTot+=igstAmt;
     }
-    var cell = 'style="border:none!important;padding:6px 3px;background:#fff!important';
+    var cell = 'style="border:none!important;padding:'+ROW_PAD+' 3px;background:#fff!important;font-size:'+ROW_FONT+'!important';
     if(isIGST){
-      allRows.push('<tr><td '+cell+';text-align:center">'+(allRows.length+1)+'</td><td '+cell+';padding-left:8px;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:10px!important">'+d.pFull+'</td><td '+cell+';text-align:center;white-space:nowrap!important">'+(d.hsn||"")+'</td><td '+cell+';text-align:center">'+d.mrp.toFixed(2)+'</td><td '+cell+';text-align:center">'+qty+'</td><td '+cell+';text-align:center">'+rate.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+';text-align:center">'+taxable.toFixed(2)+'</td><td '+cell+';text-align:center">'+showIgstRate+'%</td><td '+cell+';text-align:center">'+igstAmt.toFixed(2)+'</td></tr>');
+      allRows.push('<tr><td '+cell+';text-align:center">'+(allRows.length+1)+'</td><td '+cell+';padding-left:8px;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important">'+d.pFull+'</td><td '+cell+';text-align:center;white-space:nowrap!important">'+(d.hsn||"")+'</td><td '+cell+';text-align:center">'+d.mrp.toFixed(2)+'</td><td '+cell+';text-align:center">'+qty+'</td><td '+cell+';text-align:center">'+rate.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+';text-align:center">'+taxable.toFixed(2)+'</td><td '+cell+';text-align:center">'+showIgstRate+'%</td><td '+cell+';text-align:center">'+igstAmt.toFixed(2)+'</td></tr>');
     } else {
-      allRows.push('<tr><td '+cell+';text-align:center">'+(allRows.length+1)+'</td><td '+cell+';padding-left:8px;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:10px!important">'+d.pFull+'</td><td '+cell+';text-align:center;white-space:nowrap!important">'+(d.hsn||"")+'</td><td '+cell+';text-align:center">'+d.mrp.toFixed(2)+'</td><td '+cell+';text-align:center">'+qty+'</td><td '+cell+';text-align:center">'+rate.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+';text-align:center">'+taxable.toFixed(2)+'</td><td '+cell+';text-align:center">'+showCgstRate+'%</td><td '+cell+';text-align:center">'+cgstAmt.toFixed(2)+'</td><td '+cell+';text-align:center">'+showSgstRate+'%</td><td '+cell+';text-align:center">'+sgstAmt.toFixed(2)+'</td></tr>');
+      allRows.push('<tr><td '+cell+';text-align:center">'+(allRows.length+1)+'</td><td '+cell+';padding-left:8px;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important">'+d.pFull+'</td><td '+cell+';text-align:center;white-space:nowrap!important">'+(d.hsn||"")+'</td><td '+cell+';text-align:center">'+d.mrp.toFixed(2)+'</td><td '+cell+';text-align:center">'+qty+'</td><td '+cell+';text-align:center">'+rate.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+';text-align:center">'+taxable.toFixed(2)+'</td><td '+cell+';text-align:center">'+showCgstRate+'%</td><td '+cell+';text-align:center">'+cgstAmt.toFixed(2)+'</td><td '+cell+';text-align:center">'+showSgstRate+'%</td><td '+cell+';text-align:center">'+sgstAmt.toFixed(2)+'</td></tr>');
     }
   });
   var total = taxableTot + cgstTot + sgstTot + igstTot;
@@ -643,9 +646,10 @@ function showInvoice(){
   else { totalsHTML = totRow('MRP AMOUNT',mrpAmt) + totRow('DISCOUNT AMOUNT',discAmt) + totRow('TAXABLE AMOUNT',taxableTot) + totRow('CGST AMOUNT',cgstTot) + totRow('SGST AMOUNT',sgstTot) + totRowLast('TOTAL AMOUNT',total); }
   var grandForWords = isEstimate ? taxableTot : total;
   var wordsText = inWords(grandForWords);
-  var PAGE_SIZE = 25;
+  // ===== PAGINATION - 20 tak 1 Page, 21+ pe 18 per Page =====
   var pages = [];
-  for(var p=0;p<allRows.length;p+=PAGE_SIZE){ pages.push(allRows.slice(p,p+PAGE_SIZE)); }
+  if(allRows.length <= 20){ pages = [allRows]; }
+  else { for(var p=0;p<allRows.length;p+=18){ pages.push(allRows.slice(p,p+18)); } }
   if(pages.length==0) pages=[[]];
   function buildPages(copyLabel){
     var html='';
