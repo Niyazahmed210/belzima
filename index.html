@@ -3,7 +3,6 @@
 <head>
 <title>Tax Invoice</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- ================= STYLE / DESIGN KA CODE - YAHAN SE SHURU ================= -->
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial;background:#e8e8e8;margin:0;padding:10px}
@@ -29,7 +28,7 @@ tr:nth-child(even) td{background:#f2f2f2}
 .delBtn{background:#e74c3c;padding:5px 10px;font-size:12px;border-radius:5px}
 #grandTotal{text-align:right;font-weight:bold;margin-top:10px;font-size:14px}
 .loginInput{width:100%;padding:12px;margin-bottom:10px;font-size:15px}
-.invoiceBox{font-size:12px;border:2px solid #000!important}
+.invoiceBox{font-size:12px;border:2px solid #000!important;min-height:297mm!important;display:flex;flex-direction:column}
 .invoiceBox td,.invoiceBox th{font-size:11px!important;line-height:1.3}
 .invoiceBox .invTitle{font-size:19px!important}
 .invoiceBox th{background:#e8e8e8!important;color:#000!important;border:none!important;border-bottom:2px solid #000!important}
@@ -41,9 +40,11 @@ tr:nth-child(even) td{background:#f2f2f2}
 .invBody td:nth-child(3){white-space:nowrap!important}
 .invItemTable td{border-bottom:none!important}
 .invoiceBox,.invoiceBox *{border-color:#000!important}
-#totalsWrap{page-break-inside:avoid;break-inside:avoid}
+#totalsWrap{page-break-inside:avoid;break-inside:avoid;margin-top:auto}
 thead{display:table-header-group}
 tr{page-break-inside:avoid;break-inside:avoid}
+.invPage{page-break-after:always;break-after:page}
+.invPage:last-child{page-break-after:auto;break-after:auto}
 @page{ size:A4; margin:0; }
 @media print{
   html,body{width:210mm;margin:0!important;padding:0!important;background:#fff;height:auto!important}
@@ -51,7 +52,7 @@ tr{page-break-inside:avoid;break-inside:avoid}
   #loginBox,#mainApp{display:none!important}
   #invoicePage{display:block!important;width:210mm!important;max-width:210mm!important;margin:0!important;padding:0!important}
   .noPrint{display:none!important}
-  .invoiceBox{display:flex!important;flex-direction:column!important;margin:0!important;max-width:210mm!important;width:210mm!important;height:auto!important;border:2px solid #000!important;box-sizing:border-box;page-break-inside:auto!important;break-inside:auto!important;overflow:visible!important}
+  .invoiceBox{display:flex!important;flex-direction:column!important;margin:0!important;max-width:210mm!important;width:210mm!important;height:auto!important;min-height:297mm!important;border:2px solid #000!important;box-sizing:border-box;page-break-inside:auto!important;break-inside:auto!important;overflow:visible!important}
   .invoiceBox *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   #invoiceBoxDup{page-break-before:always!important;margin-top:0!important}
   .invItemTable{width:100%!important;table-layout:fixed!important}
@@ -61,20 +62,16 @@ tr{page-break-inside:avoid;break-inside:avoid}
   .invBody td:nth-child(3){white-space:nowrap!important}
   thead{display:table-header-group!important}
   tr{page-break-inside:avoid!important;break-inside:avoid!important}
-  #totalsWrap{page-break-inside:avoid!important;break-inside:avoid!important}
+  #totalsWrap{page-break-inside:avoid!important;break-inside:avoid!important;margin-top:auto!important}
   body.print-original #invoiceBoxDup{display:none!important}
   body.print-duplicate #invoiceBox{display:none!important}
   body.print-duplicate #invoiceBoxDup{page-break-before:auto!important}
 }
 </style>
-<!-- ================= STYLE / DESIGN KA CODE - YAHAN KHATAM ================= -->
 </head>
 <body>
 <div style="display:none"><input type="text" name="fake-name"><input type="text" name="fake-address"></div>
-
-<!-- ============================================================ -->
-<!-- ===== 1. LOGIN KA CODE - YAHAN SE SHURU - PASSWORD / OTP / NEW USER ===== -->
-<!-- ============================================================ -->
+<!-- ===== 1. LOGIN KA CODE - YAHAN SE SHURU ===== -->
 <div id="loginBox" style="max-width:420px;margin:60px auto;background:#fff;padding:25px;border:1px solid #999;border-radius:10px;text-align:center">
 <h2 style="margin:0 0 15px;font-size:20px">F N Enterprises - Login</h2>
 <div id="loginForm">
@@ -94,10 +91,7 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <p id="loginMsg" style="color:green;font-weight:bold;font-size:14px"></p>
 </div>
 <!-- ===== 1. LOGIN KA CODE - YAHAN KHATAM ===== -->
-
-<!-- ============================================================ -->
-<!-- ===== 2. BILLING KA CODE - YAHAN SE SHURU - BILL BANANE WALA FORM ===== -->
-<!-- ============================================================ -->
+<!-- ===== 2. BILLING KA CODE - YAHAN SE SHURU ===== -->
 <div id="mainApp" style="display:none">
 <div id="topBar" style="display:flex;justify-content:space-between;align-items:center;max-width:1150px;margin:auto;padding:5px">
 <span id="userInfo" style="font-weight:bold;font-size:14px">Welcome!</span>
@@ -150,10 +144,7 @@ tr{page-break-inside:avoid;break-inside:avoid}
 </div>
 </div>
 <!-- ===== 2. BILLING KA CODE - YAHAN KHATAM ===== -->
-
-<!-- ============================================================ -->
 <!-- ===== 3. INVOICE / PRINT KA CODE - YAHAN SE SHURU ===== -->
-<!-- ============================================================ -->
 <div id="invoicePage" style="display:none">
 <div class="noPrint" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto 10px;padding:5px">
 <button onclick="backToBill()" style="background:#333;padding:10px 18px">← Back</button>
@@ -169,11 +160,8 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <div id="invoiceBoxDup" style="max-width:900px;margin:20px auto 0"></div>
 </div>
 <!-- ===== 3. INVOICE / PRINT KA CODE - YAHAN KHATAM ===== -->
-
 <script>
-// ============================================================
 // ===== 4. SCRIPT KA CODE - YAHAN SE SHURU =====
-// ============================================================
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
 function printOriginal(){ document.body.classList.remove('print-duplicate'); document.body.classList.add('print-original'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('print-original'); },500); },100); }
 function printDuplicate(){ document.body.classList.remove('print-original'); document.body.classList.add('print-duplicate'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('print-duplicate'); },500); },100); }
@@ -658,22 +646,23 @@ function showInvoice(){
   else { totalsHTML = totRow('MRP AMOUNT',mrpAmt) + totRow('DISCOUNT AMOUNT',discAmt) + totRow('TAXABLE AMOUNT',taxableTot) + totRow('CGST AMOUNT',cgstTot) + totRow('SGST AMOUNT',sgstTot) + totRowLast('TOTAL AMOUNT',total); }
   var grandForWords = isEstimate ? taxableTot : total;
   var wordsText = inWords(grandForWords);
-  // AUTO PAGE - Jitna Page pe aayega utna aayega, baki Next Page pe - Fix Number nahi
-  var pages = [allRows];
+  var PAGE_SIZE = 12;
+  var pages = [];
+  for(var p=0;p<allRows.length;p+=PAGE_SIZE){ pages.push(allRows.slice(p,p+PAGE_SIZE)); }
   if(pages.length==0) pages=[[]];
   function buildPages(copyLabel){
     var html='';
     pages.forEach(function(pageRows, pi){
       var isLast = pi==pages.length-1;
-      var pageNoText = '';
+      var pageNoText = pages.length>1 ? ' (Page '+(pi+1)+' of '+pages.length+')' : '';
       html += '<div class="invoiceBox invPage" style="max-width:900px;margin:0 auto 20px;background:#fff;border:2px solid #000;font-family:Arial;color:#000;display:flex;flex-direction:column">';
       html += '<div class="invTitle" style="background:#7a7a7a;color:#fff;text-align:center;padding:8px;font-weight:bold;font-size:19px;letter-spacing:2px;border-bottom:2px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact">'+titleText+'</div>';
       html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:2px solid #000"><div><div style="font-size:28px;font-weight:900;font-style:italic;text-decoration:underline">F N ENTERPRISES</div><div style="font-size:12px;line-height:1.5">177/98 Golaganj Gwyne Road, Lucknow - 226018<br>Contact No. 7459944567/ 9839434251<br>Email id : fnenterprises001@gmail.com</div></div><div style="text-align:right;font-size:12px;font-weight:bold;line-height:1.6;padding-right:22px;display:flex;flex-direction:column;justify-content:center">GSTIN : 09DFQPA8517E1ZA<br><span>'+copyLabel+pageNoText+'</span></div></div>';
       html += '<div style="display:flex;border-top:2px solid #000;border-bottom:2px solid #000;font-size:12px"><div style="flex:1.3;padding:0;border-right:2px solid #000;background:#fff"><div style="background:#e8e8e8;font-weight:bold;padding:5px 10px;border-bottom:2px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left">Details of Receiver</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:12px;background:#fff"><tbody>'+receiverHTML+'</tbody></table></div><div style="flex:1;padding:0;background:#fff"><div style="background:#e8e8e8;font-weight:bold;padding:5px 10px;border-bottom:2px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left">Others Details</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:12px;background:#fff"><tbody>'+otherHTML+'</tbody></table></div></div>';
       html += '<div style="overflow:visible;width:100%"><table class="invItemTable" style="width:100%;border-collapse:collapse;font-size:10px;white-space:normal;table-layout:fixed">'+colGroup+'<thead>'+headHTML+'</thead><tbody class="invBody">'+pageRows.join('')+'</tbody></table></div>';
-      html += '<div style="flex:0;min-height:5px"></div>';
+      html += '<div style="flex:1;min-height:40px;margin-top:auto"></div>';
       if(isLast){
-        html += '<div id="totalsWrap"><div style="display:flex;border-top:2px solid #000;font-size:12px"><div style="flex:1"></div><div style="width:340px;max-width:55%;border-left:1px dashed #aaa;font-size:11px">'+totalsHTML+'</div></div><div style="padding:7px 12px;border-top:1px dashed #aaa;font-size:13.5px;text-align:left"><b>Amount in Words:</b> Rupees '+wordsText+' Only</div></div>';
+        html += '<div id="totalsWrap" style="margin-top:auto"><div style="display:flex;border-top:2px solid #000;font-size:12px"><div style="flex:1"></div><div style="width:340px;max-width:55%;border-left:1px dashed #aaa;font-size:11px">'+totalsHTML+'</div></div><div style="padding:7px 12px;border-top:1px dashed #aaa;font-size:13.5px;text-align:left"><b>Amount in Words:</b> Rupees '+wordsText+' Only</div></div>';
         html += '<table style="width:100%;border-collapse:collapse;border-top:2px solid #000;font-size:12px;white-space:normal;table-layout:fixed"><tr><td style="border:none;padding:6px 12px;line-height:1.5;vertical-align:top;text-align:left;color:#000;width:68%"><b>Bank Details :-</b><br>Firm Name : F N Enterprises<br>Account Number : 42968903840<br>Bank Name : State Bank of India<br>IFSC Code : SBIN0001526<br>Branch Name : Aminabad<br><b>Note : Cheque Return Chages 500/- Rs.</b></td><td style="border:none;padding:8px;text-align:center;vertical-align:middle;width:32%"><img src="qr.png" onerror="this.style.display=\'none\'" style="width:120px;height:120px;border:1px solid #000"><div style="font-size:9px">Scan to Pay</div></td></tr></table>';
         html += '<div style="display:flex;justify-content:space-between;border-top:2px solid #000;border-bottom:2px solid #000;font-size:12px;padding:6px 12px;min-height:55px"><span><br><br><b>Receiver\'s Signature &nbsp; :</b></span><span style="text-align:right"><b>For F N Enterprises</b><br><br><br><b>Authorised Signatory</b></span></div>';
       } else {
@@ -690,6 +679,7 @@ function showInvoice(){
   document.getElementById('invoicePage').style.display='block';
   window.scrollTo(0,0);
 }
+// ===== 4. SCRIPT KA CODE - YAHAN KHATAM =====
 </script>
 </body>
 </html>
