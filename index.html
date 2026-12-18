@@ -3,6 +3,7 @@
 <head>
 <title>Tax Invoice</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ================= STYLE / DESIGN KA CODE - YAHAN SE SHURU ================= -->
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial;background:#e8e8e8;margin:0;padding:10px}
@@ -68,17 +69,24 @@ tr{page-break-inside:avoid;break-inside:avoid}
   body.print-duplicate #invoiceBoxDup{page-break-before:auto!important}
 }
 </style>
+<!-- ================= STYLE / DESIGN KA CODE - YAHAN KHATAM ================= -->
 </head>
 <body>
 <div style="display:none"><input type="text" name="fake-name"><input type="text" name="fake-address"></div>
+
+<!-- ============================================================ -->
+<!-- ===== 1. LOGIN KA CODE - YAHAN SE SHURU - PASSWORD / OTP / NEW USER ===== -->
+<!-- ============================================================ -->
 <div id="loginBox" style="max-width:420px;margin:60px auto;background:#fff;padding:25px;border:1px solid #999;border-radius:10px;text-align:center">
 <h2 style="margin:0 0 15px;font-size:20px">F N Enterprises - Login</h2>
+<!-- --- 1A. LOGIN FORM - User ID + Password wala --- -->
 <div id="loginForm">
 <input id="loginUserId" class="loginInput" placeholder="User ID" autocomplete="off" lang="en">
 <input id="loginPass" class="loginInput" type="password" placeholder="Password" autocomplete="off" lang="en">
 <button onclick="doLogin()" style="width:100%">Login</button>
 <p style="font-size:13px">New User? <a href="#" onclick="showRegister();return false;">Send Request</a></p>
 </div>
+<!-- --- 1B. NEW USER REQUEST FORM - Naya User banane wala --- -->
 <div id="registerForm" style="display:none">
 <input id="regName" class="loginInput" placeholder="Full Name" autocomplete="off" lang="en">
 <input id="regUserId" class="loginInput" placeholder="Create User ID" autocomplete="off" lang="en">
@@ -89,6 +97,11 @@ tr{page-break-inside:avoid;break-inside:avoid}
 </div>
 <p id="loginMsg" style="color:green;font-weight:bold;font-size:14px"></p>
 </div>
+<!-- ===== 1. LOGIN KA CODE - YAHAN KHATAM ===== -->
+
+<!-- ============================================================ -->
+<!-- ===== 2. BILLING KA CODE - YAHAN SE SHURU - BILL BANANE WALA FORM ===== -->
+<!-- ============================================================ -->
 <div id="mainApp" style="display:none">
 <div id="topBar" style="display:flex;justify-content:space-between;align-items:center;max-width:1150px;margin:auto;padding:5px">
 <span id="userInfo" style="font-weight:bold;font-size:14px">Welcome!</span>
@@ -96,6 +109,7 @@ tr{page-break-inside:avoid;break-inside:avoid}
 </div>
 <h1>F N Enterprises</h1>
 <div class="grid">
+<!-- --- 2A. BILLING - LEFT COLUMN - Billing Type / Date / Sale By / Bill No / Brand / Party Code --- -->
 <div class="col">
 <div class="row"><label>Billing Types</label><input list="billingList" id="billing" placeholder="Select Billing Type" autocomplete="off" lang="en"><datalist id="billingList"><option value="GST Invoice"><option value="IGST Invoice"><option value="Credit Note - GST"><option value="Credit Note - IGST"><option value="Debit Note - GST"><option value="Debit Note - IGST"><option value="Estimate Bill"></datalist></div>
 <div class="row"><label>Date</label><input id="date" type="date" autocomplete="off"></div>
@@ -104,6 +118,7 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <div class="row"><label>Brand Name</label><input list="brandList" id="brand" placeholder="Enter Brand" autocomplete="off" lang="en"><datalist id="brandList"></datalist></div>
 <div class="row"><label>Party Code</label><input list="partyList" id="partyCode" placeholder="Enter Party Code" autocomplete="off" lang="en"><datalist id="partyList"></datalist></div>
 </div>
+<!-- --- 2B. BILLING - MIDDLE COLUMN - Party Name / Address / Product Type / Sub Type / Full Name / Code --- -->
 <div class="col">
 <div class="row"><label>Party Name</label><input list="partyNameList" id="partyName" placeholder="Enter Party Name" autocomplete="off" lang="en"><datalist id="partyNameList"></datalist></div>
 <div class="row top"><label>Party Address</label><textarea id="partyAddr" placeholder="Enter Party Address" autocomplete="off" lang="en"></textarea></div>
@@ -112,6 +127,7 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <div class="row"><label>Product Full Name</label><input list="productNameList" id="pFull" placeholder="Search Product Name / MRP" autocomplete="off" lang="en"><datalist id="productNameList"></datalist></div>
 <div class="row"><label>Product Code</label><input list="productCodeList" id="pCode" placeholder="Enter Product Code" autocomplete="off" lang="en"><datalist id="productCodeList"></datalist></div>
 </div>
+<!-- --- 2C. BILLING - RIGHT COLUMN - MRP / Qty Type / Billed Qty / Free Qty / Discount / Actual Amount --- -->
 <div class="col">
 <div class="row"><label>Product MRP</label><input id="mrp" type="number" placeholder="Enter MRP" autocomplete="off"></div>
 <div class="row"><label>Quantity Types</label><select id="qType"><option>Pcs</option><option>Box</option><option>Dozen</option><option>Set</option></select></div>
@@ -121,6 +137,7 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <div class="row"><label>Actual Amount</label><input id="actualAmt" type="number" placeholder="Purchase Rate - Auto" autocomplete="off"></div>
 </div>
 </div>
+<!-- --- 2D. BILLING - BUTTONS - Add / Cancel / Submit / Update / Print --- -->
 <div class="btns">
 <button onclick="addProduct()">Add Product</button>
 <button onclick="cancelForm()">Cancel</button>
@@ -129,6 +146,7 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <button onclick="showInvoice()" style="background:#000">Print Invoice</button>
 </div>
 <p id="msg"></p>
+<!-- --- 2E. BILLING - PRODUCT LIST TABLE - Neeche wali Table --- -->
 <div id="tableBox">
 <h3>Bill Details - Product List</h3>
 <table>
@@ -140,6 +158,11 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <div id="grandTotal"></div>
 </div>
 </div>
+<!-- ===== 2. BILLING KA CODE - YAHAN KHATAM ===== -->
+
+<!-- ============================================================ -->
+<!-- ===== 3. INVOICE / PRINT KA CODE - YAHAN SE SHURU - PRINT PREVIEW WALA ===== -->
+<!-- ============================================================ -->
 <div id="invoicePage" style="display:none">
 <div class="noPrint" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto 10px;padding:5px">
 <button onclick="backToBill()" style="background:#333;padding:10px 18px">← Back</button>
@@ -154,11 +177,20 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <div id="invoiceBox" style="max-width:900px;margin:0 auto"></div>
 <div id="invoiceBoxDup" style="max-width:900px;margin:20px auto 0"></div>
 </div>
+<!-- ===== 3. INVOICE / PRINT KA CODE - YAHAN KHATAM ===== -->
+
 <script>
+// ============================================================
+// ===== 4. SCRIPT KA CODE - YAHAN SE SHURU =====
+// ============================================================
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
+
+// --- 4A. PRINT KE BUTTONS KA SCRIPT - Original / Duplicate / Both ---
 function printOriginal(){ document.body.classList.remove('print-duplicate'); document.body.classList.add('print-original'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('print-original'); },500); },100); }
 function printDuplicate(){ document.body.classList.remove('print-original'); document.body.classList.add('print-duplicate'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('print-duplicate'); },500); },100); }
 function printBoth(){ document.body.classList.remove('print-original','print-duplicate'); setTimeout(function(){ window.print(); },100); }
+
+// --- 4B. LOGIN KA SCRIPT - Login / Register / Logout ---
 function showRegister(){ document.getElementById('loginForm').style.display='none'; document.getElementById('registerForm').style.display='block'; }
 function showLogin(){ document.getElementById('registerForm').style.display='none'; document.getElementById('loginForm').style.display='block'; }
 function sendRequest(){
@@ -209,6 +241,8 @@ function doLogout(){
   document.getElementById('loginMsg').innerText='Logged out - Login again!';
   document.getElementById('msg').innerText='';
 }
+
+// --- 4C. BILLING KA SCRIPT - Employee / Brand / Party / Product Load ---
 document.getElementById('date').valueAsDate=new Date();
 let loaded=false;
 function showNames(names){let list=document.getElementById('saleByList');list.innerHTML="";names.forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});loaded=true;}
@@ -433,6 +467,8 @@ function fillProduct(p){
   window.CUR_IGST = Number(p.igst || 0);
   if(!document.getElementById('brand').value) document.getElementById('brand').value=p.brand;
 }
+
+// --- 4D. BILLING KA SCRIPT - Add / Save / Cancel ---
 function getData(){
 let mrp=Number(document.getElementById('mrp').value||0);
 let qty=Number(document.getElementById('qty').value||1);
@@ -537,6 +573,8 @@ function saveDone(res){
     setTimeout(function(){ cancelForm(); document.getElementById('msg').innerText='Saved! Bill No: '+bn+' - Form Cleared for New Bill!'; },800);
   }
 }
+
+// --- 4E. INVOICE KA SCRIPT - Bill Banane / Totals / Words / Pages ---
 function fmt(n){ return '₹ ' + Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2, maximumFractionDigits:2}); }
 function inWords(n){
   n=Math.round(Number(n||0));
@@ -672,6 +710,7 @@ function showInvoice(){
   document.getElementById('invoicePage').style.display='block';
   window.scrollTo(0,0);
 }
+// ===== 4. SCRIPT KA CODE - YAHAN KHATAM =====
 </script>
 </body>
 </html>
