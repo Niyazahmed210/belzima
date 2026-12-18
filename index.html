@@ -643,15 +643,9 @@ function showInvoice(){
   else { totalsHTML = totRow('MRP AMOUNT',mrpAmt) + totRow('DISCOUNT AMOUNT',discAmt) + totRow('TAXABLE AMOUNT',taxableTot) + totRow('CGST AMOUNT',cgstTot) + totRow('SGST AMOUNT',sgstTot) + totRowLast('TOTAL AMOUNT',total); }
   var grandForWords = isEstimate ? taxableTot : total;
   var wordsText = inWords(grandForWords);
-  var FIRST_SIZE = 28;
-  var LAST_SIZE = 18;
+  var PAGE_SIZE = 25;
   var pages = [];
-  var left = allRows.slice();
-  while(left.length > LAST_SIZE){
-    pages.push(left.slice(0, FIRST_SIZE));
-    left = left.slice(FIRST_SIZE);
-  }
-  pages.push(left);
+  for(var p=0;p<allRows.length;p+=PAGE_SIZE){ pages.push(allRows.slice(p,p+PAGE_SIZE)); }
   if(pages.length==0) pages=[[]];
   function buildPages(copyLabel){
     var html='';
