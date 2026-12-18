@@ -40,8 +40,10 @@ tr:nth-child(even) td{background:#f2f2f2}
 #invReceiverTbl td,#invOtherTbl td{text-align:left!important}
 #invReceiverTbl td:first-child,#invOtherTbl td:first-child{text-align:left!important}
 #invoiceBox,#invoiceBox *{border-color:#000!important}
-#invTotals div{border-bottom:2px dashed #000!important}
+#invTotals div{border-bottom:1px dashed #aaa!important;border-color:#aaa!important}
 #invTotals div:last-child{border-bottom:none!important}
+#invTotals{border-left:1px dashed #aaa!important;border-color:#aaa!important}
+#amtWordsRow{border-top:1px dashed #aaa!important;border-color:#aaa!important}
 @page{ size:A4; margin:0; }
 @media print{
   html,body{width:210mm;height:297mm;margin:0!important;padding:0!important;background:#fff}
@@ -148,7 +150,8 @@ tr:nth-child(even) td{background:#f2f2f2}
 </div>
 <div style="overflow:visible;width:100%"><table id="invItemTable" style="width:100%;border-collapse:collapse;font-size:10px;white-space:normal;table-layout:fixed"><thead id="invHead"></thead><tbody id="invBody"></tbody></table></div>
 <div id="invFill" style="flex:1;min-height:40px"></div>
-<div style="display:flex;border-top:2px solid #000;font-size:12px"><div style="flex:1"></div><div style="width:340px;max-width:55%;border-left:2px solid #000" id="invTotals"></div></div>
+<div style="display:flex;border-top:2px solid #000;font-size:12px"><div style="flex:1"></div><div style="width:340px;max-width:55%;border-left:1px dashed #aaa" id="invTotals"></div></div>
+<div id="amtWordsRow" style="padding:7px 12px;border-top:1px dashed #aaa;font-size:12px;text-align:left"><b>Amount in Words:</b> Rupees <span id="amtWords"></span> Only</div>
 <table style="width:100%;border-collapse:collapse;border-top:2px solid #000;font-size:12px;white-space:normal;table-layout:fixed"><tr><td style="border:none;padding:6px 12px;line-height:1.5;vertical-align:top;text-align:left;color:#000;width:68%"><b>Bank Details :-</b><br>Firm Name : F N Enterprises<br>Account Number : 42968903840<br>Bank Name : State Bank of India<br>IFSC Code : SBIN0001526<br>Branch Name : Aminabad<br><b>Note : Cheque Return Chages 500/- Rs.</b></td><td style="border:none;padding:8px;text-align:center;vertical-align:middle;width:32%"><img src="qr.png" onerror="this.style.display='none';document.getElementById('qrFail').style.display='block'" style="width:120px;height:120px;border:1px solid #000"><div id="qrFail" style="display:none;font-size:11px;color:red">QR nahi mila - qr.png upload karo</div><div style="font-size:9px">Scan to Pay</div></td></tr></table>
 <div style="display:flex;justify-content:space-between;border-top:2px solid #000;border-bottom:2px solid #000;font-size:12px;padding:6px 12px;min-height:55px"><span><br><br><b>Receiver's Signature &nbsp; :</b></span><span style="text-align:right"><b>For F N Enterprises</b><br><br><br><b>Authorised Signatory</b></span></div>
 <div class="noPrint" style="text-align:center;padding:10px"><button onclick="window.print()" style="background:#000">Print / PDF</button> <button onclick="backToBill()">Band Karo / Back</button></div>
@@ -525,6 +528,21 @@ function saveDone(res){
   }
 }
 function fmt(n){ return '₹ ' + Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function inWords(n){
+  n=Math.round(Number(n||0));
+  var a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  var b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'')}
+  function three(x){return Math.floor(x/100)?a[Math.floor(x/100)]+' Hundred'+(x%100?' '+two(x%100):''):two(x)}
+  if(n==0) return 'Zero';
+  var s='';
+  var cr=Math.floor(n/10000000); if(cr){s+=three(cr)+' Crore ';}
+  var lk=Math.floor(n/100000)%100; if(lk){s+=three(lk)+' Lakh ';}
+  var th=Math.floor(n/1000)%100; if(th){s+=three(th)+' Thousand ';}
+  var h=Math.floor(n/100)%10; if(h){s+=a[h]+' Hundred ';}
+  var r=n%100; if(r){s+=two(r)+' ';}
+  return s.trim();
+}
 function showInvoice(){
   var list = ADDED_PRODUCTS.length>0 ? ADDED_PRODUCTS : [getData()];
   if(!list[0].pFull){ document.getElementById('msg').innerText='Pehle Product Add karo!'; return; }
@@ -615,7 +633,7 @@ function showInvoice(){
   var total = taxableTot + cgstTot + sgstTot + igstTot;
   var totals = document.getElementById('invTotals');
     function totRow(label, val){
-    return '<div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:2px dashed #000"><b>'+label+'</b><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;text-align:center;font-family:monospace;font-weight:bold">:</span><span style="min-width:110px;text-align:right">'+fmt(val)+'</span></span></div>';
+    return '<div style="display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px dashed #aaa"><b>'+label+'</b><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;text-align:center;font-family:monospace;font-weight:bold">:</span><span style="min-width:110px;text-align:right">'+fmt(val)+'</span></span></div>';
   }
   function totRowLast(label, val){
    return '<div style="display:flex;justify-content:space-between;padding:4px 8px;font-weight:bold"><b>'+label+'</b><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;text-align:center;font-family:monospace;font-weight:bold">:</span><span style="min-width:110px;text-align:right">'+fmt(val)+'</span></span></div>';
@@ -627,6 +645,8 @@ function showInvoice(){
   } else {
     totals.innerHTML = totRow('MRP AMOUNT',mrpAmt) + totRow('DISCOUNT AMOUNT',discAmt) + totRow('TAXABLE AMOUNT',taxableTot) + totRow('CGST AMOUNT',cgstTot) + totRow('SGST AMOUNT',sgstTot) + totRowLast('TOTAL AMOUNT',total);
   }
+  var grandForWords = isEstimate ? taxableTot : total;
+  document.getElementById('amtWords').textContent = inWords(grandForWords);
   document.getElementById('mainApp').style.display='none';
   document.getElementById('invoicePage').style.display='block';
   window.scrollTo(0,0);
