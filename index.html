@@ -74,18 +74,18 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 <input id="regUserId" class="loginInput" placeholder="Create User ID">
 <input id="regMobile" class="loginInput" placeholder="Mobile Number">
 <input id="regPass" class="loginInput" type="password" placeholder="Create Password">
-<p class="passNote">Password kam se kam 10 character ka ho, pehla letter Capital ho, usme chota letter, number aur special character (@ # $ %) bhi ho. Example: Fazi@12345</p>
+<p class="passNote">Password must be at least 10 characters. First letter must be Capital. It must contain a small letter, a number and a special character (@ # $ %). Example: Welcome@123</p>
 <button onclick="sendRequest()" style="width:100%">Send Request</button>
 <p><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
 </div>
 
 <div id="forgotForm" style="display:none">
 <h3 style="margin:0 0 12px">Password Change Request</h3>
-<input id="forgotUserId" class="loginInput" placeholder="Apni User ID likho">
-<input id="forgotMobile" class="loginInput" placeholder="Apna Mobile Number likho">
-<input id="forgotPass" class="loginInput" type="password" placeholder="Naya Password banao">
-<input id="forgotPass2" class="loginInput" type="password" placeholder="Naya Password phir se likho">
-<p class="passNote">Password kam se kam 10 character ka ho, pehla letter Capital ho, usme chota letter, number aur special character (@ # $ %) bhi ho. Example: Fazi@12345<br><br>Request bhejne ke baad Admin Accept karega, tabhi naya password chalega.</p>
+<input id="forgotUserId" class="loginInput" placeholder="Enter Your User ID">
+<input id="forgotMobile" class="loginInput" placeholder="Enter Your Mobile Number">
+<input id="forgotPass" class="loginInput" type="password" placeholder="Create New Password">
+<input id="forgotPass2" class="loginInput" type="password" placeholder="Enter New Password Again">
+<p class="passNote">Password must be at least 10 characters. First letter must be Capital. It must contain a small letter, a number and a special character (@ # $ %). Example: Welcome@123<br><br>After sending the request, the Admin will Accept it. Only then the new password will work.</p>
 <button onclick="sendForgot()" style="width:100%">Send Password Change Request</button>
 <p><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
 </div>
@@ -160,11 +160,11 @@ function showRegister(){loginForm.style.display='none';forgotForm.style.display=
 function showForgot(){loginForm.style.display='none';registerForm.style.display='none';forgotForm.style.display='block';loginMsg.innerText=''}
 function showLogin(){registerForm.style.display='none';forgotForm.style.display='none';loginForm.style.display='block';loginMsg.innerText=''}
 function checkPassword(p){
-  if(p.length<10)return 'Password kam se kam 10 character ka hona chahiye!';
-  if(!/^[A-Z]/.test(p))return 'Password ka pehla letter Capital hona chahiye!';
-  if(!/[a-z]/.test(p))return 'Password me chota English letter bhi hona chahiye!';
-  if(!/[0-9]/.test(p))return 'Password me number bhi hona chahiye!';
-  if(!/[^A-Za-z0-9]/.test(p))return 'Password me special character (@ # $ %) bhi hona chahiye!';
+  if(p.length<10)return 'Password must be at least 10 characters!';
+  if(!/^[A-Z]/.test(p))return 'First letter of Password must be Capital!';
+  if(!/[a-z]/.test(p))return 'Password must contain a small letter!';
+  if(!/[0-9]/.test(p))return 'Password must contain a number!';
+  if(!/[^A-Za-z0-9]/.test(p))return 'Password must contain a special character (@ # $ %)!';
   return '';
 }
 function sendRequest(){
@@ -183,17 +183,17 @@ function sendForgot(){
   if(!d.userId||!d.mobile||!d.newPassword){loginMsg.innerText='Please fill all fields!';return}
   var err=checkPassword(d.newPassword);
   if(err){loginMsg.innerText=err;return}
-  if(forgotPass.value!=forgotPass2.value){loginMsg.innerText='Dono password ek jaise nahi hain!';return}
+  if(forgotPass.value!=forgotPass2.value){loginMsg.innerText='Both passwords do not match!';return}
   loginMsg.innerText='Sending Password Change Request...';
   var sc=document.createElement('script');
   sc.src=SHEET_URL+"?action=forgotPassword&data="+encodeURIComponent(JSON.stringify(d))+"&callback=forgotDone&_="+Date.now();
   document.body.appendChild(sc);
 }
 function forgotDone(res){
-  if(res.result=="success"){loginMsg.innerText='Password Change Request Sent! Admin Accept karega tab naya password chalega.';showLogin()}
-  else if(res.result=="notfound"){loginMsg.innerText='Ye User ID nahi mili!'}
-  else if(res.result=="wrongmobile"){loginMsg.innerText='Mobile Number galat hai!'}
-  else if(res.result=="pending"){loginMsg.innerText='Tumhari Password Change Request pehle se Pending hai!'}
+  if(res.result=="success"){loginMsg.innerText='Password Change Request Sent! New password will work after Admin Approval.';showLogin()}
+  else if(res.result=="notfound"){loginMsg.innerText='User ID not found!'}
+  else if(res.result=="wrongmobile"){loginMsg.innerText='Wrong Mobile Number!'}
+  else if(res.result=="pending"){loginMsg.innerText='Your Password Change Request is already Pending!'}
   else{loginMsg.innerText='Error: '+(res.error||res.result)}
 }
 function doLogin(){var d={userId:loginUserId.value.trim(),password:loginPass.value};if(!d.userId||!d.password){loginMsg.innerText='Enter User ID and Password!';return}loginMsg.innerText='Logging in...';var sc=document.createElement('script');sc.src=SHEET_URL+"?action=login&data="+encodeURIComponent(JSON.stringify(d))+"&callback=loginDone&_="+Date.now();document.body.appendChild(sc)}
