@@ -1,6 +1,5 @@
-<!-- ================= PART 1 START - LOGIN WALA ================= -->
-
 <!DOCTYPE html>
+<!-- ================= PART 1 START - LOGIN WALA ================= -->
 <html lang="en" translate="no">
 <head>
 <title>Tax Invoice</title>
@@ -146,12 +145,10 @@ function loginDone(res){if(res.result=="success"){loginBox.style.display='none';
 function doLogout(){invoicePage.style.display='none';mainApp.style.display='none';loginBox.style.display='block';loginUserId.value='';loginPass.value='';loginMsg.innerText='Logged out!'}
 function backToBill(){invoicePage.style.display='none';mainApp.style.display='block';window.scrollTo(0,0)}
 </script>
-  
 <!-- ================= PART 1 END - LOGIN WALA ================= -->
 
-
 <!-- ================= PART 2 START - BILL DETAIL / UPDATE WALA ================= -->
-  <script>
+<script>
 let ALL_PARTIES=[],ALL_PRODUCTS=[],CURRENT_PRODUCTS=[],ADDED_PRODUCTS=[];
 document.getElementById('date').valueAsDate=new Date();
 let loaded=false;
@@ -195,12 +192,10 @@ function submitForm(){saveQueue=ADDED_PRODUCTS.length?ADDED_PRODUCTS.slice():[ge
 function sendNextSave(){if(saveIndex>=saveQueue.length)return;var sc=document.createElement('script');sc.src=SHEET_URL+"?action=save&data="+encodeURIComponent(JSON.stringify(saveQueue[saveIndex]))+"&callback=saveDone&_="+Date.now()+"_"+saveIndex;document.body.appendChild(sc)}
 function saveDone(res){if(res&&res.result=="error"){msg.innerText='Not Saved: '+res.error;return}saveIndex++;if(saveIndex<saveQueue.length)sendNextSave();else{var bn=billNo.value;msg.innerText='Saved! Bill No: '+bn;setTimeout(function(){cancelForm();msg.innerText='Saved! Bill No: '+bn},800)}}
 </script>
+<!-- ================= PART 2 END - BILL DETAIL / UPDATE WALA ================= -->
 
-  <!-- ================= PART 2 END - BILL DETAIL / UPDATE WALA ================= -->
-
-  <!-- ================= PART 3 START - INVOICE WALA ================= -->
-
-  <script>
+<!-- ================= PART 3 START - INVOICE WALA ================= -->
+<script>
 function printOriginal(){document.body.classList.remove('print-duplicate');document.body.classList.add('print-original');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('print-original')},500)},100)}
 function printDuplicate(){document.body.classList.remove('print-original');document.body.classList.add('print-duplicate');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('print-duplicate')},500)},100)}
 function printBoth(){document.body.classList.remove('print-original','print-duplicate');setTimeout(function(){window.print()},100)}
@@ -278,7 +273,6 @@ function showInvoice(){
   mainApp.style.display='none';invoicePage.style.display='block';window.scrollTo(0,0);
 }
 </script>
+<!-- ================= PART 3 END - INVOICE WALA ================= -->
 </body>
 </html>
-
-<!-- ================= PART 3 END - INVOICE WALA ================= -->
