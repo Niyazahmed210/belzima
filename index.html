@@ -11,7 +11,6 @@ h1{text-align:center;font-style:italic;text-decoration:underline;margin:5px 5px 
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
 .col{background:#d9d9d9;padding:14px;border:1px solid #999;display:flex;flex-direction:column;gap:10px}
 .row{display:flex;align-items:stretch;height:52px;gap:8px;flex:none}
-.row.top{align-items:stretch}
 label{background:#000;color:#fff;display:flex;align-items:center;justify-content:center;width:132px;flex:none;font-size:13px!important;line-height:1.2;font-weight:bold;text-align:center;border-radius:2px;padding:0 6px}
 input,select,textarea{flex:1;min-width:0;padding:10px;border:1px solid #000;font-size:14px!important;font-family:Arial;background:#fff;height:100%}
 textarea{resize:none;overflow-y:auto;line-height:1.4}
@@ -28,43 +27,37 @@ tr:nth-child(even) td{background:#f2f2f2}
 .delBtn{background:#e74c3c;padding:5px 10px;font-size:12px;border-radius:5px}
 #grandTotal{text-align:right;font-weight:bold;margin-top:10px;font-size:14px}
 .loginInput{width:100%;padding:12px;margin-bottom:10px;font-size:15px}
-.invoiceBox{font-size:11px;border:2px solid #000!important;min-height:285mm!important;display:flex;flex-direction:column}
-.invoiceBox td,.invoiceBox th{font-size:10px!important;line-height:1.15!important}
+.invoiceBox{font-size:11px;border:2px solid #000!important;min-height:285mm!important;display:flex;flex-direction:column;width:100%}
+.invoiceBox td,.invoiceBox th{font-size:10px!important;line-height:1.2!important}
 .invoiceBox .invTitle{font-size:16px!important}
 .invoiceBox th{background:#e8e8e8!important;color:#000!important;border:none!important;border-bottom:2px solid #000!important}
 .invoiceBox td{background:#fff!important;border:none!important}
-.invItemTable th{padding:3px!important;font-variant-numeric:tabular-nums!important;letter-spacing:0}
-.invItemTable td{padding:1px 3px!important;font-variant-numeric:tabular-nums!important;letter-spacing:0;line-height:1.15!important}
+.invItemTable th{padding:3px!important}
+.invItemTable td{padding:2px 3px!important;line-height:1.2!important}
 .invItemTable th,.invItemTable td{text-align:center!important}
-.invBody td{border:none!important;border-bottom:none!important;vertical-align:middle!important}
+.invBody td{border:none!important;vertical-align:middle!important}
 .invBody td:nth-child(2){text-align:left!important;padding-left:8px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .invBody td:nth-child(3){white-space:nowrap!important}
-.invItemTable td{border-bottom:none!important}
 .invoiceBox,.invoiceBox *{border-color:#000!important}
 #totalsWrap{page-break-inside:avoid;break-inside:avoid;margin-top:auto}
 thead{display:table-header-group}
 tr{page-break-inside:avoid;break-inside:avoid}
 .invPage{page-break-after:always;break-after:page}
 .invPage:last-child{page-break-after:auto;break-after:auto}
-@page{ size:A4; margin:0; }
+@page{size:A4;margin:0}
 @media print{
-  html,body{width:210mm;margin:0!important;padding:0!important;background:#fff;height:auto!important}
-  body{padding:0!important}
-  #loginBox,#mainApp{display:none!important}
+  html,body{width:210mm!important;height:297mm!important;margin:0!important;padding:0!important;background:#fff!important}
+  #loginBox,#mainApp,.noPrint{display:none!important}
   #invoicePage{display:block!important;width:210mm!important;max-width:210mm!important;margin:0!important;padding:0!important}
-  .noPrint{display:none!important}
-  .invoiceBox{display:flex!important;flex-direction:column!important;margin:0!important;max-width:210mm!important;width:210mm!important;height:296mm!important;min-height:296mm!important;max-height:296mm!important;border:2px solid #000!important;box-sizing:border-box;page-break-inside:avoid!important;break-inside:avoid!important;overflow:hidden!important}
+  #invoiceBox,#invoiceBoxDup{width:210mm!important;max-width:210mm!important;margin:0!important;padding:0!important}
+  .invoiceBox{display:flex!important;flex-direction:column!important;margin:0!important;padding:0!important;width:210mm!important;max-width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;border:2px solid #000!important;box-sizing:border-box!important;page-break-inside:avoid!important;break-inside:avoid!important;page-break-after:always!important;break-after:page!important;overflow:hidden!important}
+  .invPage:last-child{page-break-after:auto!important;break-after:auto!important}
   .invoiceBox *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  #invoiceBoxDup{page-break-before:always!important;margin-top:0!important}
+  #invoiceBoxDup{page-break-before:always!important}
   .invItemTable{width:100%!important;table-layout:fixed!important}
-  .invItemTable th{word-break:break-word!important;overflow-wrap:break-word!important;padding:3px!important;font-size:9px!important;text-align:center!important;line-height:1.15!important}
-  .invItemTable td{word-break:break-word!important;overflow-wrap:break-word!important;padding:1px 3px!important;font-size:9px!important;text-align:center!important;line-height:1.15!important}
-  .invBody td{border:none!important}
+  .invItemTable th{padding:3px!important;font-size:9.5px!important;text-align:center!important;line-height:1.2!important;word-break:break-word!important}
+  .invItemTable td{padding:2px 3px!important;font-size:9.5px!important;text-align:center!important;line-height:1.2!important;word-break:break-word!important}
   .invBody td:nth-child(2){text-align:left!important;padding-left:8px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-  .invBody td:nth-child(3){white-space:nowrap!important}
-  thead{display:table-header-group!important}
-  tr{page-break-inside:avoid!important;break-inside:avoid!important}
-  #totalsWrap{page-break-inside:avoid!important;break-inside:avoid!important;margin-top:auto!important}
   body.print-original #invoiceBoxDup{display:none!important}
   body.print-duplicate #invoiceBox{display:none!important}
   body.print-duplicate #invoiceBoxDup{page-break-before:auto!important}
@@ -72,55 +65,56 @@ tr{page-break-inside:avoid;break-inside:avoid}
 </style>
 </head>
 <body>
-<div style="display:none"><input type="text" name="fake-name"><input type="text" name="fake-address"></div>
+<div style="display:none"><input type="text"><input type="text"></div>
 <div id="loginBox" style="max-width:420px;margin:60px auto;background:#fff;padding:25px;border:1px solid #999;border-radius:10px;text-align:center">
 <h2 style="margin:0 0 15px;font-size:20px">F N Enterprises - Login</h2>
 <div id="loginForm">
-<input id="loginUserId" class="loginInput" placeholder="User ID" autocomplete="off" lang="en">
-<input id="loginPass" class="loginInput" type="password" placeholder="Password" autocomplete="off" lang="en">
+<input id="loginUserId" class="loginInput" placeholder="User ID" autocomplete="off">
+<input id="loginPass" class="loginInput" type="password" placeholder="Password" autocomplete="off">
 <button onclick="doLogin()" style="width:100%">Login</button>
 <p style="font-size:13px">New User? <a href="#" onclick="showRegister();return false;">Send Request</a></p>
 </div>
 <div id="registerForm" style="display:none">
-<input id="regName" class="loginInput" placeholder="Full Name" autocomplete="off" lang="en">
-<input id="regUserId" class="loginInput" placeholder="Create User ID" autocomplete="off" lang="en">
-<input id="regMobile" class="loginInput" placeholder="Mobile Number" autocomplete="off" lang="en">
-<input id="regPass" class="loginInput" type="password" placeholder="Create Password" autocomplete="off" lang="en">
+<input id="regName" class="loginInput" placeholder="Full Name" autocomplete="off">
+<input id="regUserId" class="loginInput" placeholder="Create User ID" autocomplete="off">
+<input id="regMobile" class="loginInput" placeholder="Mobile Number" autocomplete="off">
+<input id="regPass" class="loginInput" type="password" placeholder="Create Password" autocomplete="off">
 <button onclick="sendRequest()" style="width:100%">Send Request</button>
 <p style="font-size:13px"><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
 </div>
 <p id="loginMsg" style="color:green;font-weight:bold;font-size:14px"></p>
 </div>
+
 <div id="mainApp" style="display:none">
-<div id="topBar" style="display:flex;justify-content:space-between;align-items:center;max-width:1150px;margin:auto;padding:5px">
+<div style="display:flex;justify-content:space-between;align-items:center;max-width:1150px;margin:auto;padding:5px">
 <span id="userInfo" style="font-weight:bold;font-size:14px">Welcome!</span>
-<button onclick="doLogout()" style="background:#e74c3c;padding:8px 18px;font-size:14px">Logout</button>
+<button onclick="doLogout()" style="background:#e74c3c;padding:8px 18px">Logout</button>
 </div>
 <h1>F N Enterprises</h1>
 <div class="grid">
 <div class="col">
-<div class="row"><label>Billing Types</label><input list="billingList" id="billing" placeholder="Select Billing Type" autocomplete="off" lang="en"><datalist id="billingList"><option value="GST Invoice"><option value="IGST Invoice"><option value="Credit Note - GST"><option value="Credit Note - IGST"><option value="Debit Note - GST"><option value="Debit Note - IGST"><option value="Estimate Bill"></datalist></div>
-<div class="row"><label>Date</label><input id="date" type="date" autocomplete="off"></div>
-<div class="row"><label>Sale By</label><input list="saleByList" id="saleBy" placeholder="Enter Sale By" autocomplete="off" lang="en"><datalist id="saleByList"></datalist></div>
-<div class="row"><label>Bill No.</label><input id="billNo" placeholder="Auto Bill No." autocomplete="off" lang="en"></div>
-<div class="row"><label>Brand Name</label><input list="brandList" id="brand" placeholder="Enter Brand" autocomplete="off" lang="en"><datalist id="brandList"></datalist></div>
-<div class="row"><label>Party Code</label><input list="partyList" id="partyCode" placeholder="Enter Party Code" autocomplete="off" lang="en"><datalist id="partyList"></datalist></div>
+<div class="row"><label>Billing Types</label><input list="billingList" id="billing" placeholder="Select Billing Type" autocomplete="off"><datalist id="billingList"><option value="GST Invoice"><option value="IGST Invoice"><option value="Credit Note - GST"><option value="Credit Note - IGST"><option value="Debit Note - GST"><option value="Debit Note - IGST"><option value="Estimate Bill"></datalist></div>
+<div class="row"><label>Date</label><input id="date" type="date"></div>
+<div class="row"><label>Sale By</label><input list="saleByList" id="saleBy" placeholder="Enter Sale By" autocomplete="off"><datalist id="saleByList"></datalist></div>
+<div class="row"><label>Bill No.</label><input id="billNo" placeholder="Auto Bill No." autocomplete="off"></div>
+<div class="row"><label>Brand Name</label><input list="brandList" id="brand" placeholder="Enter Brand" autocomplete="off"><datalist id="brandList"></datalist></div>
+<div class="row"><label>Party Code</label><input list="partyList" id="partyCode" placeholder="Enter Party Code" autocomplete="off"><datalist id="partyList"></datalist></div>
 </div>
 <div class="col">
-<div class="row"><label>Party Name</label><input list="partyNameList" id="partyName" placeholder="Enter Party Name" autocomplete="off" lang="en"><datalist id="partyNameList"></datalist></div>
-<div class="row top"><label>Party Address</label><textarea id="partyAddr" placeholder="Enter Party Address" autocomplete="off" lang="en"></textarea></div>
-<div class="row"><label>Product Type</label><input list="pTypeList" id="pType" placeholder="Enter Product Type" autocomplete="off" lang="en"><datalist id="pTypeList"></datalist></div>
-<div class="row"><label>Product Sub Type</label><input list="pSubList" id="pSub" placeholder="Enter Sub Type" autocomplete="off" lang="en"><datalist id="pSubList"></datalist></div>
-<div class="row"><label>Product Full Name</label><input list="productNameList" id="pFull" placeholder="Search Product Name / MRP" autocomplete="off" lang="en"><datalist id="productNameList"></datalist></div>
-<div class="row"><label>Product Code</label><input list="productCodeList" id="pCode" placeholder="Enter Product Code" autocomplete="off" lang="en"><datalist id="productCodeList"></datalist></div>
+<div class="row"><label>Party Name</label><input list="partyNameList" id="partyName" placeholder="Enter Party Name" autocomplete="off"><datalist id="partyNameList"></datalist></div>
+<div class="row"><label>Party Address</label><textarea id="partyAddr" placeholder="Enter Party Address" autocomplete="off"></textarea></div>
+<div class="row"><label>Product Type</label><input list="pTypeList" id="pType" placeholder="Enter Product Type" autocomplete="off"><datalist id="pTypeList"></datalist></div>
+<div class="row"><label>Product Sub Type</label><input list="pSubList" id="pSub" placeholder="Enter Sub Type" autocomplete="off"><datalist id="pSubList"></datalist></div>
+<div class="row"><label>Product Full Name</label><input list="productNameList" id="pFull" placeholder="Search Product Name / MRP" autocomplete="off"><datalist id="productNameList"></datalist></div>
+<div class="row"><label>Product Code</label><input list="productCodeList" id="pCode" placeholder="Enter Product Code" autocomplete="off"><datalist id="productCodeList"></datalist></div>
 </div>
 <div class="col">
-<div class="row"><label>Product MRP</label><input id="mrp" type="number" placeholder="Enter MRP" autocomplete="off"></div>
+<div class="row"><label>Product MRP</label><input id="mrp" type="number" placeholder="Enter MRP"></div>
 <div class="row"><label>Quantity Types</label><select id="qType"><option>Pcs</option><option>Box</option><option>Dozen</option><option>Set</option></select></div>
-<div class="row"><label>Billed Qty</label><input id="qty" type="number" placeholder="Enter Qty" autocomplete="off"></div>
-<div class="row"><label>Free Qty</label><input id="freeQty" type="number" placeholder="Enter Free Qty" autocomplete="off"></div>
-<div class="row"><label>Discount %</label><input id="disc" type="number" placeholder="Enter Discount %" autocomplete="off"></div>
-<div class="row"><label>Actual Amount</label><input id="actualAmt" type="number" placeholder="Purchase Rate - Auto" autocomplete="off"></div>
+<div class="row"><label>Billed Qty</label><input id="qty" type="number" placeholder="Enter Qty"></div>
+<div class="row"><label>Free Qty</label><input id="freeQty" type="number" placeholder="Enter Free Qty"></div>
+<div class="row"><label>Discount %</label><input id="disc" type="number" placeholder="Enter Discount %"></div>
+<div class="row"><label>Actual Amount</label><input id="actualAmt" type="number" placeholder="Purchase Rate - Auto"></div>
 </div>
 </div>
 <div class="btns">
@@ -131,21 +125,16 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <button onclick="showInvoice()" style="background:#000">Print Invoice</button>
 </div>
 <p id="msg"></p>
-<div id="tableBox">
-<h3>Bill Details - Product List</h3>
-<table>
-<thead>
-<tr><th>S.No</th><th>Product Name</th><th>Billed Qty</th><th>Free Qty</th><th>Discount %</th><th>Total</th><th>Actual Amt</th><th>Actual Total</th><th>Net Profit</th><th>Delete</th></tr>
-</thead>
-<tbody id="productTableBody"></tbody>
-</table>
-<div id="grandTotal"></div>
+<div id="tableBox"><h3>Bill Details - Product List</h3>
+<table><thead><tr><th>S.No</th><th>Product Name</th><th>Billed Qty</th><th>Free Qty</th><th>Discount %</th><th>Total</th><th>Actual Amt</th><th>Actual Total</th><th>Net Profit</th><th>Delete</th></tr></thead>
+<tbody id="productTableBody"></tbody></table>
+<div id="grandTotal"></div></div>
 </div>
-</div>
+
 <div id="invoicePage" style="display:none">
 <div class="noPrint" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto 10px;padding:5px">
 <button onclick="backToBill()" style="background:#333;padding:10px 18px">← Back</button>
-<span style="font-weight:bold;font-size:14px">Invoice Preview</span>
+<span style="font-weight:bold">Invoice Preview</span>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <button onclick="printOriginal()" style="background:#000;padding:10px 14px">Print Original</button>
 <button onclick="printDuplicate()" style="background:#555;padding:10px 14px">Print Duplicate</button>
@@ -156,524 +145,156 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <div id="invoiceBox" style="max-width:900px;margin:0 auto"></div>
 <div id="invoiceBoxDup" style="max-width:900px;margin:20px auto 0"></div>
 </div>
+
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
-function printOriginal(){ document.body.classList.remove('print-duplicate'); document.body.classList.add('print-original'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('print-original'); },500); },100); }
-function printDuplicate(){ document.body.classList.remove('print-original'); document.body.classList.add('print-duplicate'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('print-duplicate'); },500); },100); }
-function printBoth(){ document.body.classList.remove('print-original','print-duplicate'); setTimeout(function(){ window.print(); },100); }
-function showRegister(){ document.getElementById('loginForm').style.display='none'; document.getElementById('registerForm').style.display='block'; }
-function showLogin(){ document.getElementById('registerForm').style.display='none'; document.getElementById('loginForm').style.display='block'; }
-function sendRequest(){
-  var d = {fullName: document.getElementById('regName').value.trim(), userId: document.getElementById('regUserId').value.trim(), mobile: document.getElementById('regMobile').value.trim(), password: document.getElementById('regPass').value};
-  if(!d.fullName || !d.userId || !d.mobile || !d.password){ document.getElementById('loginMsg').innerText='Please fill all fields!'; return; }
-  document.getElementById('loginMsg').innerText='Sending request...';
-  var sc=document.createElement('script');
-  sc.src=SHEET_URL+"?action=requestAccess&data="+encodeURIComponent(JSON.stringify(d))+"&callback=reqDone&_="+Date.now();
-  document.body.appendChild(sc);
-}
-function reqDone(res){
-  if(res.result=="success"){ document.getElementById('loginMsg').innerText='Request Sent! Login after Admin Approval.'; showLogin(); }
-  else if(res.result=="exists"){ document.getElementById('loginMsg').innerText='This User ID already exists - Status: '+res.status; }
-  else { document.getElementById('loginMsg').innerText='Error: '+res.error; }
-}
-function doLogin(){
-  var d = {userId: document.getElementById('loginUserId').value.trim(), password: document.getElementById('loginPass').value};
-  if(!d.userId || !d.password){ document.getElementById('loginMsg').innerText='Enter User ID and Password!'; return; }
-  document.getElementById('loginMsg').innerText='Logging in...';
-  var sc=document.createElement('script');
-  sc.src=SHEET_URL+"?action=login&data="+encodeURIComponent(JSON.stringify(d))+"&callback=loginDone&_="+Date.now();
-  document.body.appendChild(sc);
-}
-function loginDone(res){
-  if(res.result=="success"){
-    document.getElementById('loginBox').style.display='none';
-    document.getElementById('mainApp').style.display='block';
-    document.getElementById('msg').innerText='Welcome '+res.fullName+'!';
-    document.getElementById('userInfo').innerText='Welcome '+res.fullName+'! | User ID: '+document.getElementById('loginUserId').value;
-  }
-  else if(res.result=="pending"){ document.getElementById('loginMsg').innerText='Request Pending - Admin has not approved yet!'; }
-  else if(res.result=="rejected"){ document.getElementById('loginMsg').innerText='Request Rejected!'; }
-  else if(res.result=="wrongpass"){ document.getElementById('loginMsg').innerText='Wrong Password!'; }
-  else if(res.result=="notfound"){ document.getElementById('loginMsg').innerText='User ID not found - Send Request first!'; }
-  else { document.getElementById('loginMsg').innerText='Error: '+res.error; }
-}
-function backToBill(){
-  document.getElementById('invoicePage').style.display='none';
-  document.getElementById('mainApp').style.display='block';
-  window.scrollTo(0,0);
-}
-function doLogout(){
-  document.getElementById('invoicePage').style.display='none';
-  document.getElementById('mainApp').style.display='none';
-  document.getElementById('loginBox').style.display='block';
-  document.getElementById('loginUserId').value='';
-  document.getElementById('loginPass').value='';
-  document.getElementById('loginMsg').innerText='Logged out - Login again!';
-  document.getElementById('msg').innerText='';
-}
+function printOriginal(){document.body.classList.remove('print-duplicate');document.body.classList.add('print-original');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('print-original')},500)},100)}
+function printDuplicate(){document.body.classList.remove('print-original');document.body.classList.add('print-duplicate');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('print-duplicate')},500)},100)}
+function printBoth(){document.body.classList.remove('print-original','print-duplicate');setTimeout(function(){window.print()},100)}
+function showRegister(){document.getElementById('loginForm').style.display='none';document.getElementById('registerForm').style.display='block'}
+function showLogin(){document.getElementById('registerForm').style.display='none';document.getElementById('loginForm').style.display='block'}
+function sendRequest(){var d={fullName:document.getElementById('regName').value.trim(),userId:document.getElementById('regUserId').value.trim(),mobile:document.getElementById('regMobile').value.trim(),password:document.getElementById('regPass').value};if(!d.fullName||!d.userId||!d.mobile||!d.password){document.getElementById('loginMsg').innerText='Please fill all fields!';return}document.getElementById('loginMsg').innerText='Sending request...';var sc=document.createElement('script');sc.src=SHEET_URL+"?action=requestAccess&data="+encodeURIComponent(JSON.stringify(d))+"&callback=reqDone&_="+Date.now();document.body.appendChild(sc)}
+function reqDone(res){if(res.result=="success"){document.getElementById('loginMsg').innerText='Request Sent! Login after Admin Approval.';showLogin()}else if(res.result=="exists"){document.getElementById('loginMsg').innerText='This User ID already exists - Status: '+res.status}else{document.getElementById('loginMsg').innerText='Error: '+res.error}}
+function doLogin(){var d={userId:document.getElementById('loginUserId').value.trim(),password:document.getElementById('loginPass').value};if(!d.userId||!d.password){document.getElementById('loginMsg').innerText='Enter User ID and Password!';return}document.getElementById('loginMsg').innerText='Logging in...';var sc=document.createElement('script');sc.src=SHEET_URL+"?action=login&data="+encodeURIComponent(JSON.stringify(d))+"&callback=loginDone&_="+Date.now();document.body.appendChild(sc)}
+function loginDone(res){if(res.result=="success"){document.getElementById('loginBox').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('msg').innerText='Welcome '+res.fullName+'!';document.getElementById('userInfo').innerText='Welcome '+res.fullName+'! | User ID: '+document.getElementById('loginUserId').value}else if(res.result=="pending"){document.getElementById('loginMsg').innerText='Request Pending - Admin has not approved yet!'}else if(res.result=="rejected"){document.getElementById('loginMsg').innerText='Request Rejected!'}else if(res.result=="wrongpass"){document.getElementById('loginMsg').innerText='Wrong Password!'}else if(res.result=="notfound"){document.getElementById('loginMsg').innerText='User ID not found - Send Request first!'}else{document.getElementById('loginMsg').innerText='Error: '+res.error}}
+function backToBill(){document.getElementById('invoicePage').style.display='none';document.getElementById('mainApp').style.display='block';window.scrollTo(0,0)}
+function doLogout(){document.getElementById('invoicePage').style.display='none';document.getElementById('mainApp').style.display='none';document.getElementById('loginBox').style.display='block';document.getElementById('loginUserId').value='';document.getElementById('loginPass').value='';document.getElementById('loginMsg').innerText='Logged out - Login again!';document.getElementById('msg').innerText=''}
 document.getElementById('date').valueAsDate=new Date();
 let loaded=false;
-function showNames(names){let list=document.getElementById('saleByList');list.innerHTML="";names.forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o);});loaded=true;}
-function loadEmployees(d){if(d && d.employees) showNames(d.employees);}
+function showNames(names){let list=document.getElementById('saleByList');list.innerHTML="";names.forEach(name=>{let o=document.createElement('option');o.value=name;list.appendChild(o)});loaded=true}
+function loadEmployees(d){if(d&&d.employees)showNames(d.employees)}
 var s=document.createElement('script');s.src=SHEET_URL+"?callback=loadEmployees&_="+Date.now();document.body.appendChild(s);
-fetch(SHEET_URL+"?t="+Date.now()).then(r=>r.json()).then(d=>{if(!loaded && d.employees) showNames(d.employees);}).catch(()=>{});
-setTimeout(()=>{if(!loaded) showNames(["Fazi","Ankit","Saurabh","Niyaz","Sheebu","Sharvan Ji","Asma"]);},3000);
-document.getElementById('billing').addEventListener('change', autoBillNo);
-document.getElementById('date').addEventListener('change', autoBillNo);
-function autoBillNo(){
-  var billing=document.getElementById('billing').value;
-  var date=document.getElementById('date').value;
-  if(!billing) return;
-  document.getElementById('billNo').value="Loading...";
-  var sc=document.createElement('script');
-  sc.src=SHEET_URL+"?action=nextBill&billing="+encodeURIComponent(billing)+"&date="+encodeURIComponent(date)+"&callback=gotBillNo&_="+Date.now();
-  document.body.appendChild(sc);
-  setTimeout(function(){ if(document.getElementById('billNo').value=="Loading..."){ document.getElementById('billNo').value=""; document.getElementById('billNo').placeholder="Enter Bill No."; } },8000);
-}
-function gotBillNo(d){ if(d && d.nextBill) document.getElementById('billNo').value=d.nextBill; }
-function loadBrands(){
-  var sc=document.createElement('script');
-  sc.src=SHEET_URL+"?action=brands&callback=gotBrands&_="+Date.now();
-  document.body.appendChild(sc);
-}
-function gotBrands(d){
-  if(!d || !d.brands) return;
-  var activeBrands = {};
-  ALL_PRODUCTS.forEach(function(p){
-    var st = (p.status||"").trim().toLowerCase();
-    if(st=="active" && p.brand) activeBrands[p.brand.trim().toLowerCase()] = p.brand.trim();
-  });
-  var list = Object.values(activeBrands);
-  if(list.length>0) d.brands = list;
-  d.brands.sort(function(a,b){ return a.toLowerCase().localeCompare(b.toLowerCase()); });
-  var listEl=document.getElementById('brandList');
-  listEl.innerHTML="";
-  d.brands.forEach(function(b){ var o=document.createElement('option'); o.value=b; listEl.appendChild(o); });
-}
+fetch(SHEET_URL+"?t="+Date.now()).then(r=>r.json()).then(d=>{if(!loaded&&d.employees)showNames(d.employees)}).catch(()=>{});
+setTimeout(()=>{if(!loaded)showNames(["Fazi","Ankit","Saurabh","Niyaz","Sheebu","Sharvan Ji","Asma"])},3000);
+document.getElementById('billing').addEventListener('change',autoBillNo);
+document.getElementById('date').addEventListener('change',autoBillNo);
+function autoBillNo(){var billing=document.getElementById('billing').value;var date=document.getElementById('date').value;if(!billing)return;document.getElementById('billNo').value="Loading...";var sc=document.createElement('script');sc.src=SHEET_URL+"?action=nextBill&billing="+encodeURIComponent(billing)+"&date="+encodeURIComponent(date)+"&callback=gotBillNo&_="+Date.now();document.body.appendChild(sc);setTimeout(function(){if(document.getElementById('billNo').value=="Loading..."){document.getElementById('billNo').value="";document.getElementById('billNo').placeholder="Enter Bill No."}},8000)}
+function gotBillNo(d){if(d&&d.nextBill)document.getElementById('billNo').value=d.nextBill}
+function loadBrands(){var sc=document.createElement('script');sc.src=SHEET_URL+"?action=brands&callback=gotBrands&_="+Date.now();document.body.appendChild(sc)}
+function gotBrands(d){if(!d||!d.brands)return;var activeBrands={};ALL_PRODUCTS.forEach(function(p){var st=(p.status||"").trim().toLowerCase();if(st=="active"&&p.brand)activeBrands[p.brand.trim().toLowerCase()]=p.brand.trim()});var list=Object.values(activeBrands);if(list.length>0)d.brands=list;d.brands.sort(function(a,b){return a.toLowerCase().localeCompare(b.toLowerCase())});var listEl=document.getElementById('brandList');listEl.innerHTML="";d.brands.forEach(function(b){var o=document.createElement('option');o.value=b;listEl.appendChild(o)})}
 loadBrands();
 let ALL_PARTIES=[];
-function loadParties(){
-  var sc=document.createElement('script');
-  sc.src=SHEET_URL+"?action=parties&callback=gotParties&_="+Date.now();
-  document.body.appendChild(sc);
-}
-function gotParties(d){
-  if(!d || !d.parties) return;
-  ALL_PARTIES=d.parties;
-  var codeList=document.getElementById('partyList');
-  var nameList=document.getElementById('partyNameList');
-  codeList.innerHTML=""; nameList.innerHTML="";
-  ALL_PARTIES.forEach(function(p){
-    var o1=document.createElement('option'); o1.value=p.code; o1.label=(p.partyName||"")+" - "+p.area; codeList.appendChild(o1);
-    var o2=document.createElement('option'); o2.value=p.partyName||""; o2.label=p.area+" - "+p.code; nameList.appendChild(o2);
-  });
-}
+function loadParties(){var sc=document.createElement('script');sc.src=SHEET_URL+"?action=parties&callback=gotParties&_="+Date.now();document.body.appendChild(sc)}
+function gotParties(d){if(!d||!d.parties)return;ALL_PARTIES=d.parties;var codeList=document.getElementById('partyList');var nameList=document.getElementById('partyNameList');codeList.innerHTML="";nameList.innerHTML="";ALL_PARTIES.forEach(function(p){var o1=document.createElement('option');o1.value=p.code;o1.label=(p.partyName||"")+" - "+p.area;codeList.appendChild(o1);var o2=document.createElement('option');o2.value=p.partyName||"";o2.label=p.area+" - "+p.code;nameList.appendChild(o2)})}
 loadParties();
-document.getElementById('partyCode').addEventListener('change', fillByCode);
-function fillByCode(){
-  var code=document.getElementById('partyCode').value.trim().toLowerCase();
-  if(!code) return;
-  var found=ALL_PARTIES.find(function(p){ return p.code.toLowerCase()==code; });
-  if(found){ document.getElementById('partyName').value=found.partyName; document.getElementById('partyAddr').value=found.addr; }
-}
-document.getElementById('partyName').addEventListener('change', fillByName);
-function fillByName(){
-  var val=document.getElementById('partyName').value.trim().toLowerCase();
-  if(!val) return;
-  var found=ALL_PARTIES.find(function(p){ return (p.partyName||"").toLowerCase()==val; });
-  if(found){ document.getElementById('partyCode').value=found.code; document.getElementById('partyAddr').value=found.addr; }
-}
-let ALL_PRODUCTS=[];
-let CURRENT_PRODUCTS=[];
-function isActive(p){ var st=(p.status||"").trim().toLowerCase(); return st!="inactive" && st!="in-active"; }
-function getCurrentList(){
-  var b=document.getElementById('brand').value.trim().toLowerCase();
-  var base=ALL_PRODUCTS.filter(isActive);
-  if(!b) return base;
-  return base.filter(function(p){ return (p.brand||"").trim().toLowerCase()==b; });
-}
-function loadProducts(){
-  var sc=document.createElement('script');
-  sc.src=SHEET_URL+"?action=products&callback=gotProducts&_="+Date.now();
-  document.body.appendChild(sc);
-}
-function gotProducts(d){
-  if(!d || !d.products) return;
-  ALL_PRODUCTS=d.products.filter(isActive);
-  CURRENT_PRODUCTS=ALL_PRODUCTS;
-  buildProductLists(ALL_PRODUCTS);
-  buildTypeSubLocal(ALL_PRODUCTS);
-}
-function buildProductLists(list){
-  var codeList=document.getElementById('productCodeList');
-  var nameList=document.getElementById('productNameList');
-  codeList.innerHTML=""; nameList.innerHTML="";
-  list.forEach(function(p){
-    var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
-    var o2=document.createElement('option'); o2.value=p.desc+" | Rs."+p.mrp; nameList.appendChild(o2);
-  });
-}
-function buildTypeSubLocal(list){
-  var typeList=document.getElementById('pTypeList');
-  var subList=document.getElementById('pSubList');
-  var seenType={}, seenSub={}, types=[], subs=[];
-  list.forEach(function(p){
-    if(p.type){ var k=p.type.trim().toLowerCase(); if(!seenType[k]){ seenType[k]=1; types.push(p.type.trim()); } }
-    if(p.sub){ var k2=p.sub.trim().toLowerCase(); if(!seenSub[k2]){ seenSub[k2]=1; subs.push(p.sub.trim()); } }
-  });
-  types.sort(function(a,b){ return a.toLowerCase().localeCompare(b.toLowerCase()); });
-  subs.sort(function(a,b){ return a.toLowerCase().localeCompare(b.toLowerCase()); });
-  typeList.innerHTML=""; subList.innerHTML="";
-  types.forEach(function(t){ var o=document.createElement('option'); o.value=t; typeList.appendChild(o); });
-  subs.forEach(function(s){ var o=document.createElement('option'); o.value=s; subList.appendChild(o); });
-}
+document.getElementById('partyCode').addEventListener('change',fillByCode);
+function fillByCode(){var code=document.getElementById('partyCode').value.trim().toLowerCase();if(!code)return;var found=ALL_PARTIES.find(function(p){return p.code.toLowerCase()==code});if(found){document.getElementById('partyName').value=found.partyName;document.getElementById('partyAddr').value=found.addr}}
+document.getElementById('partyName').addEventListener('change',fillByName);
+function fillByName(){var val=document.getElementById('partyName').value.trim().toLowerCase();if(!val)return;var found=ALL_PARTIES.find(function(p){return(p.partyName||"").toLowerCase()==val});if(found){document.getElementById('partyCode').value=found.code;document.getElementById('partyAddr').value=found.addr}}
+let ALL_PRODUCTS=[];let CURRENT_PRODUCTS=[];
+function isActive(p){var st=(p.status||"").trim().toLowerCase();return st!="inactive"&&st!="in-active"}
+function getCurrentList(){var b=document.getElementById('brand').value.trim().toLowerCase();var base=ALL_PRODUCTS.filter(isActive);if(!b)return base;return base.filter(function(p){return(p.brand||"").trim().toLowerCase()==b})}
+function loadProducts(){var sc=document.createElement('script');sc.src=SHEET_URL+"?action=products&callback=gotProducts&_="+Date.now();document.body.appendChild(sc)}
+function gotProducts(d){if(!d||!d.products)return;ALL_PRODUCTS=d.products.filter(isActive);CURRENT_PRODUCTS=ALL_PRODUCTS;buildProductLists(ALL_PRODUCTS);buildTypeSubLocal(ALL_PRODUCTS)}
+function buildProductLists(list){var codeList=document.getElementById('productCodeList');var nameList=document.getElementById('productNameList');codeList.innerHTML="";nameList.innerHTML="";list.forEach(function(p){var o1=document.createElement('option');o1.value=p.code;o1.label=p.desc+" - Rs."+p.mrp;codeList.appendChild(o1);var o2=document.createElement('option');o2.value=p.desc+" | Rs."+p.mrp;nameList.appendChild(o2)})}
+function buildTypeSubLocal(list){var typeList=document.getElementById('pTypeList');var subList=document.getElementById('pSubList');var seenType={},seenSub={},types=[],subs=[];list.forEach(function(p){if(p.type){var k=p.type.trim().toLowerCase();if(!seenType[k]){seenType[k]=1;types.push(p.type.trim())}}if(p.sub){var k2=p.sub.trim().toLowerCase();if(!seenSub[k2]){seenSub[k2]=1;subs.push(p.sub.trim())}}});types.sort();subs.sort();typeList.innerHTML="";subList.innerHTML="";types.forEach(function(t){var o=document.createElement('option');o.value=t;typeList.appendChild(o)});subs.forEach(function(s){var o=document.createElement('option');o.value=s;subList.appendChild(o)})}
 loadProducts();
-document.getElementById('brand').addEventListener('change', filterByBrand);
-function filterByBrand(){
-  document.getElementById('pType').value='';
-  document.getElementById('pSub').value='';
-  document.getElementById('pFull').value='';
-  document.getElementById('pCode').value='';
-  document.getElementById('mrp').value='';
-  document.getElementById('actualAmt').value='';
-  window.CUR_HSN=""; window.CUR_CGST=0; window.CUR_SGST=0; window.CUR_IGST=0;
-  CURRENT_PRODUCTS=getCurrentList();
-  buildProductLists(CURRENT_PRODUCTS);
-  buildTypeSubLocal(CURRENT_PRODUCTS);
-}
-document.getElementById('pType').addEventListener('change', filterByType);
-function filterByType(){
-  var t=document.getElementById('pType').value.trim().toLowerCase();
-  if(!t) return;
-  var base=getCurrentList();
-  var f=base.filter(function(p){ return (p.type||"").toLowerCase()==t; });
-  if(f.length==0) return;
-  CURRENT_PRODUCTS=f;
-  var codeList=document.getElementById('productCodeList');
-  var nameList=document.getElementById('productNameList');
-  codeList.innerHTML=""; nameList.innerHTML="";
-  f.forEach(function(p){
-    var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
-    var o2=document.createElement('option'); o2.value=p.desc+" | Rs."+p.mrp; nameList.appendChild(o2);
-  });
-  var subList=document.getElementById('pSubList');
-  var seen={}, subs=[];
-  f.forEach(function(p){ if(p.sub){ var k=p.sub.trim().toLowerCase(); if(!seen[k]){ seen[k]=1; subs.push(p.sub.trim()); } } });
-  subs.sort(function(a,b){ return a.toLowerCase().localeCompare(b.toLowerCase()); });
-  subList.innerHTML="";
-  subs.forEach(function(s){ var o=document.createElement('option'); o.value=s; subList.appendChild(o); });
-  document.getElementById('pFull').value=''; document.getElementById('pCode').value='';
-  document.getElementById('pSub').value='';
-}
-document.getElementById('pSub').addEventListener('change', filterBySub);
-function filterBySub(){
-  var s=document.getElementById('pSub').value.trim().toLowerCase();
-  if(!s) return;
-  var base=getCurrentList();
-  var t=document.getElementById('pType').value.trim().toLowerCase();
-  var f=base.filter(function(p){
-    var okSub=(p.sub||"").toLowerCase()==s;
-    var okType=!t || (p.type||"").toLowerCase()==t;
-    return okSub && okType;
-  });
-  if(f.length==0) return;
-  CURRENT_PRODUCTS=f;
-  var codeList=document.getElementById('productCodeList');
-  var nameList=document.getElementById('productNameList');
-  codeList.innerHTML=""; nameList.innerHTML="";
-  f.forEach(function(p){
-    var o1=document.createElement('option'); o1.value=p.code; o1.label=p.desc+" - Rs."+p.mrp; codeList.appendChild(o1);
-    var o2=document.createElement('option'); o2.value=p.desc+" | Rs."+p.mrp; nameList.appendChild(o2);
-  });
-  document.getElementById('pFull').value=''; document.getElementById('pCode').value='';
-}
-document.getElementById('pCode').addEventListener('change', fillByPCode);
-function fillByPCode(){
-  var code=document.getElementById('pCode').value.trim().toLowerCase();
-  if(!code) return;
-  var base=getCurrentList();
-  var found=base.find(function(p){ return p.code.toLowerCase()==code; });
-  if(!found) found=ALL_PRODUCTS.find(function(p){ return p.code.toLowerCase()==code; });
-  if(found){
-    if((found.brand||"").trim() && document.getElementById('brand').value.trim().toLowerCase() != (found.brand||"").trim().toLowerCase()){
-      document.getElementById('brand').value=found.brand;
-      filterByBrand();
-    }
-    fillProduct(found);
-  }
-}
-document.getElementById('pFull').addEventListener('change', fillByPName);
-function fillByPName(){
-  var raw=document.getElementById('pFull').value.trim();
-  if(!raw) return;
-  var val=raw.split("|")[0].trim().toLowerCase();
-  var base=getCurrentList();
-  var found=base.find(function(p){ return p.desc.toLowerCase()==val; });
-  if(!found) found=ALL_PRODUCTS.find(function(p){ return p.desc.toLowerCase()==val; });
-  if(found){
-    if((found.brand||"").trim() && document.getElementById('brand').value.trim().toLowerCase() != (found.brand||"").trim().toLowerCase()){
-      document.getElementById('brand').value=found.brand;
-      filterByBrand();
-    }
-    fillProduct(found); return;
-  }
-  if(/^\d+$/.test(val)){
-    var byMrp=base.find(function(p){ return String(p.mrp)==val; });
-    if(byMrp) fillProduct(byMrp);
-  }
-}
-function fillProduct(p){
-  document.getElementById('pCode').value=p.code;
-  document.getElementById('pFull').value=p.desc;
-  document.getElementById('pType').value=p.type;
-  document.getElementById('pSub').value=p.sub;
-  document.getElementById('mrp').value=p.mrp;
-  document.getElementById('actualAmt').value = p.actualAmt || 0;
-  window.CUR_HSN = p.hsn || "";
-  window.CUR_CGST = Number(p.cgst || 0);
-  window.CUR_SGST = Number(p.sgst || 0);
-  window.CUR_IGST = Number(p.igst || 0);
-  if(!document.getElementById('brand').value) document.getElementById('brand').value=p.brand;
-}
-function getData(){
-let mrp=Number(document.getElementById('mrp').value||0);
-let qty=Number(document.getElementById('qty').value||1);
-let freeQty=Number(document.getElementById('freeQty').value||0);
-let disc=Number(document.getElementById('disc').value||0);
-let actualAmount=Number(document.getElementById('actualAmt').value||0);
-let total=mrp*qty*(1-disc/100);
-let totalQty=qty+freeQty;
-let actualTotal=actualAmount*totalQty;
-let netProfit=total-actualTotal;
-return{billing:document.getElementById('billing').value,date:document.getElementById('date').value,saleBy:document.getElementById('saleBy').value,billNo:document.getElementById('billNo').value,brand:document.getElementById('brand').value,partyCode:document.getElementById('partyCode').value,partyName:document.getElementById('partyName').value,partyAddr:document.getElementById('partyAddr').value,pType:document.getElementById('pType').value,pSub:document.getElementById('pSub').value,pFull:document.getElementById('pFull').value,pCode:document.getElementById('pCode').value,hsn:window.CUR_HSN||"",cgst:window.CUR_CGST||0,sgst:window.CUR_SGST||0,igst:window.CUR_IGST||0,actualAmount:actualAmount,actualTotal:actualTotal,netProfit:netProfit,mrp:mrp,qType:document.getElementById('qType').value,qty:qty,freeQty:freeQty,totalQty:totalQty,disc:disc,total:total,customer:document.getElementById('partyName').value,product:document.getElementById('pFull').value,price:mrp};
-}
+document.getElementById('brand').addEventListener('change',filterByBrand);
+function filterByBrand(){['pType','pSub','pFull','pCode','mrp','actualAmt'].forEach(function(id){document.getElementById(id).value=''});window.CUR_HSN="";window.CUR_CGST=0;window.CUR_SGST=0;window.CUR_IGST=0;CURRENT_PRODUCTS=getCurrentList();buildProductLists(CURRENT_PRODUCTS);buildTypeSubLocal(CURRENT_PRODUCTS)}
+document.getElementById('pType').addEventListener('change',filterByType);
+function filterByType(){var t=document.getElementById('pType').value.trim().toLowerCase();if(!t)return;var f=getCurrentList().filter(function(p){return(p.type||"").toLowerCase()==t});if(!f.length)return;CURRENT_PRODUCTS=f;buildProductLists(f);var seen={},subs=[];f.forEach(function(p){if(p.sub&&!seen[p.sub.toLowerCase()]){seen[p.sub.toLowerCase()]=1;subs.push(p.sub)}});var subList=document.getElementById('pSubList');subList.innerHTML="";subs.sort().forEach(function(s){var o=document.createElement('option');o.value=s;subList.appendChild(o)});document.getElementById('pFull').value='';document.getElementById('pCode').value='';document.getElementById('pSub').value=''}
+document.getElementById('pSub').addEventListener('change',filterBySub);
+function filterBySub(){var s=document.getElementById('pSub').value.trim().toLowerCase();if(!s)return;var t=document.getElementById('pType').value.trim().toLowerCase();var f=getCurrentList().filter(function(p){return(p.sub||"").toLowerCase()==s&&(!t||(p.type||"").toLowerCase()==t)});if(!f.length)return;CURRENT_PRODUCTS=f;buildProductLists(f);document.getElementById('pFull').value='';document.getElementById('pCode').value=''}
+document.getElementById('pCode').addEventListener('change',fillByPCode);
+function fillByPCode(){var code=document.getElementById('pCode').value.trim().toLowerCase();if(!code)return;var found=getCurrentList().find(function(p){return p.code.toLowerCase()==code})||ALL_PRODUCTS.find(function(p){return p.code.toLowerCase()==code});if(found){if(found.brand&&document.getElementById('brand').value.trim().toLowerCase()!=found.brand.trim().toLowerCase()){document.getElementById('brand').value=found.brand;filterByBrand()}fillProduct(found)}}
+document.getElementById('pFull').addEventListener('change',fillByPName);
+function fillByPName(){var raw=document.getElementById('pFull').value.trim();if(!raw)return;var val=raw.split("|")[0].trim().toLowerCase();var found=getCurrentList().find(function(p){return p.desc.toLowerCase()==val})||ALL_PRODUCTS.find(function(p){return p.desc.toLowerCase()==val});if(found){if(found.brand&&document.getElementById('brand').value.trim().toLowerCase()!=found.brand.trim().toLowerCase()){document.getElementById('brand').value=found.brand;filterByBrand()}fillProduct(found);return}if(/^\d+$/.test(val)){var byMrp=getCurrentList().find(function(p){return String(p.mrp)==val});if(byMrp)fillProduct(byMrp)}}
+function fillProduct(p){document.getElementById('pCode').value=p.code;document.getElementById('pFull').value=p.desc;document.getElementById('pType').value=p.type;document.getElementById('pSub').value=p.sub;document.getElementById('mrp').value=p.mrp;document.getElementById('actualAmt').value=p.actualAmt||0;window.CUR_HSN=p.hsn||"";window.CUR_CGST=Number(p.cgst||0);window.CUR_SGST=Number(p.sgst||0);window.CUR_IGST=Number(p.igst||0);if(!document.getElementById('brand').value)document.getElementById('brand').value=p.brand}
+function getData(){let mrp=Number(document.getElementById('mrp').value||0);let qty=Number(document.getElementById('qty').value||1);let freeQty=Number(document.getElementById('freeQty').value||0);let disc=Number(document.getElementById('disc').value||0);let actualAmount=Number(document.getElementById('actualAmt').value||0);let total=mrp*qty*(1-disc/100);let totalQty=qty+freeQty;let actualTotal=actualAmount*totalQty;return{billing:document.getElementById('billing').value,date:document.getElementById('date').value,saleBy:document.getElementById('saleBy').value,billNo:document.getElementById('billNo').value,brand:document.getElementById('brand').value,partyCode:document.getElementById('partyCode').value,partyName:document.getElementById('partyName').value,partyAddr:document.getElementById('partyAddr').value,pType:document.getElementById('pType').value,pSub:document.getElementById('pSub').value,pFull:document.getElementById('pFull').value,pCode:document.getElementById('pCode').value,hsn:window.CUR_HSN||"",cgst:window.CUR_CGST||0,sgst:window.CUR_SGST||0,igst:window.CUR_IGST||0,actualAmount:actualAmount,actualTotal:actualTotal,netProfit:total-actualTotal,mrp:mrp,qType:document.getElementById('qType').value,qty:qty,freeQty:freeQty,totalQty:totalQty,disc:disc,total:total,customer:document.getElementById('partyName').value,product:document.getElementById('pFull').value,price:mrp}}
 let ADDED_PRODUCTS=[];
-function addProduct(){
-  let d=getData();
-  if(!d.pCode || !d.pFull){ document.getElementById('msg').innerText='Please select Product Code / Name!'; return; }
-  if(d.qty > 0){
-    let billedRow = Object.assign({}, d);
-    billedRow.qty = d.qty; billedRow.freeQty = 0; billedRow.totalQty = d.qty;
-    billedRow.total = d.mrp * d.qty * (1 - d.disc/100);
-    billedRow.actualTotal = d.actualAmount * d.qty;
-    billedRow.netProfit = billedRow.total - billedRow.actualTotal;
-    ADDED_PRODUCTS.push(billedRow);
-  }
-  if(d.freeQty > 0){
-    let freeRow = Object.assign({}, d);
-    freeRow.qty = 0; freeRow.freeQty = d.freeQty; freeRow.totalQty = d.freeQty;
-    freeRow.disc = 0; freeRow.total = 0;
-    freeRow.actualTotal = d.actualAmount * d.freeQty;
-    freeRow.netProfit = 0 - freeRow.actualTotal;
-    ADDED_PRODUCTS.push(freeRow);
-  }
-  if(d.qty==0 && d.freeQty==0){ ADDED_PRODUCTS.push(d); }
-  renderTable();
-  document.getElementById('msg').innerText='Product Added - Now '+ADDED_PRODUCTS.length+' Row(s)';
-  document.getElementById('pType').value='';
-  document.getElementById('pSub').value='';
-  document.getElementById('pFull').value='';
-  document.getElementById('pCode').value='';
-  document.getElementById('mrp').value='';
-  document.getElementById('actualAmt').value='';
-  document.getElementById('qty').value='';
-  document.getElementById('freeQty').value='';
-  document.getElementById('disc').value='';
-  document.getElementById('pType').focus();
-}
-function renderTable(){
-  if(ADDED_PRODUCTS.length==0){ document.getElementById('tableBox').style.display='none'; return; }
-  document.getElementById('tableBox').style.display='block';
-  var tbody=document.getElementById('productTableBody');
-  tbody.innerHTML="";
-  var grand=0; var grandActual=0; var grandProfit=0;
-  ADDED_PRODUCTS.forEach(function(d,i){
-    grand+=d.total; grandActual+=d.actualTotal; grandProfit+=d.netProfit;
-    var tr=document.createElement('tr');
-    tr.innerHTML='<td>'+(i+1)+'</td><td style="text-align:left">'+d.pFull+'</td><td>'+d.qty+'</td><td>'+d.freeQty+'</td><td>'+d.disc+'%</td><td>Rs. '+d.total.toFixed(2)+'</td><td>'+(d.actualAmount||0)+'</td><td>Rs. '+d.actualTotal.toFixed(2)+'</td><td>Rs. '+d.netProfit.toFixed(2)+'</td><td><button class="delBtn" onclick="deleteRow('+i+')">X</button></td>';
-    tbody.appendChild(tr);
-  });
-  document.getElementById('grandTotal').innerText='Grand Total: Rs. '+grand.toFixed(2)+' | Actual Total: Rs. '+grandActual.toFixed(2)+' | Net Profit: Rs. '+grandProfit.toFixed(2);
-}
-function deleteRow(i){ ADDED_PRODUCTS.splice(i,1); renderTable(); }
-function cancelForm(){
-  document.querySelectorAll('#mainApp input').forEach(function(e){ e.value=''; });
-  document.getElementById('partyAddr').value='';
-  document.getElementById('pFull').value='';
-  document.getElementById('date').valueAsDate=new Date();
-  document.getElementById('qty').value='';
-  document.getElementById('freeQty').value='';
-  document.getElementById('disc').value='';
-  document.getElementById('qType').value='Pcs';
-  ADDED_PRODUCTS=[]; renderTable();
-  document.getElementById('msg').innerText='Form Cleared - Create New Bill!';
-}
-let saveQueue = [];
-let saveIndex = 0;
-function submitForm(){
-  saveQueue = ADDED_PRODUCTS.length>0 ? ADDED_PRODUCTS.slice() : [getData()];
-  saveIndex = 0;
-  document.getElementById('msg').innerText='Saving to Sheet... 0/'+saveQueue.length;
-  sendNextSave();
-}
-function sendNextSave(){
-  if(saveIndex >= saveQueue.length){
-    document.getElementById('msg').innerText='Saved to Google Sheet! Bill No: '+document.getElementById('billNo').value+' - '+saveQueue.length+' Product(s)!';
-    return;
-  }
-  var d = saveQueue[saveIndex];
-  var sc=document.createElement('script');
-  sc.src=SHEET_URL+"?action=save&data="+encodeURIComponent(JSON.stringify(d))+"&callback=saveDone&_="+Date.now()+"_"+saveIndex;
-  document.body.appendChild(sc);
-}
-function saveDone(res){
-  if(res && res.result=="error"){ document.getElementById('msg').innerText='Not Saved: '+res.error; return; }
-  saveIndex++;
-  if(saveIndex < saveQueue.length){
-    document.getElementById('msg').innerText='Saving to Sheet... '+saveIndex+'/'+saveQueue.length;
-    sendNextSave();
-  } else {
-    var bn = document.getElementById('billNo').value;
-    var cnt = saveQueue.length;
-    document.getElementById('msg').innerText='Saved to Google Sheet! Bill No: '+bn+' - '+cnt+' Product(s)!';
-    setTimeout(function(){ cancelForm(); document.getElementById('msg').innerText='Saved! Bill No: '+bn+' - Form Cleared for New Bill!'; },800);
-  }
-}
-function fmt(n){ return '₹ ' + Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2, maximumFractionDigits:2}); }
-function inWords(n){
-  n=Math.round(Number(n||0));
-  var a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
-  var b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
-  function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'')}
-  function three(x){return Math.floor(x/100)?a[Math.floor(x/100)]+' Hundred'+(x%100?' '+two(x%100):''):two(x)}
-  if(n==0) return 'Zero';
-  var s='';
-  var cr=Math.floor(n/10000000); if(cr){s+=three(cr)+' Crore ';}
-  var lk=Math.floor(n/100000)%100; if(lk){s+=three(lk)+' Lakh ';}
-  var th=Math.floor(n/1000)%100; if(th){s+=three(th)+' Thousand ';}
-  var h=Math.floor(n/100)%10; if(h){s+=a[h]+' Hundred ';}
-  var r=n%100; if(r){s+=two(r)+' ';}
-  return s.trim();
-}
+function addProduct(){let d=getData();if(!d.pCode||!d.pFull){document.getElementById('msg').innerText='Please select Product Code / Name!';return}if(d.qty>0){let r=Object.assign({},d);r.freeQty=0;r.totalQty=d.qty;r.total=d.mrp*d.qty*(1-d.disc/100);r.actualTotal=d.actualAmount*d.qty;r.netProfit=r.total-r.actualTotal;ADDED_PRODUCTS.push(r)}if(d.freeQty>0){let r=Object.assign({},d);r.qty=0;r.totalQty=d.freeQty;r.disc=0;r.total=0;r.actualTotal=d.actualAmount*d.freeQty;r.netProfit=-r.actualTotal;ADDED_PRODUCTS.push(r)}if(d.qty==0&&d.freeQty==0)ADDED_PRODUCTS.push(d);renderTable();document.getElementById('msg').innerText='Product Added - Now '+ADDED_PRODUCTS.length+' Row(s)';['pType','pSub','pFull','pCode','mrp','actualAmt','qty','freeQty','disc'].forEach(function(id){document.getElementById(id).value=''});document.getElementById('pType').focus()}
+function renderTable(){if(!ADDED_PRODUCTS.length){document.getElementById('tableBox').style.display='none';return}document.getElementById('tableBox').style.display='block';var tbody=document.getElementById('productTableBody');tbody.innerHTML="";var grand=0,grandActual=0,grandProfit=0;ADDED_PRODUCTS.forEach(function(d,i){grand+=d.total;grandActual+=d.actualTotal;grandProfit+=d.netProfit;var tr=document.createElement('tr');tr.innerHTML='<td>'+(i+1)+'</td><td style="text-align:left">'+d.pFull+'</td><td>'+d.qty+'</td><td>'+d.freeQty+'</td><td>'+d.disc+'%</td><td>Rs. '+d.total.toFixed(2)+'</td><td>'+(d.actualAmount||0)+'</td><td>Rs. '+d.actualTotal.toFixed(2)+'</td><td>Rs. '+d.netProfit.toFixed(2)+'</td><td><button class="delBtn" onclick="deleteRow('+i+')">X</button></td>';tbody.appendChild(tr)});document.getElementById('grandTotal').innerText='Grand Total: Rs. '+grand.toFixed(2)+' | Actual Total: Rs. '+grandActual.toFixed(2)+' | Net Profit: Rs. '+grandProfit.toFixed(2)}
+function deleteRow(i){ADDED_PRODUCTS.splice(i,1);renderTable()}
+function cancelForm(){document.querySelectorAll('#mainApp input').forEach(function(e){e.value=''});document.getElementById('partyAddr').value='';document.getElementById('date').valueAsDate=new Date();document.getElementById('qType').value='Pcs';ADDED_PRODUCTS=[];renderTable();document.getElementById('msg').innerText='Form Cleared - Create New Bill!'}
+let saveQueue=[],saveIndex=0;
+function submitForm(){saveQueue=ADDED_PRODUCTS.length?ADDED_PRODUCTS.slice():[getData()];saveIndex=0;document.getElementById('msg').innerText='Saving to Sheet... 0/'+saveQueue.length;sendNextSave()}
+function sendNextSave(){if(saveIndex>=saveQueue.length){document.getElementById('msg').innerText='Saved! Bill No: '+document.getElementById('billNo').value;return}var sc=document.createElement('script');sc.src=SHEET_URL+"?action=save&data="+encodeURIComponent(JSON.stringify(saveQueue[saveIndex]))+"&callback=saveDone&_="+Date.now()+"_"+saveIndex;document.body.appendChild(sc)}
+function saveDone(res){if(res&&res.result=="error"){document.getElementById('msg').innerText='Not Saved: '+res.error;return}saveIndex++;if(saveIndex<saveQueue.length){document.getElementById('msg').innerText='Saving... '+saveIndex+'/'+saveQueue.length;sendNextSave()}else{var bn=document.getElementById('billNo').value;var cnt=saveQueue.length;document.getElementById('msg').innerText='Saved! Bill No: '+bn+' - '+cnt+' Product(s)!';setTimeout(function(){cancelForm();document.getElementById('msg').innerText='Saved! Bill No: '+bn+' - Form Cleared!'},800)}}
+function fmt(n){return '₹ '+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function inWords(n){n=Math.round(Number(n||0));var a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];var b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'')}function three(x){return Math.floor(x/100)?a[Math.floor(x/100)]+' Hundred'+(x%100?' '+two(x%100):''):two(x)}if(n==0)return 'Zero';var s='';var cr=Math.floor(n/10000000);if(cr)s+=three(cr)+' Crore ';var lk=Math.floor(n/100000)%100;if(lk)s+=three(lk)+' Lakh ';var th=Math.floor(n/1000)%100;if(th)s+=three(th)+' Thousand ';var h=Math.floor(n/100)%10;if(h)s+=a[h]+' Hundred ';var r=n%100;if(r)s+=two(r)+' ';return s.trim()}
 function showInvoice(){
-  var list = ADDED_PRODUCTS.length>0 ? ADDED_PRODUCTS : [getData()];
-  if(!list[0].pFull){ document.getElementById('msg').innerText='Please Add Product First!'; return; }
-  var d0 = list[0];
-  var party = ALL_PARTIES.find(function(p){ return (p.code||"").toLowerCase() == (d0.partyCode||"").toLowerCase(); }) || {};
-  var bUp = (d0.billing||"").toUpperCase();
-  var isIGST = bUp.indexOf("IGST") > -1;
-  var isCredit = bUp.indexOf("CREDIT") > -1;
-  var isDebit = bUp.indexOf("DEBIT") > -1;
-  var isEstimate = bUp.indexOf("ESTIMATE") > -1;
-  var titleText = isCredit ? 'CREDIT NOTE' : isDebit ? 'DEBIT NOTE' : isEstimate ? 'ESTIMATE BILL' : 'TAX INVOICE';
-  var copyText = isCredit ? 'Credit Note - Original Copy' : isDebit ? 'Debit Note - Original Copy' : isEstimate ? '' : 'Original Copy';
-  var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  function fmtDate(ds){
-    if(!ds) return "";
-    var parts = String(ds).split("-");
-    if(parts.length==3) return parts[2]+"-"+months[Number(parts[1])-1]+"-"+parts[0].slice(2);
-    return ds;
-  }
-  function row2(label, value){
-    return '<tr><td style="border:none!important;padding:2px 4px 2px 10px;vertical-align:top;white-space:nowrap;font-weight:bold;width:112px;font-size:11px;background:#fff!important;text-align:left;line-height:1.15">'+label+'</td><td style="border:none!important;padding:2px;vertical-align:top;width:10px;background:#fff!important;text-align:left;line-height:1.15">:</td><td style="border:none!important;padding:2px 10px 2px 2px;vertical-align:top;word-break:break-word;font-size:11px;background:#fff!important;text-align:left;line-height:1.15">'+(value||"")+'</td></tr>';
-  }
-  var noLabel = isCredit ? 'Credit Note No.' : isDebit ? 'Debit Note No.' : isEstimate ? 'Estimate No.' : 'Invoice No.';
-  var receiverHTML = row2("Contact Person", party.name||"") + row2("Party Details", party.partyName||d0.partyName||"") + row2("Address", d0.partyAddr||"");
-  var otherHTML = row2("GSTIN", isEstimate ? '-' : (party.gstin||'-')) + row2("Contact No.", party.phone||"") + row2(noLabel, d0.billNo) + row2("Date", fmtDate(d0.date)) + row2("Place of Supply", party.city||'Lucknow') + row2("Party Code", d0.partyCode);
-  var colGroup = '', headHTML = '';
+  var list=ADDED_PRODUCTS.length?ADDED_PRODUCTS:[getData()];
+  if(!list[0].pFull){document.getElementById('msg').innerText='Please Add Product First!';return}
+  var d0=list[0];
+  var party=ALL_PARTIES.find(function(p){return(p.code||"").toLowerCase()==(d0.partyCode||"").toLowerCase()})||{};
+  var bUp=(d0.billing||"").toUpperCase();
+  var isIGST=bUp.indexOf("IGST")>-1,isCredit=bUp.indexOf("CREDIT")>-1,isDebit=bUp.indexOf("DEBIT")>-1,isEstimate=bUp.indexOf("ESTIMATE")>-1;
+  var titleText=isCredit?'CREDIT NOTE':isDebit?'DEBIT NOTE':isEstimate?'ESTIMATE BILL':'TAX INVOICE';
+  var copyText=isCredit?'Credit Note - Original Copy':isDebit?'Debit Note - Original Copy':isEstimate?'':'Original Copy';
+  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmtDate(ds){if(!ds)return "";var p=String(ds).split("-");return p.length==3?p[2]+"-"+months[Number(p[1])-1]+"-"+p[0].slice(2):ds}
+  function row2(label,value){return '<tr><td style="padding:2px 4px 2px 10px;vertical-align:top;white-space:nowrap;font-weight:bold;width:112px;font-size:11px;text-align:left;line-height:1.2">'+label+'</td><td style="padding:2px;vertical-align:top;width:10px;text-align:left">:</td><td style="padding:2px 10px 2px 2px;vertical-align:top;font-size:11px;text-align:left;line-height:1.2">'+(value||"")+'</td></tr>'}
+  var noLabel=isCredit?'Credit Note No.':isDebit?'Debit Note No.':isEstimate?'Estimate No.':'Invoice No.';
+  var receiverHTML=row2("Contact Person",party.name||"")+row2("Party Details",party.partyName||d0.partyName||"")+row2("Address",d0.partyAddr||"");
+  var otherHTML=row2("GSTIN",isEstimate?'-':(party.gstin||'-'))+row2("Contact No.",party.phone||"")+row2(noLabel,d0.billNo)+row2("Date",fmtDate(d0.date))+row2("Place of Supply",party.city||'Lucknow')+row2("Party Code",d0.partyCode);
+  var colGroup='',headHTML='';
+  function th(t){return '<th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">'+t+'</th>'}
   if(isEstimate){
-    colGroup = '<colgroup><col style="width:5%"><col style="width:40%"><col style="width:9%"><col style="width:9%"><col style="width:6%"><col style="width:9%"><col style="width:8%"><col style="width:14%"></colgroup>';
-    headHTML = '<tr style="background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact"><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">S.No</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Description of Goods</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">HSN code</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">MRP / Piece</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Qty</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Rate</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Disc.</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Amount</th></tr>';
-  } else if(isIGST){
-    colGroup = '<colgroup><col style="width:4%"><col style="width:32%"><col style="width:8%"><col style="width:7%"><col style="width:5%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:7%"><col style="width:14%"></colgroup>';
-    headHTML = '<tr style="background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact"><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">S.No</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Description of Goods</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">HSN code</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">MRP / Piece</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Qty</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Rate</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Disc.</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Taxable Value</th><th colspan="2" style="border-bottom:2px solid #000!important;padding:3px;text-align:center">IGST</th></tr><tr style="background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact"><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:2px;text-align:center">Rate</th><th style="border-bottom:2px solid #000!important;padding:2px;text-align:center">Amount</th></tr>';
-  } else {
-    colGroup = '<colgroup><col style="width:4%"><col style="width:28%"><col style="width:8%"><col style="width:7%"><col style="width:5%"><col style="width:7%"><col style="width:6%"><col style="width:9%"><col style="width:4%"><col style="width:7%"><col style="width:4%"><col style="width:11%"></colgroup>';
-    headHTML = '<tr style="background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact"><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">S.No</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Description of Goods</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">HSN code</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">MRP / Piece</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Qty</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Rate</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Disc.</th><th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">Taxable Value</th><th colspan="2" style="border-bottom:2px solid #000!important;padding:3px;text-align:center">CGST</th><th colspan="2" style="border-bottom:2px solid #000!important;padding:3px;text-align:center">SGST</th></tr><tr style="background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact"><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:1px"></th><th style="border-bottom:2px solid #000!important;padding:2px;text-align:center">Rate</th><th style="border-bottom:2px solid #000!important;padding:2px;text-align:center">Amount</th><th style="border-bottom:2px solid #000!important;padding:2px;text-align:center">Rate</th><th style="border-bottom:2px solid #000!important;padding:2px;text-align:center">Amount</th></tr>';
+    colGroup='<colgroup><col style="width:5%"><col style="width:40%"><col style="width:9%"><col style="width:9%"><col style="width:6%"><col style="width:9%"><col style="width:8%"><col style="width:14%"></colgroup>';
+    headHTML='<tr style="background:#e8e8e8">'+th('S.No')+th('Description of Goods')+th('HSN code')+th('MRP / Piece')+th('Qty')+th('Rate')+th('Disc.')+th('Amount')+'</tr>';
+  }else if(isIGST){
+    colGroup='<colgroup><col style="width:4%"><col style="width:32%"><col style="width:8%"><col style="width:7%"><col style="width:5%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:7%"><col style="width:14%"></colgroup>';
+    headHTML='<tr style="background:#e8e8e8">'+th('S.No')+th('Description of Goods')+th('HSN code')+th('MRP / Piece')+th('Qty')+th('Rate')+th('Disc.')+th('Taxable Value')+'<th colspan="2" style="border-bottom:2px solid #000!important;padding:3px;text-align:center">IGST</th></tr><tr style="background:#e8e8e8"><th colspan="8" style="border-bottom:2px solid #000!important;padding:1px"></th>'+th('Rate')+th('Amount')+'</tr>';
+  }else{
+    colGroup='<colgroup><col style="width:4%"><col style="width:28%"><col style="width:8%"><col style="width:7%"><col style="width:5%"><col style="width:7%"><col style="width:6%"><col style="width:9%"><col style="width:4%"><col style="width:7%"><col style="width:4%"><col style="width:11%"></colgroup>';
+    headHTML='<tr style="background:#e8e8e8">'+th('S.No')+th('Description of Goods')+th('HSN code')+th('MRP / Piece')+th('Qty')+th('Rate')+th('Disc.')+th('Taxable Value')+'<th colspan="2" style="border-bottom:2px solid #000!important;padding:3px;text-align:center">CGST</th><th colspan="2" style="border-bottom:2px solid #000!important;padding:3px;text-align:center">SGST</th></tr><tr style="background:#e8e8e8"><th colspan="8" style="border-bottom:2px solid #000!important;padding:1px"></th>'+th('Rate')+th('Amount')+th('Rate')+th('Amount')+'</tr>';
   }
-  var totalCount = list.filter(function(d){ return (d.qty||0)>0 || (d.freeQty||0)>0; }).length;
-  if(totalCount==0) totalCount = list.length;
-  var ROW_PAD = '1px';
-  var ROW_FONT = '9px';
-  var mrpAmt=0, discAmt=0, taxableTot=0, cgstTot=0, sgstTot=0, igstTot=0;
-  var allRows = [];
-  list.forEach(function(d,i){
-    var isFreeRow = (d.qty||0)==0 && (d.freeQty||0)>0;
-    var qty = isFreeRow ? (d.freeQty||0) : (d.qty||0);
-    if(qty==0) return;
-    var mrpTotal = d.mrp * qty;
-    var afterDisc = isFreeRow ? 0 : mrpTotal * (1 - (d.disc||0)/100);
-    var cgstRate = Number(d.cgst||0), sgstRate = Number(d.sgst||0), igstRate = Number(d.igst||0);
-    var gst = isIGST ? igstRate : (cgstRate + sgstRate);
-    if(!gst) gst = 18;
-    var displayRate = isFreeRow ? (d.mrp / (1 + gst/100)) : (afterDisc / qty / (1 + gst/100));
-    if(isEstimate) displayRate = isFreeRow ? d.mrp : (afterDisc / qty);
+  var mrpAmt=0,discAmt=0,taxableTot=0,cgstTot=0,sgstTot=0,igstTot=0,allRows=[];
+  list.forEach(function(d){
+    var isFree=(d.qty||0)==0&&(d.freeQty||0)>0;
+    var qty=isFree?(d.freeQty||0):(d.qty||0);if(!qty)return;
+    var mrpTotal=d.mrp*qty;
+    var afterDisc=isFree?0:mrpTotal*(1-(d.disc||0)/100);
+    var cgstRate=Number(d.cgst||0),sgstRate=Number(d.sgst||0),igstRate=Number(d.igst||0);
+    var gst=isIGST?igstRate:(cgstRate+sgstRate);if(!gst)gst=18;
+    var rate=isEstimate?(isFree?d.mrp:afterDisc/qty):(isFree?d.mrp/(1+gst/100):afterDisc/qty/(1+gst/100));
+    var cell='style="padding:2px 3px!important;font-size:9.5px!important;line-height:1.2!important;text-align:center"';
+    var nameCell='style="padding:2px 3px 2px 8px!important;font-size:9.5px!important;line-height:1.2!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important"';
     if(isEstimate){
-      if(isFreeRow){ mrpAmt+=mrpTotal; discAmt+=mrpTotal; }
-      else { mrpAmt+=mrpTotal; discAmt+=(mrpTotal-afterDisc); taxableTot+=afterDisc; }
-      allRows.push('<tr><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;font-size:'+ROW_FONT+'!important;line-height:1.15!important">'+(allRows.length+1)+'</td><td style="border:none!important;padding:'+ROW_PAD+' 8px;background:#fff!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:'+ROW_FONT+'!important;line-height:1.15!important">'+d.pFull+'</td><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;white-space:nowrap!important;font-size:'+ROW_FONT+'!important;line-height:1.15!important">'+(d.hsn||"")+'</td><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;font-size:'+ROW_FONT+'!important;line-height:1.15!important">'+d.mrp.toFixed(2)+'</td><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;font-size:'+ROW_FONT+'!important;line-height:1.15!important">'+qty+'</td><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;font-size:'+ROW_FONT+'!important;line-height:1.15!important">'+displayRate.toFixed(2)+'</td><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;font-size:'+ROW_FONT+'!important;line-height:1.15!important">'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td style="border:none!important;padding:'+ROW_PAD+' 4px;text-align:center;background:#fff!important;font-size:'+ROW_FONT+'!important;line-height:1.15!important">'+afterDisc.toFixed(2)+'</td></tr>');
-      return;
+      mrpAmt+=mrpTotal;discAmt+=isFree?mrpTotal:(mrpTotal-afterDisc);if(!isFree)taxableTot+=afterDisc;
+      allRows.push('<tr><td '+cell+'>'+(allRows.length+1)+'</td><td '+nameCell+'>'+d.pFull+'</td><td '+cell+'>'+(d.hsn||"")+'</td><td '+cell+'>'+d.mrp.toFixed(2)+'</td><td '+cell+'>'+qty+'</td><td '+cell+'>'+rate.toFixed(2)+'</td><td '+cell+'>'+(isFree?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+'>'+afterDisc.toFixed(2)+'</td></tr>');return;
     }
-    var rate = displayRate;
-    var taxable = isFreeRow ? 0 : rate * qty;
-    var cgstAmt=0, sgstAmt=0, igstAmt=0;
-    var showCgstRate = isFreeRow ? '0.0' : cgstRate.toFixed(1);
-    var showSgstRate = isFreeRow ? '0.0' : sgstRate.toFixed(1);
-    var showIgstRate = isFreeRow ? '0.0' : igstRate.toFixed(1);
-    if(isFreeRow){ mrpAmt+=mrpTotal; discAmt+=mrpTotal; }
-    else {
-      if(isIGST){ igstAmt = taxable * (igstRate/100); } else { cgstAmt = taxable * (cgstRate/100); sgstAmt = taxable * (sgstRate/100); }
-      mrpAmt+=mrpTotal; discAmt+=(mrpTotal-afterDisc); taxableTot+=taxable; cgstTot+=cgstAmt; sgstTot+=sgstAmt; igstTot+=igstAmt;
-    }
-    var cell = 'style="border:none!important;padding:'+ROW_PAD+' 3px!important;background:#fff!important;font-size:'+ROW_FONT+'!important;line-height:1.15!important';
+    var taxable=isFree?0:rate*qty,cgstAmt=0,sgstAmt=0,igstAmt=0;
+    mrpAmt+=mrpTotal;discAmt+=isFree?mrpTotal:(mrpTotal-afterDisc);
+    if(!isFree){taxableTot+=taxable;if(isIGST){igstAmt=taxable*igstRate/100;igstTot+=igstAmt}else{cgstAmt=taxable*cgstRate/100;sgstAmt=taxable*sgstRate/100;cgstTot+=cgstAmt;sgstTot+=sgstAmt}}
     if(isIGST){
-      allRows.push('<tr><td '+cell+';text-align:center">'+(allRows.length+1)+'</td><td '+cell+';padding-left:8px!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important">'+d.pFull+'</td><td '+cell+';text-align:center;white-space:nowrap!important">'+(d.hsn||"")+'</td><td '+cell+';text-align:center">'+d.mrp.toFixed(2)+'</td><td '+cell+';text-align:center">'+qty+'</td><td '+cell+';text-align:center">'+rate.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+';text-align:center">'+taxable.toFixed(2)+'</td><td '+cell+';text-align:center">'+showIgstRate+'%</td><td '+cell+';text-align:center">'+igstAmt.toFixed(2)+'</td></tr>');
-    } else {
-      allRows.push('<tr><td '+cell+';text-align:center">'+(allRows.length+1)+'</td><td '+cell+';padding-left:8px!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important">'+d.pFull+'</td><td '+cell+';text-align:center;white-space:nowrap!important">'+(d.hsn||"")+'</td><td '+cell+';text-align:center">'+d.mrp.toFixed(2)+'</td><td '+cell+';text-align:center">'+qty+'</td><td '+cell+';text-align:center">'+rate.toFixed(2)+'</td><td '+cell+';text-align:center">'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+';text-align:center">'+taxable.toFixed(2)+'</td><td '+cell+';text-align:center">'+showCgstRate+'%</td><td '+cell+';text-align:center">'+cgstAmt.toFixed(2)+'</td><td '+cell+';text-align:center">'+showSgstRate+'%</td><td '+cell+';text-align:center">'+sgstAmt.toFixed(2)+'</td></tr>');
+      allRows.push('<tr><td '+cell+'>'+(allRows.length+1)+'</td><td '+nameCell+'>'+d.pFull+'</td><td '+cell+'>'+(d.hsn||"")+'</td><td '+cell+'>'+d.mrp.toFixed(2)+'</td><td '+cell+'>'+qty+'</td><td '+cell+'>'+rate.toFixed(2)+'</td><td '+cell+'>'+(isFree?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+'>'+taxable.toFixed(2)+'</td><td '+cell+'>'+(isFree?'0.0':igstRate.toFixed(1))+'%</td><td '+cell+'>'+igstAmt.toFixed(2)+'</td></tr>');
+    }else{
+      allRows.push('<tr><td '+cell+'>'+(allRows.length+1)+'</td><td '+nameCell+'>'+d.pFull+'</td><td '+cell+'>'+(d.hsn||"")+'</td><td '+cell+'>'+d.mrp.toFixed(2)+'</td><td '+cell+'>'+qty+'</td><td '+cell+'>'+rate.toFixed(2)+'</td><td '+cell+'>'+(isFree?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+'>'+taxable.toFixed(2)+'</td><td '+cell+'>'+(isFree?'0.0':cgstRate.toFixed(1))+'%</td><td '+cell+'>'+cgstAmt.toFixed(2)+'</td><td '+cell+'>'+(isFree?'0.0':sgstRate.toFixed(1))+'%</td><td '+cell+'>'+sgstAmt.toFixed(2)+'</td></tr>');
     }
   });
-  var total = taxableTot + cgstTot + sgstTot + igstTot;
-  function totRow(label, val){
-    return '<div style="display:flex;justify-content:space-between;padding:1px 8px;border-bottom:1px dashed #aaa;line-height:1.2"><b>'+label+'</b><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;text-align:center;font-family:monospace;font-weight:bold">:</span><span style="min-width:110px;text-align:right">'+fmt(val)+'</span></span></div>';
-  }
-  function totRowLast(label, val){
-   return '<div style="display:flex;justify-content:space-between;padding:2px 8px;font-weight:bold;line-height:1.2"><b>'+label+'</b><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;text-align:center;font-family:monospace;font-weight:bold">:</span><span style="min-width:110px;text-align:right">'+fmt(val)+'</span></span></div>';
-  }
-  var totalsHTML = '';
-  if(isEstimate){ totalsHTML = totRow('MRP AMOUNT',mrpAmt) + totRow('DISCOUNT AMOUNT',discAmt) + totRowLast('TOTAL AMOUNT',taxableTot); }
-  else if(isIGST){ totalsHTML = totRow('MRP AMOUNT',mrpAmt) + totRow('DISCOUNT AMOUNT',discAmt) + totRow('TAXABLE AMOUNT',taxableTot) + totRow('CGST AMOUNT',0) + totRow('SGST AMOUNT',0) + totRow('IGST AMOUNT',igstTot) + totRowLast('TOTAL AMOUNT',total); }
-  else { totalsHTML = totRow('MRP AMOUNT',mrpAmt) + totRow('DISCOUNT AMOUNT',discAmt) + totRow('TAXABLE AMOUNT',taxableTot) + totRow('CGST AMOUNT',cgstTot) + totRow('SGST AMOUNT',sgstTot) + totRowLast('TOTAL AMOUNT',total); }
-  var grandForWords = isEstimate ? taxableTot : total;
-  var wordsText = inWords(grandForWords);
-  var pages = [];
-  if(allRows.length <= 25){ pages = [allRows]; }
-  else { for(var p=0;p<allRows.length;p+=25){ pages.push(allRows.slice(p,p+25)); } }
-  if(pages.length==0) pages=[[]];
+  var total=taxableTot+cgstTot+sgstTot+igstTot;
+  function totRow(label,val){return '<div style="display:flex;justify-content:space-between;padding:2px 8px;border-bottom:1px dashed #aaa;line-height:1.25"><b>'+label+'</b><span style="display:flex;gap:6px"><b>:</b><span style="min-width:110px;text-align:right">'+fmt(val)+'</span></span></div>'}
+  function totLast(label,val){return '<div style="display:flex;justify-content:space-between;padding:3px 8px;font-weight:bold;line-height:1.25"><b>'+label+'</b><span style="display:flex;gap:6px"><b>:</b><span style="min-width:110px;text-align:right">'+fmt(val)+'</span></span></div>'}
+  var totalsHTML=isEstimate?totRow('MRP AMOUNT',mrpAmt)+totRow('DISCOUNT AMOUNT',discAmt)+totLast('TOTAL AMOUNT',taxableTot):isIGST?totRow('MRP AMOUNT',mrpAmt)+totRow('DISCOUNT AMOUNT',discAmt)+totRow('TAXABLE AMOUNT',taxableTot)+totRow('CGST AMOUNT',0)+totRow('SGST AMOUNT',0)+totRow('IGST AMOUNT',igstTot)+totLast('TOTAL AMOUNT',total):totRow('MRP AMOUNT',mrpAmt)+totRow('DISCOUNT AMOUNT',discAmt)+totRow('TAXABLE AMOUNT',taxableTot)+totRow('CGST AMOUNT',cgstTot)+totRow('SGST AMOUNT',sgstTot)+totLast('TOTAL AMOUNT',total);
+  var wordsText=inWords(isEstimate?taxableTot:total);
+  var pages=[];
+  if(allRows.length<=22)pages=[allRows];else for(var p=0;p<allRows.length;p+=22)pages.push(allRows.slice(p,p+22));
+  if(!pages.length)pages=[[]];
   function buildPages(copyLabel){
     var html='';
-    pages.forEach(function(pageRows, pi){
-      var isLast = pi==pages.length-1;
-      var pageNoText = pages.length>1 ? ' (Page '+(pi+1)+' of '+pages.length+')' : '';
-      html += '<div class="invoiceBox invPage" style="max-width:900px;margin:0 auto 20px;background:#fff;border:2px solid #000;font-family:Arial;color:#000;display:flex;flex-direction:column">';
-      html += '<div class="invTitle" style="background:#7a7a7a;color:#fff;text-align:center;padding:4px;font-weight:bold;font-size:16px;letter-spacing:2px;border-bottom:2px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact">'+titleText+'</div>';
-      html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 12px;border-bottom:2px solid #000"><div><div style="font-size:22px;font-weight:900;font-style:italic;text-decoration:underline;line-height:1.1">F N ENTERPRISES</div><div style="font-size:11px;line-height:1.3">177/98 Golaganj Gwyne Road, Lucknow - 226018<br>Contact No. 7459944567/ 9839434251<br>Email id : fnenterprises001@gmail.com</div></div><div style="text-align:right;font-size:11px;font-weight:bold;line-height:1.4;padding-right:22px;display:flex;flex-direction:column;justify-content:center">GSTIN : 09DFQPA8517E1ZA<br><span>'+copyLabel+pageNoText+'</span></div></div>';
-      html += '<div style="display:flex;border-top:2px solid #000;border-bottom:2px solid #000;font-size:11px"><div style="flex:1.3;padding:0;border-right:2px solid #000;background:#fff"><div style="background:#e8e8e8;font-weight:bold;padding:3px 10px;border-bottom:2px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left">Details of Receiver</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:11px;background:#fff"><tbody>'+receiverHTML+'</tbody></table></div><div style="flex:1;padding:0;background:#fff"><div style="background:#e8e8e8;font-weight:bold;padding:3px 10px;border-bottom:2px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left">Others Details</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:11px;background:#fff"><tbody>'+otherHTML+'</tbody></table></div></div>';
-      html += '<div style="overflow:visible;width:100%"><table class="invItemTable" style="width:100%;border-collapse:collapse;font-size:9px;white-space:normal;table-layout:fixed">'+colGroup+'<thead>'+headHTML+'</thead><tbody class="invBody">'+pageRows.join('')+'</tbody></table></div>';
-      html += '<div style="flex:1;min-height:10px;margin-top:auto"></div>';
+    pages.forEach(function(pageRows,pi){
+      var isLast=pi==pages.length-1;
+      var pageNo=pages.length>1?' (Page '+(pi+1)+' of '+pages.length+')':'';
+      html+='<div class="invoiceBox invPage" style="margin:0 auto 20px;background:#fff;border:2px solid #000;font-family:Arial;color:#000;display:flex;flex-direction:column">';
+      html+='<div class="invTitle" style="background:#7a7a7a;color:#fff;text-align:center;padding:5px;font-weight:bold;font-size:16px;letter-spacing:2px;border-bottom:2px solid #000">'+titleText+'</div>';
+      html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-bottom:2px solid #000"><div><div style="font-size:23px;font-weight:900;font-style:italic;text-decoration:underline;line-height:1.1">F N ENTERPRISES</div><div style="font-size:11px;line-height:1.35">177/98 Golaganj Gwyne Road, Lucknow - 226018<br>Contact No. 7459944567/ 9839434251<br>Email id : fnenterprises001@gmail.com</div></div><div style="text-align:right;font-size:11px;font-weight:bold;line-height:1.5;padding-right:10px">GSTIN : 09DFQPA8517E1ZA<br><span>'+copyLabel+pageNo+'</span></div></div>';
+      html+='<div style="display:flex;border-bottom:2px solid #000;font-size:11px"><div style="flex:1.3;border-right:2px solid #000"><div style="background:#e8e8e8;font-weight:bold;padding:4px 10px;border-bottom:2px solid #000;text-align:left">Details of Receiver</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:11px"><tbody>'+receiverHTML+'</tbody></table></div><div style="flex:1"><div style="background:#e8e8e8;font-weight:bold;padding:4px 10px;border-bottom:2px solid #000;text-align:left">Others Details</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:11px"><tbody>'+otherHTML+'</tbody></table></div></div>';
+      html+='<div style="width:100%"><table class="invItemTable" style="width:100%;border-collapse:collapse;font-size:9.5px;white-space:normal;table-layout:fixed">'+colGroup+'<thead>'+headHTML+'</thead><tbody class="invBody">'+pageRows.join('')+'</tbody></table></div>';
+      html+='<div style="flex:1;min-height:10px"></div>';
       if(isLast){
-        html += '<div id="totalsWrap" style="margin-top:auto"><div style="display:flex;border-top:2px solid #000;font-size:11px"><div style="flex:1"></div><div style="width:340px;max-width:55%;border-left:1px dashed #aaa;font-size:11px">'+totalsHTML+'</div></div><div style="padding:4px 12px;border-top:1px dashed #aaa;font-size:12px;text-align:left"><b>Amount in Words:</b> Rupees '+wordsText+' Only</div></div>';
-        html += '<table style="width:100%;border-collapse:collapse;border-top:2px solid #000;font-size:11px;white-space:normal;table-layout:fixed"><tr><td style="border:none;padding:4px 12px;line-height:1.35;vertical-align:top;text-align:left;color:#000;width:68%"><b>Bank Details :-</b><br>Firm Name : F N Enterprises<br>Account Number : 42968903840<br>Bank Name : State Bank of India<br>IFSC Code : SBIN0001526<br>Branch Name : Aminabad<br><b>Note : Cheque Return Chages 500/- Rs.</b></td><td style="border:none;padding:4px;text-align:center;vertical-align:middle;width:32%"><img src="qr.png" onerror="this.style.display=\'none\'" style="width:80px;height:80px;border:1px solid #000"><div style="font-size:9px">Scan to Pay</div></td></tr></table>';
-        html += '<div style="display:flex;justify-content:space-between;border-top:2px solid #000;border-bottom:2px solid #000;font-size:11px;padding:4px 12px;min-height:38px"><span><br><b>Receiver\'s Signature &nbsp; :</b></span><span style="text-align:right"><b>For F N Enterprises</b><br><br><b>Authorised Signatory</b></span></div>';
-      } else {
-        html += '<div style="text-align:center;padding:5px;font-size:11px;font-weight:bold;border-top:2px solid #000">Continued on Next Page...</div>';
+        html+='<div id="totalsWrap"><div style="display:flex;border-top:2px solid #000;font-size:11px"><div style="flex:1"></div><div style="width:340px;max-width:55%;border-left:1px dashed #aaa;font-size:11px">'+totalsHTML+'</div></div><div style="padding:5px 12px;border-top:1px dashed #aaa;font-size:12px;text-align:left"><b>Amount in Words:</b> Rupees '+wordsText+' Only</div></div>';
+        html+='<table style="width:100%;border-collapse:collapse;border-top:2px solid #000;font-size:11px;white-space:normal;table-layout:fixed"><tr><td style="padding:5px 12px;line-height:1.4;vertical-align:top;text-align:left;width:68%"><b>Bank Details :-</b><br>Firm Name : F N Enterprises<br>Account Number : 42968903840<br>Bank Name : State Bank of India<br>IFSC Code : SBIN0001526<br>Branch Name : Aminabad<br><b>Note : Cheque Return Chages 500/- Rs.</b></td><td style="padding:5px;text-align:center;vertical-align:middle;width:32%"><img src="qr.png" onerror="this.style.display=\'none\'" style="width:85px;height:85px;border:1px solid #000"><div style="font-size:9px">Scan to Pay</div></td></tr></table>';
+        html+='<div style="display:flex;border-top:2px solid #000;font-size:12px;min-height:95px"><div style="flex:1;border-right:2px solid #000;padding:8px 12px;display:flex;flex-direction:column;justify-content:space-between"><b>Receiver\'s Signature :</b><span></span></div><div style="flex:1;padding:8px 12px;display:flex;flex-direction:column;justify-content:space-between;text-align:right"><b>For F N Enterprises</b><b>Authorised Signatory</b></div></div>';
+      }else{
+        html+='<div style="text-align:center;padding:6px;font-size:11px;font-weight:bold;border-top:2px solid #000">Continued on Next Page...</div>';
       }
-      html += '</div>';
+      html+='</div>';
     });
     return html;
   }
-  document.getElementById('invoiceBox').innerHTML = buildPages(copyText);
-  var dupLabel = copyText.replace('Original','Duplicate');
-  document.getElementById('invoiceBoxDup').innerHTML = buildPages(dupLabel);
+  document.getElementById('invoiceBox').innerHTML=buildPages(copyText);
+  document.getElementById('invoiceBoxDup').innerHTML=buildPages(copyText.replace('Original','Duplicate'));
   document.getElementById('mainApp').style.display='none';
   document.getElementById('invoicePage').style.display='block';
   window.scrollTo(0,0);
