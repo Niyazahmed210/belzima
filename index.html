@@ -84,7 +84,6 @@ tr{page-break-inside:avoid;break-inside:avoid}
 </div>
 <p id="loginMsg" style="color:green;font-weight:bold;font-size:14px"></p>
 </div>
-
 <div id="mainApp" style="display:none">
 <div style="display:flex;justify-content:space-between;align-items:center;max-width:1150px;margin:auto;padding:5px">
 <span id="userInfo" style="font-weight:bold;font-size:14px">Welcome!</span>
@@ -130,7 +129,6 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <tbody id="productTableBody"></tbody></table>
 <div id="grandTotal"></div></div>
 </div>
-
 <div id="invoicePage" style="display:none">
 <div class="noPrint" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto 10px;padding:5px">
 <button onclick="backToBill()" style="background:#333;padding:10px 18px">← Back</button>
@@ -145,7 +143,6 @@ tr{page-break-inside:avoid;break-inside:avoid}
 <div id="invoiceBox" style="max-width:900px;margin:0 auto"></div>
 <div id="invoiceBoxDup" style="max-width:900px;margin:20px auto 0"></div>
 </div>
-
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
 function printOriginal(){document.body.classList.remove('print-duplicate');document.body.classList.add('print-original');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('print-original')},500)},100)}
@@ -284,8 +281,8 @@ function showInvoice(){
       html+='<div style="flex:1;min-height:10px"></div>';
       if(isLast){
         html+='<div id="totalsWrap"><div style="display:flex;border-top:2px solid #000;font-size:11px"><div style="flex:1"></div><div style="width:340px;max-width:55%;border-left:1px dashed #aaa;font-size:11px">'+totalsHTML+'</div></div><div style="padding:5px 12px;border-top:1px dashed #aaa;font-size:12px;text-align:left"><b>Amount in Words:</b> Rupees '+wordsText+' Only</div></div>';
-        html+='<table style="width:100%;border-collapse:collapse;border-top:2px solid #000;font-size:11px;white-space:normal;table-layout:fixed"><tr><td style="padding:5px 12px;line-height:1.4;vertical-align:top;text-align:left;width:68%"><b>Bank Details :-</b><br>Firm Name : F N Enterprises<br>Account Number : 42968903840<br>Bank Name : State Bank of India<br>IFSC Code : SBIN0001526<br>Branch Name : Aminabad<br><b>Note : Cheque Return Chages 500/- Rs.</b></td><td style="padding:5px;text-align:center;vertical-align:middle;width:32%"><img src="qr.png" onerror="this.style.display=\'none\'" style="width:85px;height:85px;border:1px solid #000"><div style="font-size:9px">Scan to Pay</div></td></tr></table>';
-        html+='<div style="display:flex;border-top:2px solid #000;font-size:12px;min-height:95px"><div style="flex:1;border-right:2px solid #000;padding:8px 12px;display:flex;flex-direction:column;justify-content:space-between"><b>Receiver\'s Signature :</b><span></span></div><div style="flex:1;padding:8px 12px;display:flex;flex-direction:column;justify-content:space-between;text-align:right"><b>For F N Enterprises</b><b>Authorised Signatory</b></div></div>';
+        html+='<table style="width:100%;border-collapse:collapse;border-top:2px solid #000;font-size:13px;white-space:normal;table-layout:fixed"><tr><td style="padding:8px 12px;line-height:1.55;vertical-align:top;text-align:left;width:68%"><b>Bank Details :-</b><br>Firm Name : F N Enterprises<br>Account Number : 42968903840<br>Bank Name : State Bank of India<br>IFSC Code : SBIN0001526<br>Branch Name : Aminabad<br><b>Note : Cheque Return Chages 500/- Rs.</b></td><td style="padding:8px;text-align:center;vertical-align:middle;width:32%"><img src="qr.png" onerror="this.style.display=\'none\'" style="width:100px;height:100px;border:1px solid #000"><div style="font-size:10px">Scan to Pay</div></td></tr></table>';
+        html+='<div style="display:flex;border-top:2px solid #000;font-size:13px;min-height:95px"><div style="flex:1;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between"><b>Receiver\'s Signature :</b><span></span></div><div style="flex:1;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;text-align:right"><b>For F N Enterprises</b><b>Authorised Signatory</b></div></div>';
       }else{
         html+='<div style="text-align:center;padding:6px;font-size:11px;font-weight:bold;border-top:2px solid #000">Continued on Next Page...</div>';
       }
