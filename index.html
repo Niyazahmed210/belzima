@@ -26,6 +26,7 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 .delBtn{background:#e74c3c;padding:5px 10px;font-size:12px;border-radius:5px}
 #grandTotal{text-align:right;font-weight:bold;margin-top:10px}
 .loginInput{width:100%;padding:12px;margin-bottom:10px;font-size:15px}
+.passNote{font-size:12px;color:#333;text-align:left;line-height:1.5;margin:0 0 10px}
 .invoiceBox{font-size:11px;border:1.5px solid #000!important;min-height:282mm!important;display:flex;flex-direction:column;width:100%;background:#fff}
 .invoiceBox td,.invoiceBox th{font-size:10px!important;line-height:1.2!important}
 .invoiceBox .invTitle{font-size:15px!important}
@@ -59,22 +60,39 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 <body>
 <div id="loginBox" style="max-width:420px;margin:60px auto;background:#fff;padding:25px;border:1px solid #999;border-radius:10px;text-align:center">
 <h2>F N Enterprises - Login</h2>
+
 <div id="loginForm">
 <input id="loginUserId" class="loginInput" placeholder="User ID" autocomplete="off">
 <input id="loginPass" class="loginInput" type="password" placeholder="Password" autocomplete="off">
 <button onclick="doLogin()" style="width:100%">Login</button>
 <p>New User? <a href="#" onclick="showRegister();return false;">Send Request</a></p>
+<p><a href="#" onclick="showForgot();return false;">Forgot Password?</a></p>
 </div>
+
 <div id="registerForm" style="display:none">
 <input id="regName" class="loginInput" placeholder="Full Name">
 <input id="regUserId" class="loginInput" placeholder="Create User ID">
 <input id="regMobile" class="loginInput" placeholder="Mobile Number">
 <input id="regPass" class="loginInput" type="password" placeholder="Create Password">
+<p class="passNote">Password kam se kam 10 character ka ho, pehla letter Capital ho, usme chota letter, number aur special character (@ # $ %) bhi ho. Example: Fazi@12345</p>
 <button onclick="sendRequest()" style="width:100%">Send Request</button>
 <p><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
 </div>
+
+<div id="forgotForm" style="display:none">
+<h3 style="margin:0 0 12px">Password Change Request</h3>
+<input id="forgotUserId" class="loginInput" placeholder="Apni User ID likho">
+<input id="forgotMobile" class="loginInput" placeholder="Apna Mobile Number likho">
+<input id="forgotPass" class="loginInput" type="password" placeholder="Naya Password banao">
+<input id="forgotPass2" class="loginInput" type="password" placeholder="Naya Password phir se likho">
+<p class="passNote">Password kam se kam 10 character ka ho, pehla letter Capital ho, usme chota letter, number aur special character (@ # $ %) bhi ho. Example: Fazi@12345<br><br>Request bhejne ke baad Admin Accept karega, tabhi naya password chalega.</p>
+<button onclick="sendForgot()" style="width:100%">Send Password Change Request</button>
+<p><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
+</div>
+
 <p id="loginMsg" style="color:green;font-weight:bold"></p>
 </div>
+
 <div id="mainApp" style="display:none">
 <div style="display:flex;justify-content:space-between;max-width:1150px;margin:auto;padding:5px">
 <span id="userInfo" style="font-weight:bold">Welcome!</span>
@@ -120,6 +138,7 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 <tbody id="productTableBody"></tbody></table>
 <div id="grandTotal"></div></div>
 </div>
+
 <div id="invoicePage" style="display:none">
 <div class="noPrint" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto 10px">
 <button onclick="backToBill()" style="background:#333;padding:10px 18px">← Back</button>
@@ -134,12 +153,49 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 <div id="invoiceBox" style="max-width:900px;margin:0 auto"></div>
 <div id="invoiceBoxDup" style="max-width:900px;margin:20px auto 0"></div>
 </div>
+
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
-function showRegister(){document.getElementById('loginForm').style.display='none';document.getElementById('registerForm').style.display='block'}
-function showLogin(){document.getElementById('registerForm').style.display='none';document.getElementById('loginForm').style.display='block'}
-function sendRequest(){var d={fullName:regName.value.trim(),userId:regUserId.value.trim(),mobile:regMobile.value.trim(),password:regPass.value};if(!d.fullName||!d.userId||!d.mobile||!d.password){loginMsg.innerText='Please fill all fields!';return}loginMsg.innerText='Sending...';var sc=document.createElement('script');sc.src=SHEET_URL+"?action=requestAccess&data="+encodeURIComponent(JSON.stringify(d))+"&callback=reqDone&_="+Date.now();document.body.appendChild(sc)}
+function showRegister(){loginForm.style.display='none';forgotForm.style.display='none';registerForm.style.display='block';loginMsg.innerText=''}
+function showForgot(){loginForm.style.display='none';registerForm.style.display='none';forgotForm.style.display='block';loginMsg.innerText=''}
+function showLogin(){registerForm.style.display='none';forgotForm.style.display='none';loginForm.style.display='block';loginMsg.innerText=''}
+function checkPassword(p){
+  if(p.length<10)return 'Password kam se kam 10 character ka hona chahiye!';
+  if(!/^[A-Z]/.test(p))return 'Password ka pehla letter Capital hona chahiye!';
+  if(!/[a-z]/.test(p))return 'Password me chota English letter bhi hona chahiye!';
+  if(!/[0-9]/.test(p))return 'Password me number bhi hona chahiye!';
+  if(!/[^A-Za-z0-9]/.test(p))return 'Password me special character (@ # $ %) bhi hona chahiye!';
+  return '';
+}
+function sendRequest(){
+  var d={fullName:regName.value.trim(),userId:regUserId.value.trim(),mobile:regMobile.value.trim(),password:regPass.value};
+  if(!d.fullName||!d.userId||!d.mobile||!d.password){loginMsg.innerText='Please fill all fields!';return}
+  var err=checkPassword(d.password);
+  if(err){loginMsg.innerText=err;return}
+  loginMsg.innerText='Sending...';
+  var sc=document.createElement('script');
+  sc.src=SHEET_URL+"?action=requestAccess&data="+encodeURIComponent(JSON.stringify(d))+"&callback=reqDone&_="+Date.now();
+  document.body.appendChild(sc);
+}
 function reqDone(res){loginMsg.innerText=res.result=="success"?'Request Sent! Login after Admin Approval.':res.result=="exists"?'User ID exists - '+res.status:'Error: '+res.error;if(res.result=="success")showLogin()}
+function sendForgot(){
+  var d={userId:forgotUserId.value.trim(),mobile:forgotMobile.value.trim(),newPassword:forgotPass.value};
+  if(!d.userId||!d.mobile||!d.newPassword){loginMsg.innerText='Please fill all fields!';return}
+  var err=checkPassword(d.newPassword);
+  if(err){loginMsg.innerText=err;return}
+  if(forgotPass.value!=forgotPass2.value){loginMsg.innerText='Dono password ek jaise nahi hain!';return}
+  loginMsg.innerText='Sending Password Change Request...';
+  var sc=document.createElement('script');
+  sc.src=SHEET_URL+"?action=forgotPassword&data="+encodeURIComponent(JSON.stringify(d))+"&callback=forgotDone&_="+Date.now();
+  document.body.appendChild(sc);
+}
+function forgotDone(res){
+  if(res.result=="success"){loginMsg.innerText='Password Change Request Sent! Admin Accept karega tab naya password chalega.';showLogin()}
+  else if(res.result=="notfound"){loginMsg.innerText='Ye User ID nahi mili!'}
+  else if(res.result=="wrongmobile"){loginMsg.innerText='Mobile Number galat hai!'}
+  else if(res.result=="pending"){loginMsg.innerText='Tumhari Password Change Request pehle se Pending hai!'}
+  else{loginMsg.innerText='Error: '+(res.error||res.result)}
+}
 function doLogin(){var d={userId:loginUserId.value.trim(),password:loginPass.value};if(!d.userId||!d.password){loginMsg.innerText='Enter User ID and Password!';return}loginMsg.innerText='Logging in...';var sc=document.createElement('script');sc.src=SHEET_URL+"?action=login&data="+encodeURIComponent(JSON.stringify(d))+"&callback=loginDone&_="+Date.now();document.body.appendChild(sc)}
 function loginDone(res){if(res.result=="success"){loginBox.style.display='none';mainApp.style.display='block';msg.innerText='Welcome '+res.fullName+'!';userInfo.innerText='Welcome '+res.fullName+'! | User ID: '+loginUserId.value}else{loginMsg.innerText=res.result=="pending"?'Request Pending!':res.result=="rejected"?'Request Rejected!':res.result=="wrongpass"?'Wrong Password!':res.result=="notfound"?'User ID not found!':'Error: '+res.error}}
 function doLogout(){invoicePage.style.display='none';mainApp.style.display='none';loginBox.style.display='block';loginUserId.value='';loginPass.value='';loginMsg.innerText='Logged out!'}
