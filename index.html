@@ -60,15 +60,14 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 <body>
 <div id="loginBox" style="max-width:420px;margin:60px auto;background:#fff;padding:25px;border:1px solid #999;border-radius:10px;text-align:center">
 <h2>F N Enterprises - Login</h2>
-
 <div id="loginForm">
 <input id="loginUserId" class="loginInput" placeholder="User ID" autocomplete="off">
 <input id="loginPass" class="loginInput" type="password" placeholder="Password" autocomplete="off">
 <button onclick="doLogin()" style="width:100%">Login</button>
 <p>New User? <a href="#" onclick="showRegister();return false;">Send Request</a></p>
 <p><a href="#" onclick="showForgot();return false;">Forgot Password?</a></p>
+<p><a href="#" onclick="showUnblock();return false;">Request to Unblock</a></p>
 </div>
-
 <div id="registerForm" style="display:none">
 <input id="regName" class="loginInput" placeholder="Full Name">
 <input id="regUserId" class="loginInput" placeholder="Create User ID">
@@ -78,7 +77,6 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 <button onclick="sendRequest()" style="width:100%">Send Request</button>
 <p><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
 </div>
-
 <div id="forgotForm" style="display:none">
 <h3 style="margin:0 0 12px">Password Change Request</h3>
 <input id="forgotUserId" class="loginInput" placeholder="Enter Your User ID">
@@ -89,10 +87,16 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 <button onclick="sendForgot()" style="width:100%">Send Password Change Request</button>
 <p><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
 </div>
-
+<div id="unblockForm" style="display:none">
+<h3 style="margin:0 0 12px">Request to Unblock</h3>
+<input id="unblockUserId" class="loginInput" placeholder="Enter Your User ID">
+<input id="unblockMobile" class="loginInput" placeholder="Enter Your Mobile Number">
+<p class="passNote">If your login is Blocked, send this request. After sending the request, the Admin will Accept it. Only then you can login again.</p>
+<button onclick="sendUnblock()" style="width:100%">Send Unblock Request</button>
+<p><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
+</div>
 <p id="loginMsg" style="color:green;font-weight:bold"></p>
 </div>
-
 <div id="mainApp" style="display:none">
 <div style="display:flex;justify-content:space-between;max-width:1150px;margin:auto;padding:5px">
 <span id="userInfo" style="font-weight:bold">Welcome!</span>
@@ -138,7 +142,6 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 <tbody id="productTableBody"></tbody></table>
 <div id="grandTotal"></div></div>
 </div>
-
 <div id="invoicePage" style="display:none">
 <div class="noPrint" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto 10px">
 <button onclick="backToBill()" style="background:#333;padding:10px 18px">← Back</button>
@@ -153,12 +156,13 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 <div id="invoiceBox" style="max-width:900px;margin:0 auto"></div>
 <div id="invoiceBoxDup" style="max-width:900px;margin:20px auto 0"></div>
 </div>
-
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
-function showRegister(){loginForm.style.display='none';forgotForm.style.display='none';registerForm.style.display='block';loginMsg.innerText=''}
-function showForgot(){loginForm.style.display='none';registerForm.style.display='none';forgotForm.style.display='block';loginMsg.innerText=''}
-function showLogin(){registerForm.style.display='none';forgotForm.style.display='none';loginForm.style.display='block';loginMsg.innerText=''}
+function hideAllLogin(){loginForm.style.display='none';registerForm.style.display='none';forgotForm.style.display='none';unblockForm.style.display='none';loginMsg.innerText=''}
+function showRegister(){hideAllLogin();registerForm.style.display='block'}
+function showForgot(){hideAllLogin();forgotForm.style.display='block'}
+function showUnblock(){hideAllLogin();unblockForm.style.display='block'}
+function showLogin(){hideAllLogin();loginForm.style.display='block'}
 function checkPassword(p){
   if(p.length<10)return 'Password must be at least 10 characters!';
   if(!/^[A-Z]/.test(p))return 'First letter of Password must be Capital!';
@@ -170,34 +174,52 @@ function checkPassword(p){
 function sendRequest(){
   var d={fullName:regName.value.trim(),userId:regUserId.value.trim(),mobile:regMobile.value.trim(),password:regPass.value};
   if(!d.fullName||!d.userId||!d.mobile||!d.password){loginMsg.innerText='Please fill all fields!';return}
-  var err=checkPassword(d.password);
-  if(err){loginMsg.innerText=err;return}
+  var err=checkPassword(d.password);if(err){loginMsg.innerText=err;return}
   loginMsg.innerText='Sending...';
-  var sc=document.createElement('script');
-  sc.src=SHEET_URL+"?action=requestAccess&data="+encodeURIComponent(JSON.stringify(d))+"&callback=reqDone&_="+Date.now();
-  document.body.appendChild(sc);
+  var sc=document.createElement('script');sc.src=SHEET_URL+"?action=requestAccess&data="+encodeURIComponent(JSON.stringify(d))+"&callback=reqDone&_="+Date.now();document.body.appendChild(sc);
 }
 function reqDone(res){loginMsg.innerText=res.result=="success"?'Request Sent! Login after Admin Approval.':res.result=="exists"?'User ID exists - '+res.status:'Error: '+res.error;if(res.result=="success")showLogin()}
 function sendForgot(){
   var d={userId:forgotUserId.value.trim(),mobile:forgotMobile.value.trim(),newPassword:forgotPass.value};
   if(!d.userId||!d.mobile||!d.newPassword){loginMsg.innerText='Please fill all fields!';return}
-  var err=checkPassword(d.newPassword);
-  if(err){loginMsg.innerText=err;return}
+  var err=checkPassword(d.newPassword);if(err){loginMsg.innerText=err;return}
   if(forgotPass.value!=forgotPass2.value){loginMsg.innerText='Both passwords do not match!';return}
   loginMsg.innerText='Sending Password Change Request...';
-  var sc=document.createElement('script');
-  sc.src=SHEET_URL+"?action=forgotPassword&data="+encodeURIComponent(JSON.stringify(d))+"&callback=forgotDone&_="+Date.now();
-  document.body.appendChild(sc);
+  var sc=document.createElement('script');sc.src=SHEET_URL+"?action=forgotPassword&data="+encodeURIComponent(JSON.stringify(d))+"&callback=forgotDone&_="+Date.now();document.body.appendChild(sc);
 }
 function forgotDone(res){
   if(res.result=="success"){loginMsg.innerText='Password Change Request Sent! New password will work after Admin Approval.';showLogin()}
   else if(res.result=="notfound"){loginMsg.innerText='User ID not found!'}
   else if(res.result=="wrongmobile"){loginMsg.innerText='Wrong Mobile Number!'}
-  else if(res.result=="pending"){loginMsg.innerText='Your Password Change Request is already Pending!'}
+  else if(res.result=="pending"){loginMsg.innerText='Your Request is already Pending!'}
+  else if(res.result=="blocked"){loginMsg.innerText='Your login is Blocked! First send Request to Unblock.'}
+  else{loginMsg.innerText='Error: '+(res.error||res.result)}
+}
+function sendUnblock(){
+  var d={userId:unblockUserId.value.trim(),mobile:unblockMobile.value.trim()};
+  if(!d.userId||!d.mobile){loginMsg.innerText='Please fill all fields!';return}
+  loginMsg.innerText='Sending Unblock Request...';
+  var sc=document.createElement('script');sc.src=SHEET_URL+"?action=unblockRequest&data="+encodeURIComponent(JSON.stringify(d))+"&callback=unblockDone&_="+Date.now();document.body.appendChild(sc);
+}
+function unblockDone(res){
+  if(res.result=="success"){loginMsg.innerText='Unblock Request Sent! You can login after Admin Approval.';showLogin()}
+  else if(res.result=="notfound"){loginMsg.innerText='User ID not found!'}
+  else if(res.result=="wrongmobile"){loginMsg.innerText='Wrong Mobile Number!'}
+  else if(res.result=="pending"){loginMsg.innerText='Your Unblock Request is already Pending!'}
+  else if(res.result=="notblocked"){loginMsg.innerText='Your login is not Blocked!'}
   else{loginMsg.innerText='Error: '+(res.error||res.result)}
 }
 function doLogin(){var d={userId:loginUserId.value.trim(),password:loginPass.value};if(!d.userId||!d.password){loginMsg.innerText='Enter User ID and Password!';return}loginMsg.innerText='Logging in...';var sc=document.createElement('script');sc.src=SHEET_URL+"?action=login&data="+encodeURIComponent(JSON.stringify(d))+"&callback=loginDone&_="+Date.now();document.body.appendChild(sc)}
-function loginDone(res){if(res.result=="success"){loginBox.style.display='none';mainApp.style.display='block';msg.innerText='Welcome '+res.fullName+'!';userInfo.innerText='Welcome '+res.fullName+'! | User ID: '+loginUserId.value}else{loginMsg.innerText=res.result=="pending"?'Request Pending!':res.result=="rejected"?'Request Rejected!':res.result=="wrongpass"?'Wrong Password!':res.result=="notfound"?'User ID not found!':'Error: '+res.error}}
+function loginDone(res){
+  if(res.result=="success"){loginBox.style.display='none';mainApp.style.display='block';msg.innerText='Welcome '+res.fullName+'!';userInfo.innerText='Welcome '+res.fullName+'! | User ID: '+loginUserId.value}
+  else if(res.result=="blocked"){loginMsg.innerText='Your login is Blocked! Please send Request to Unblock.'}
+  else if(res.result=="wrongpass"){
+    if(res.attemptsLeft==1){loginMsg.innerText='Warning! Wrong Password! Only 1 attempt left. Next wrong password will Block your login.'}
+    else if(res.attemptsLeft!==undefined){loginMsg.innerText='Wrong Password! '+res.attemptsLeft+' attempts left.'}
+    else{loginMsg.innerText='Wrong Password!'}
+  }
+  else{loginMsg.innerText=res.result=="pending"?'Request Pending!':res.result=="rejected"?'Request Rejected!':res.result=="notfound"?'User ID not found!':'Error: '+res.error}
+}
 function doLogout(){invoicePage.style.display='none';mainApp.style.display='none';loginBox.style.display='block';loginUserId.value='';loginPass.value='';loginMsg.innerText='Logged out!'}
 function backToBill(){invoicePage.style.display='none';mainApp.style.display='block';window.scrollTo(0,0)}
 </script>
