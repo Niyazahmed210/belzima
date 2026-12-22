@@ -25,8 +25,27 @@ th{background:#000;color:#fff;padding:8px 6px;border:1px solid #999;text-align:c
 td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 .delBtn{background:#e74c3c;padding:5px 10px;font-size:12px;border-radius:5px}
 #grandTotal{text-align:right;font-weight:bold;margin-top:10px}
-.loginInput{width:100%;padding:12px;margin-bottom:10px;font-size:15px}
-.passNote{font-size:12px;color:#333;text-align:left;line-height:1.5;margin:0 0 10px}
+.loginWrap{min-height:96vh;display:flex;align-items:center;justify-content:center;padding:15px}
+.loginCard{width:100%;max-width:420px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.25);border:1px solid #bbb}
+.loginHead{background:#222;color:#fff;text-align:center;padding:22px 15px 18px}
+.loginHead .firm{font-size:27px;font-weight:900;font-style:italic;text-decoration:underline;line-height:1.15}
+.loginHead .title{margin-top:13px;display:inline-block;background:#5b8fd6;color:#fff;font-weight:bold;padding:5px 22px;border-radius:20px;font-size:14px;letter-spacing:2px}
+.loginBody{padding:22px 24px 18px}
+.loginLabel{display:block;text-align:left;font-weight:bold;font-size:13px;margin:0 0 6px;color:#222}
+.loginInput{width:100%;padding:13px 14px;margin-bottom:14px;font-size:15px;border:1.5px solid #999;border-radius:9px;height:auto}
+.loginInput:focus{outline:none;border-color:#5b8fd6}
+.loginBtn{width:100%;padding:14px;font-size:16px!important;border-radius:9px;background:#5b8fd6}
+.showPass{display:flex;align-items:center;gap:7px;font-size:13px;margin:-5px 0 14px;color:#333;cursor:pointer}
+.showPass input{width:16px;height:16px;flex:none}
+.loginLinks{display:flex;justify-content:space-between;margin-top:16px;font-size:13.5px}
+.loginLinks a{color:#2456a6;text-decoration:none;font-weight:bold}
+.newUser{margin-top:18px;border-top:1px solid #ddd;padding-top:16px;text-align:center;font-size:14px}
+.newUser button{width:100%;margin-top:9px;background:#fff;color:#2456a6;border:2px solid #5b8fd6;padding:11px}
+.backLink{text-align:center;margin-top:15px;font-size:14px}
+.backLink a{color:#2456a6;text-decoration:none;font-weight:bold}
+.passNote{font-size:12px;color:#333;text-align:left;line-height:1.5;margin:-4px 0 14px;background:#f2f5fa;padding:9px 11px;border-radius:8px}
+.formTitle{text-align:center;font-size:19px;font-weight:bold;margin:0 0 18px}
+#loginMsg{color:green;font-weight:bold;text-align:center;margin:14px 0 0;line-height:1.45}
 .invoiceBox{font-size:11px;border:1.5px solid #000!important;min-height:282mm!important;display:flex;flex-direction:column;width:100%;background:#fff}
 .invoiceBox td,.invoiceBox th{font-size:10px!important;line-height:1.2!important}
 .invoiceBox .invTitle{font-size:15px!important}
@@ -58,45 +77,78 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 </style>
 </head>
 <body>
-<div id="loginBox" style="max-width:420px;margin:60px auto;background:#fff;padding:25px;border:1px solid #999;border-radius:10px;text-align:center">
-<h2>F N Enterprises - Login</h2>
+<div id="loginBox" class="loginWrap">
+<div class="loginCard">
+<div class="loginHead">
+<div class="firm">F N ENTERPRISES</div>
+<div class="title">LOGIN</div>
+</div>
+<div class="loginBody">
+
 <div id="loginForm">
-<input id="loginUserId" class="loginInput" placeholder="User ID" autocomplete="off">
-<input id="loginPass" class="loginInput" type="password" placeholder="Password" autocomplete="off">
-<button onclick="doLogin()" style="width:100%">Login</button>
-<p>New User? <a href="#" onclick="showRegister();return false;">Send Request</a></p>
-<p><a href="#" onclick="showForgot();return false;">Forgot Password?</a></p>
-<p><a href="#" onclick="showUnblock();return false;">Request to Unblock</a></p>
+<label class="loginLabel">User ID</label>
+<input id="loginUserId" class="loginInput" placeholder="Enter User ID" autocomplete="off">
+<label class="loginLabel">Password</label>
+<input id="loginPass" class="loginInput" type="password" placeholder="Enter Password" autocomplete="off">
+<label class="showPass"><input type="checkbox" onclick="togglePass('loginPass',this)"> Show Password</label>
+<button class="loginBtn" onclick="doLogin()">Login</button>
+<div class="loginLinks">
+<a href="#" onclick="showForgot();return false;">Forgot Password?</a>
+<a href="#" onclick="showUnblock();return false;">Request to Unblock</a>
 </div>
+<div class="newUser">New User?
+<button onclick="showRegister()">Send Request</button>
+</div>
+</div>
+
 <div id="registerForm" style="display:none">
-<input id="regName" class="loginInput" placeholder="Full Name">
+<div class="formTitle">New User Request</div>
+<label class="loginLabel">Full Name</label>
+<input id="regName" class="loginInput" placeholder="Enter Full Name">
+<label class="loginLabel">User ID</label>
 <input id="regUserId" class="loginInput" placeholder="Create User ID">
-<input id="regMobile" class="loginInput" placeholder="Mobile Number">
+<label class="loginLabel">Mobile Number</label>
+<input id="regMobile" class="loginInput" placeholder="Enter Mobile Number">
+<label class="loginLabel">Password</label>
 <input id="regPass" class="loginInput" type="password" placeholder="Create Password">
+<label class="showPass"><input type="checkbox" onclick="togglePass('regPass',this)"> Show Password</label>
 <p class="passNote">Password must be at least 10 characters. First letter must be Capital. It must contain a small letter, a number and a special character (@ # $ %). Example: Welcome@123</p>
-<button onclick="sendRequest()" style="width:100%">Send Request</button>
-<p><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
+<button class="loginBtn" onclick="sendRequest()">Send Request</button>
+<div class="backLink"><a href="#" onclick="showLogin();return false;">Back to Login</a></div>
 </div>
+
 <div id="forgotForm" style="display:none">
-<h3 style="margin:0 0 12px">Password Change Request</h3>
+<div class="formTitle">Password Change Request</div>
+<label class="loginLabel">User ID</label>
 <input id="forgotUserId" class="loginInput" placeholder="Enter Your User ID">
+<label class="loginLabel">Mobile Number</label>
 <input id="forgotMobile" class="loginInput" placeholder="Enter Your Mobile Number">
+<label class="loginLabel">New Password</label>
 <input id="forgotPass" class="loginInput" type="password" placeholder="Create New Password">
+<label class="loginLabel">New Password Again</label>
 <input id="forgotPass2" class="loginInput" type="password" placeholder="Enter New Password Again">
+<label class="showPass"><input type="checkbox" onclick="togglePass('forgotPass',this);togglePass('forgotPass2',this)"> Show Password</label>
 <p class="passNote">Password must be at least 10 characters. First letter must be Capital. It must contain a small letter, a number and a special character (@ # $ %). Example: Welcome@123<br><br>After sending the request, the Admin will Accept it. Only then the new password will work.</p>
-<button onclick="sendForgot()" style="width:100%">Send Password Change Request</button>
-<p><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
+<button class="loginBtn" onclick="sendForgot()">Send Password Change Request</button>
+<div class="backLink"><a href="#" onclick="showLogin();return false;">Back to Login</a></div>
 </div>
+
 <div id="unblockForm" style="display:none">
-<h3 style="margin:0 0 12px">Request to Unblock</h3>
+<div class="formTitle">Request to Unblock</div>
+<label class="loginLabel">User ID</label>
 <input id="unblockUserId" class="loginInput" placeholder="Enter Your User ID">
+<label class="loginLabel">Mobile Number</label>
 <input id="unblockMobile" class="loginInput" placeholder="Enter Your Mobile Number">
 <p class="passNote">If your login is Blocked, send this request. After sending the request, the Admin will Accept it. Only then you can login again.</p>
-<button onclick="sendUnblock()" style="width:100%">Send Unblock Request</button>
-<p><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
+<button class="loginBtn" onclick="sendUnblock()">Send Unblock Request</button>
+<div class="backLink"><a href="#" onclick="showLogin();return false;">Back to Login</a></div>
 </div>
-<p id="loginMsg" style="color:green;font-weight:bold"></p>
+
+<p id="loginMsg"></p>
 </div>
+</div>
+</div>
+
 <div id="mainApp" style="display:none">
 <div style="display:flex;justify-content:space-between;max-width:1150px;margin:auto;padding:5px">
 <span id="userInfo" style="font-weight:bold">Welcome!</span>
@@ -142,6 +194,7 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 <tbody id="productTableBody"></tbody></table>
 <div id="grandTotal"></div></div>
 </div>
+
 <div id="invoicePage" style="display:none">
 <div class="noPrint" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto 10px">
 <button onclick="backToBill()" style="background:#333;padding:10px 18px">← Back</button>
@@ -156,8 +209,10 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 <div id="invoiceBox" style="max-width:900px;margin:0 auto"></div>
 <div id="invoiceBoxDup" style="max-width:900px;margin:20px auto 0"></div>
 </div>
+
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxvP_U0VrRrg--6q2a_DB82w-92KpY5I5OuUYYYJPginmzRqJXitOmqMfu7nL3taGUo/exec";
+function togglePass(id,box){document.getElementById(id).type=box.checked?'text':'password'}
 function hideAllLogin(){loginForm.style.display='none';registerForm.style.display='none';forgotForm.style.display='none';unblockForm.style.display='none';loginMsg.innerText=''}
 function showRegister(){hideAllLogin();registerForm.style.display='block'}
 function showForgot(){hideAllLogin();forgotForm.style.display='block'}
@@ -220,7 +275,7 @@ function loginDone(res){
   }
   else{loginMsg.innerText=res.result=="pending"?'Request Pending!':res.result=="rejected"?'Request Rejected!':res.result=="notfound"?'User ID not found!':'Error: '+res.error}
 }
-function doLogout(){invoicePage.style.display='none';mainApp.style.display='none';loginBox.style.display='block';loginUserId.value='';loginPass.value='';loginMsg.innerText='Logged out!'}
+function doLogout(){invoicePage.style.display='none';mainApp.style.display='none';loginBox.style.display='flex';loginUserId.value='';loginPass.value='';loginMsg.innerText='Logged out!'}
 function backToBill(){invoicePage.style.display='none';mainApp.style.display='block';window.scrollTo(0,0)}
 </script>
 <!-- ================= PART 1 END - LOGIN WALA ================= -->
