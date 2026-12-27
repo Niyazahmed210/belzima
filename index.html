@@ -325,93 +325,97 @@ function saveDone(res){if(res&&res.result=="error"){msg.innerText='Not Saved: '+
 </script>
 <!-- ================= PART 2 END - BILL DETAIL / UPDATE WALA ================= -->
 
-<!-- ================= PART 3 START - INVOICE WALA ================= -->
-<style>
-.invoiceBox .invTitle{font-size:18px!important;padding:6px!important}
-@media print{
-  .invoiceBox{width:208.5mm!important;max-width:208.5mm!important;height:293mm!important;min-height:293mm!important;max-height:293mm!important;margin:1mm auto 0 auto!important}
-}
-</style>
-<script>
-function printOriginal(){document.body.classList.remove('print-duplicate');document.body.classList.add('print-original');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('print-original')},500)},100)}
-function printDuplicate(){document.body.classList.remove('print-original');document.body.classList.add('print-duplicate');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('print-duplicate')},500)},100)}
-function printBoth(){document.body.classList.remove('print-original','print-duplicate');setTimeout(function(){window.print()},100)}
-function fmt(n){return '₹ '+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function inWords(n){n=Math.round(Number(n||0));var a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'')}function three(x){return Math.floor(x/100)?a[Math.floor(x/100)]+' Hundred'+(x%100?' '+two(x%100):''):two(x)}if(!n)return 'Zero';var s='',cr=Math.floor(n/10000000),lk=Math.floor(n/100000)%100,th=Math.floor(n/1000)%100,h=Math.floor(n/100)%10,r=n%100;if(cr)s+=three(cr)+' Crore ';if(lk)s+=three(lk)+' Lakh ';if(th)s+=three(th)+' Thousand ';if(h)s+=a[h]+' Hundred ';if(r)s+=two(r)+' ';return s.trim()}
+// ===== PART 3 - PRINT / INVOICE CODE START =====
 function showInvoice(){
-  var list=ADDED_PRODUCTS.length?ADDED_PRODUCTS:[getData()];
-  if(!list[0].pFull){msg.innerText='Please Add Product First!';return}
-  var d0=list[0],party=ALL_PARTIES.find(p=>(p.code||"").toLowerCase()==(d0.partyCode||"").toLowerCase())||{};
-  var bUp=(d0.billing||"").toUpperCase();
-  var isIGST=bUp.includes("IGST"),isCredit=bUp.includes("CREDIT"),isDebit=bUp.includes("DEBIT"),isEstimate=bUp.includes("ESTIMATE");
-  var titleText=isCredit?'CREDIT NOTE':isDebit?'DEBIT NOTE':isEstimate?'ESTIMATE BILL':'TAX INVOICE';
-  var copyText=isCredit?'Credit Note - Original Copy':isDebit?'Debit Note - Original Copy':isEstimate?'':'Original Copy';
-  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  function fmtDate(ds){if(!ds)return "";var p=String(ds).split("-");return p.length==3?p[2]+"-"+months[Number(p[1])-1]+"-"+p[0].slice(2):ds}
-  function row2(l,v){return '<tr><td style="padding:2px 4px 2px 8px;white-space:nowrap;font-weight:bold;width:105px;font-size:11px;text-align:left">'+l+'</td><td style="padding:2px;width:10px;text-align:left">:</td><td style="padding:2px 8px 2px 2px;font-size:11px;text-align:left">'+(v||"")+'</td></tr>'}
-  var noLabel=isCredit?'Credit Note No.':isDebit?'Debit Note No.':isEstimate?'Estimate No.':'Invoice No.';
-  var receiverHTML=row2("Contact Person",party.name||"")+row2("Party Details",party.partyName||d0.partyName||"")+row2("Address",d0.partyAddr||"");
-  var otherHTML=row2("GSTIN",isEstimate?'-':(party.gstin||'-'))+row2("Contact No.",party.phone||"")+row2(noLabel,d0.billNo)+row2("Date",fmtDate(d0.date))+row2("Place of Supply",party.city||'Lucknow')+row2("Party Code",d0.partyCode);
-  function th(t){return '<th style="border-bottom:1.5px solid #000!important;padding:3px;text-align:center">'+t+'</th>'}
-  var colGroup,headHTML;
-  if(isEstimate){
-    colGroup='<colgroup><col style="width:5%"><col style="width:40%"><col style="width:9%"><col style="width:9%"><col style="width:6%"><col style="width:9%"><col style="width:8%"><col style="width:14%"></colgroup>';
-    headHTML='<tr style="background:#e8e8e8">'+th('S.No')+th('Description of Goods')+th('HSN code')+th('MRP / Piece')+th('Qty')+th('Rate')+th('Disc.')+th('Amount')+'</tr>';
-  }else if(isIGST){
-    colGroup='<colgroup><col style="width:4%"><col style="width:32%"><col style="width:8%"><col style="width:7%"><col style="width:5%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:7%"><col style="width:14%"></colgroup>';
-    headHTML='<tr style="background:#e8e8e8">'+th('S.No')+th('Description of Goods')+th('HSN code')+th('MRP / Piece')+th('Qty')+th('Rate')+th('Disc.')+th('Taxable Value')+'<th colspan="2" style="border-bottom:1.5px solid #000!important;padding:3px;text-align:center">IGST</th></tr><tr style="background:#e8e8e8"><th colspan="8" style="border-bottom:1.5px solid #000!important;padding:1px"></th>'+th('Rate')+th('Amount')+'</tr>';
-  }else{
-    colGroup='<colgroup><col style="width:4%"><col style="width:28%"><col style="width:8%"><col style="width:7%"><col style="width:5%"><col style="width:7%"><col style="width:6%"><col style="width:9%"><col style="width:4%"><col style="width:7%"><col style="width:4%"><col style="width:11%"></colgroup>';
-    headHTML='<tr style="background:#e8e8e8">'+th('S.No')+th('Description of Goods')+th('HSN code')+th('MRP / Piece')+th('Qty')+th('Rate')+th('Disc.')+th('Taxable Value')+'<th colspan="2" style="border-bottom:1.5px solid #000!important;padding:3px;text-align:center">CGST</th><th colspan="2" style="border-bottom:1.5px solid #000!important;padding:3px;text-align:center">SGST</th></tr><tr style="background:#e8e8e8"><th colspan="8" style="border-bottom:1.5px solid #000!important;padding:1px"></th>'+th('Rate')+th('Amount')+th('Rate')+th('Amount')+'</tr>';
-  }
-  var mrpAmt=0,discAmt=0,taxableTot=0,cgstTot=0,sgstTot=0,igstTot=0,allRows=[];
-  list.forEach(function(d){
-    var isFree=(d.qty||0)==0&&(d.freeQty||0)>0,qty=isFree?d.freeQty:d.qty;if(!qty)return;
-    var mrpTotal=d.mrp*qty,afterDisc=isFree?0:mrpTotal*(1-(d.disc||0)/100);
-    var cg=Number(d.cgst||0),sg=Number(d.sgst||0),ig=Number(d.igst||0),gst=isIGST?ig:cg+sg;if(!gst)gst=18;
-    var rate=isEstimate?(isFree?d.mrp:afterDisc/qty):(isFree?d.mrp/(1+gst/100):afterDisc/qty/(1+gst/100));
-    var c='style="padding:1.5px 3px!important;font-size:9.5px!important;text-align:center"';
-    var nc='style="padding:1.5px 3px 1.5px 6px!important;font-size:9.5px!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important"';
-    mrpAmt+=mrpTotal;discAmt+=isFree?mrpTotal:mrpTotal-afterDisc;
-    if(isEstimate){if(!isFree)taxableTot+=afterDisc;allRows.push('<tr><td '+c+'>'+(allRows.length+1)+'</td><td '+nc+'>'+d.pFull+'</td><td '+c+'>'+(d.hsn||"")+'</td><td '+c+'>'+d.mrp.toFixed(2)+'</td><td '+c+'>'+qty+'</td><td '+c+'>'+rate.toFixed(2)+'</td><td '+c+'>'+(isFree?'0.00%':d.disc+'.00%')+'</td><td '+c+'>'+afterDisc.toFixed(2)+'</td></tr>');return}
-    var taxable=isFree?0:rate*qty,cA=0,sA=0,iA=0;
-    if(!isFree){taxableTot+=taxable;if(isIGST){iA=taxable*ig/100;igstTot+=iA}else{cA=taxable*cg/100;sA=taxable*sg/100;cgstTot+=cA;sgstTot+=sA}}
-    if(isIGST)allRows.push('<tr><td '+c+'>'+(allRows.length+1)+'</td><td '+nc+'>'+d.pFull+'</td><td '+c+'>'+(d.hsn||"")+'</td><td '+c+'>'+d.mrp.toFixed(2)+'</td><td '+c+'>'+qty+'</td><td '+c+'>'+rate.toFixed(2)+'</td><td '+c+'>'+(isFree?'0.00%':d.disc+'.00%')+'</td><td '+c+'>'+taxable.toFixed(2)+'</td><td '+c+'>'+(isFree?'0.0':ig.toFixed(1))+'%</td><td '+c+'>'+iA.toFixed(2)+'</td></tr>');
-    else allRows.push('<tr><td '+c+'>'+(allRows.length+1)+'</td><td '+nc+'>'+d.pFull+'</td><td '+c+'>'+(d.hsn||"")+'</td><td '+c+'>'+d.mrp.toFixed(2)+'</td><td '+c+'>'+qty+'</td><td '+c+'>'+rate.toFixed(2)+'</td><td '+c+'>'+(isFree?'0.00%':d.disc+'.00%')+'</td><td '+c+'>'+taxable.toFixed(2)+'</td><td '+c+'>'+(isFree?'0.0':cg.toFixed(1))+'%</td><td '+c+'>'+cA.toFixed(2)+'</td><td '+c+'>'+(isFree?'0.0':sg.toFixed(1))+'%</td><td '+c+'>'+sA.toFixed(2)+'</td></tr>');
-  });
-  var total=taxableTot+cgstTot+sgstTot+igstTot;
-  function tRow(l,v,bold){return '<tr><td style="border:1px solid #000!important;padding:2px 6px!important;font-size:11px!important;text-align:left!important;'+(bold?'font-weight:bold':'')+'">'+l+'</td><td style="border:1px solid #000!important;padding:2px!important;width:18px;font-size:11px!important;text-align:center!important">:</td><td style="border:1px solid #000!important;padding:2px 6px!important;width:125px;font-size:11px!important;text-align:right!important;'+(bold?'font-weight:bold':'')+'">'+fmt(v)+'</td></tr>'}
-  var totalsRows=isEstimate?tRow('MRP AMOUNT',mrpAmt)+tRow('DISCOUNT AMOUNT',discAmt)+tRow('TOTAL AMOUNT',taxableTot,1):isIGST?tRow('MRP AMOUNT',mrpAmt)+tRow('DISCOUNT AMOUNT',discAmt)+tRow('TAXABLE AMOUNT',taxableTot)+tRow('CGST AMOUNT',0)+tRow('SGST AMOUNT',0)+tRow('IGST AMOUNT',igstTot)+tRow('TOTAL AMOUNT',total,1):tRow('MRP AMOUNT',mrpAmt)+tRow('DISCOUNT AMOUNT',discAmt)+tRow('TAXABLE AMOUNT',taxableTot)+tRow('CGST AMOUNT',cgstTot)+tRow('SGST AMOUNT',sgstTot)+tRow('TOTAL AMOUNT',total,1);
-  var words=inWords(isEstimate?taxableTot:total);
-  var pages=[];if(allRows.length<=25)pages=[allRows];else for(var p=0;p<allRows.length;p+=25)pages.push(allRows.slice(p,p+25));
-  function bankRow(l,v){return '<tr><td style="padding:0!important;width:135px;font-size:12.5px!important;text-align:left!important;white-space:nowrap">'+l+'</td><td style="padding:0!important;width:14px;font-size:12.5px!important;text-align:center!important">:</td><td style="padding:0!important;font-size:12.5px!important;text-align:left!important">'+v+'</td></tr>'}
-  var bankHTML='<b>Bank Details :-</b><table style="border-collapse:collapse;white-space:normal;line-height:1.5;margin-top:2px"><tbody>'+bankRow('Firm Name','F N Enterprises')+bankRow('Account Number','42968903840')+bankRow('Bank Name','State Bank of India')+bankRow('IFSC Code','SBIN0001526')+bankRow('Branch Name','Aminabad')+'</tbody></table><b>Note : Cheque Return Charges 500/- Rs.</b>';
-  function buildPages(copyLabel){
-    var html='';
-    pages.forEach(function(pageRows,pi){
-      var isLast=pi==pages.length-1,pageNo=pages.length>1?' (Page '+(pi+1)+' of '+pages.length+')':'';
-      html+='<div class="invoiceBox invPage" style="margin:0 auto 20px;font-family:Arial;color:#000">';
-      html+='<div class="invTitle" style="background:#7a7a7a;color:#fff;text-align:center;padding:4px;font-weight:bold;letter-spacing:2px;border-bottom:1.5px solid #000">'+titleText+'</div>';
-      html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-bottom:1.5px solid #000"><div><div style="font-size:22px;font-weight:900;font-style:italic;text-decoration:underline;line-height:1.1">F N ENTERPRISES</div><div style="font-size:10.5px;line-height:1.35">177/98 Golaganj Gwyne Road, Lucknow - 226018<br>Contact No. 7459944567/ 9839434251<br>Email id : fnenterprises001@gmail.com</div></div><div style="text-align:right;font-size:10.5px;font-weight:bold;line-height:1.5;align-self:center">GSTIN : 09DFQPA8517E1ZA<br>'+copyLabel+pageNo+'</div></div>';
-      html+='<div style="display:flex;border-bottom:1.5px solid #000"><div style="flex:1.35;border-right:1.5px solid #000"><div style="background:#e8e8e8;font-weight:bold;padding:3px 8px;border-bottom:1.5px solid #000;font-size:11px;text-align:left">Details of Receiver</div><table style="width:100%;border-collapse:collapse;white-space:normal"><tbody>'+receiverHTML+'</tbody></table></div><div style="flex:1"><div style="background:#e8e8e8;font-weight:bold;padding:3px 8px;border-bottom:1.5px solid #000;font-size:11px;text-align:left">Others Details</div><table style="width:100%;border-collapse:collapse;white-space:normal"><tbody>'+otherHTML+'</tbody></table></div></div>';
-      html+='<table class="invItemTable" style="width:100%;border-collapse:collapse;table-layout:fixed;white-space:normal">'+colGroup+'<thead>'+headHTML+'</thead><tbody class="invBody">'+pageRows.join('')+'</tbody></table>';
-      html+='<div style="flex:1;min-height:8px"></div>';
-      if(isLast){
-        html+='<div style="display:flex;border-top:1.5px solid #000"><div style="flex:1;padding:6px 10px;font-size:11.5px;text-align:left"><b>Amount in Words:</b><br>Rupees '+words+' Only</div><table style="width:330px;border-collapse:collapse;white-space:normal"><tbody>'+totalsRows+'</tbody></table></div>';
-        html+='<table style="width:100%;border-collapse:collapse;border-top:1.5px solid #000;white-space:normal;table-layout:fixed"><tr><td style="padding:7px 10px;line-height:1.5;vertical-align:top;text-align:left;width:70%;font-size:12.5px!important">'+bankHTML+'</td><td style="padding:7px;text-align:center;vertical-align:middle;width:30%"><img src="qr.png" onerror="this.style.display=\'none\'" style="width:110px;height:110px"><div style="font-size:10px">Scan to Pay</div></td></tr></table>';
-        html+='<div style="position:relative;border-top:1.5px solid #000;min-height:125px;font-size:12.5px"><div style="position:absolute;top:8px;right:12px;font-weight:bold">For F N Enterprises</div><div style="position:absolute;bottom:10px;right:12px;font-weight:bold">Authorised Signatory</div><div style="position:absolute;bottom:12px;left:12px;font-weight:bold">Receiver\'s Signature &nbsp; : <span style="display:inline-block;width:190px;border-bottom:1.5px solid #000">&nbsp;</span></div></div>';
-      }else{
-        html+='<div style="text-align:center;padding:6px;font-weight:bold;border-top:1.5px solid #000;font-size:11px">Continued on Next Page...</div>';
-      }
-      html+='</div>';
-    });
-    return html;
-  }
-  invoiceBox.innerHTML=buildPages(copyText);
-  invoiceBoxDup.innerHTML=buildPages(copyText.replace('Original','Duplicate'));
-  mainApp.style.display='none';invoicePage.style.display='block';window.scrollTo(0,0);
+var list=ADDED_PRODUCTS.length>0?ADDED_PRODUCTS:[getData()];
+if(!list[0].pFull){document.getElementById('msg').innerText='Please Add Product First!';return}
+var d0=list[0];
+var party=ALL_PARTIES.find(function(p){return (p.code||"").toLowerCase()==(d0.partyCode||"").toLowerCase()})||{};
+var bUp=(d0.billing||"").toUpperCase();
+var isIGST=bUp.indexOf("IGST")>-1,isCredit=bUp.indexOf("CREDIT")>-1,isDebit=bUp.indexOf("DEBIT")>-1,isEstimate=bUp.indexOf("ESTIMATE")>-1;
+var titleText=isCredit?'CREDIT NOTE':isDebit?'DEBIT NOTE':isEstimate?'ESTIMATE BILL':'TAX INVOICE';
+var copyText=isCredit?'Credit Note - Original Copy':isDebit?'Debit Note - Original Copy':isEstimate?'':'Original Copy';
+var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmtDate(ds){if(!ds)return "";var p=String(ds).split("-");return p.length==3?p[2]+"-"+months[Number(p[1])-1]+"-"+p[0].slice(2):ds}
+function row2(label,value){return '<tr><td style="border:none!important;padding:2px 4px 2px 10px;vertical-align:top;white-space:nowrap;font-weight:bold;width:112px;font-size:11px;background:#fff!important;text-align:left;line-height:1.15">'+label+'</td><td style="border:none!important;padding:2px;vertical-align:top;width:10px;background:#fff!important;text-align:left">:</td><td style="border:none!important;padding:2px 10px 2px 2px;vertical-align:top;word-break:break-word;font-size:11px;background:#fff!important;text-align:left;line-height:1.15">'+(value||"")+'</td></tr>'}
+var noLabel=isCredit?'Credit Note No.':isDebit?'Debit Note No.':isEstimate?'Estimate No.':'Invoice No.';
+var receiverHTML=row2("Contact Person",party.name||"")+row2("Party Details",party.partyName||d0.partyName||"")+row2("Address",d0.partyAddr||"");
+var otherHTML=row2("GSTIN",isEstimate?'-':(party.gstin||'-'))+row2("Contact No.",party.phone||"")+row2(noLabel,d0.billNo)+row2("Date",fmtDate(d0.date))+row2("Place of Supply",party.city||'Lucknow')+row2("Party Code",d0.partyCode);
+var colGroup='',headHTML='';
+function th(t){return '<th style="border-bottom:2px solid #000!important;padding:3px;text-align:center">'+t+'</th>'}
+if(isEstimate){
+colGroup='<colgroup><col style="width:5%"><col style="width:40%"><col style="width:9%"><col style="width:9%"><col style="width:6%"><col style="width:9%"><col style="width:8%"><col style="width:14%"></colgroup>';
+headHTML='<tr style="background:#e8e8e8">'+th('S.No')+th('Description of Goods')+th('HSN code')+th('MRP / Piece')+th('Qty')+th('Rate')+th('Disc.')+th('Amount')+'</tr>';
+}else if(isIGST){
+colGroup='<colgroup><col style="width:4%"><col style="width:32%"><col style="width:8%"><col style="width:7%"><col style="width:5%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:7%"><col style="width:14%"></colgroup>';
+headHTML='<tr style="background:#e8e8e8">'+th('S.No')+th('Description of Goods')+th('HSN code')+th('MRP / Piece')+th('Qty')+th('Rate')+th('Disc.')+th('Taxable Value')+'<th colspan="2" style="border-bottom:2px solid #000!important;padding:3px;text-align:center">IGST</th></tr><tr style="background:#e8e8e8">'+th('')+th('')+th('')+th('')+th('')+th('')+th('')+th('')+th('Rate')+th('Amount')+'</tr>';
+}else{
+colGroup='<colgroup><col style="width:4%"><col style="width:28%"><col style="width:8%"><col style="width:7%"><col style="width:5%"><col style="width:7%"><col style="width:6%"><col style="width:9%"><col style="width:4%"><col style="width:7%"><col style="width:4%"><col style="width:11%"></colgroup>';
+headHTML='<tr style="background:#e8e8e8">'+th('S.No')+th('Description of Goods')+th('HSN code')+th('MRP / Piece')+th('Qty')+th('Rate')+th('Disc.')+th('Taxable Value')+'<th colspan="2" style="border-bottom:2px solid #000!important;padding:3px;text-align:center">CGST</th><th colspan="2" style="border-bottom:2px solid #000!important;padding:3px;text-align:center">SGST</th></tr><tr style="background:#e8e8e8">'+th('')+th('')+th('')+th('')+th('')+th('')+th('')+th('')+th('Rate')+th('Amount')+th('Rate')+th('Amount')+'</tr>';
 }
+var mrpAmt=0,discAmt=0,taxableTot=0,cgstTot=0,sgstTot=0,igstTot=0,allRows=[];
+list.forEach(function(d){
+var isFreeRow=(d.qty||0)==0&&(d.freeQty||0)>0;
+var qty=isFreeRow?(d.freeQty||0):(d.qty||0);
+if(qty==0)return;
+var mrpTotal=d.mrp*qty;
+var afterDisc=isFreeRow?0:mrpTotal*(1-(d.disc||0)/100);
+var cgstRate=Number(d.cgst||0),sgstRate=Number(d.sgst||0),igstRate=Number(d.igst||0);
+var gst=isIGST?igstRate:(cgstRate+sgstRate);if(!gst)gst=18;
+var rate=isEstimate?(isFreeRow?d.mrp:afterDisc/qty):(isFreeRow?d.mrp/(1+gst/100):afterDisc/qty/(1+gst/100));
+var cell='style="border:none!important;padding:1px 3px!important;background:#fff!important;font-size:9px!important;line-height:1.15!important;text-align:center"';
+var nameCell='style="border:none!important;padding:1px 3px 1px 8px!important;background:#fff!important;font-size:9px!important;line-height:1.15!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important"';
+if(isEstimate){
+mrpAmt+=mrpTotal;discAmt+=isFreeRow?mrpTotal:(mrpTotal-afterDisc);if(!isFreeRow)taxableTot+=afterDisc;
+allRows.push('<tr><td '+cell+'>'+(allRows.length+1)+'</td><td '+nameCell+'>'+d.pFull+'</td><td '+cell+'>'+(d.hsn||"")+'</td><td '+cell+'>'+d.mrp.toFixed(2)+'</td><td '+cell+'>'+qty+'</td><td '+cell+'>'+rate.toFixed(2)+'</td><td '+cell+'>'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+'>'+afterDisc.toFixed(2)+'</td></tr>');
+return;
+}
+var taxable=isFreeRow?0:rate*qty,cgstAmt=0,sgstAmt=0,igstAmt=0;
+mrpAmt+=mrpTotal;discAmt+=isFreeRow?mrpTotal:(mrpTotal-afterDisc);
+if(!isFreeRow){taxableTot+=taxable;if(isIGST){igstAmt=taxable*igstRate/100;igstTot+=igstAmt}else{cgstAmt=taxable*cgstRate/100;sgstAmt=taxable*sgstRate/100;cgstTot+=cgstAmt;sgstTot+=sgstAmt}}
+if(isIGST){
+allRows.push('<tr><td '+cell+'>'+(allRows.length+1)+'</td><td '+nameCell+'>'+d.pFull+'</td><td '+cell+'>'+(d.hsn||"")+'</td><td '+cell+'>'+d.mrp.toFixed(2)+'</td><td '+cell+'>'+qty+'</td><td '+cell+'>'+rate.toFixed(2)+'</td><td '+cell+'>'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+'>'+taxable.toFixed(2)+'</td><td '+cell+'>'+(isFreeRow?'0.0':igstRate.toFixed(1))+'%</td><td '+cell+'>'+igstAmt.toFixed(2)+'</td></tr>');
+}else{
+allRows.push('<tr><td '+cell+'>'+(allRows.length+1)+'</td><td '+nameCell+'>'+d.pFull+'</td><td '+cell+'>'+(d.hsn||"")+'</td><td '+cell+'>'+d.mrp.toFixed(2)+'</td><td '+cell+'>'+qty+'</td><td '+cell+'>'+rate.toFixed(2)+'</td><td '+cell+'>'+(isFreeRow?'0.00%':(d.disc||0)+'.00%')+'</td><td '+cell+'>'+taxable.toFixed(2)+'</td><td '+cell+'>'+(isFreeRow?'0.0':cgstRate.toFixed(1))+'%</td><td '+cell+'>'+cgstAmt.toFixed(2)+'</td><td '+cell+'>'+(isFreeRow?'0.0':sgstRate.toFixed(1))+'%</td><td '+cell+'>'+sgstAmt.toFixed(2)+'</td></tr>');
+}
+});
+var total=taxableTot+cgstTot+sgstTot+igstTot;
+function totRow(label,val){return '<div style="display:flex;justify-content:space-between;padding:1px 8px;border-bottom:1px dashed #aaa;line-height:1.2"><b>'+label+'</b><span style="display:flex;gap:6px"><span style="width:10px;text-align:center;font-weight:bold">:</span><span style="min-width:110px;text-align:right">'+fmt(val)+'</span></span></div>'}
+function totRowLast(label,val){return '<div style="display:flex;justify-content:space-between;padding:2px 8px;font-weight:bold;line-height:1.2"><b>'+label+'</b><span style="display:flex;gap:6px"><span style="width:10px;text-align:center;font-weight:bold">:</span><span style="min-width:110px;text-align:right">'+fmt(val)+'</span></span></div>'}
+var totalsHTML=isEstimate?totRow('MRP AMOUNT',mrpAmt)+totRow('DISCOUNT AMOUNT',discAmt)+totRowLast('TOTAL AMOUNT',taxableTot):isIGST?totRow('MRP AMOUNT',mrpAmt)+totRow('DISCOUNT AMOUNT',discAmt)+totRow('TAXABLE AMOUNT',taxableTot)+totRow('CGST AMOUNT',0)+totRow('SGST AMOUNT',0)+totRow('IGST AMOUNT',igstTot)+totRowLast('TOTAL AMOUNT',total):totRow('MRP AMOUNT',mrpAmt)+totRow('DISCOUNT AMOUNT',discAmt)+totRow('TAXABLE AMOUNT',taxableTot)+totRow('CGST AMOUNT',cgstTot)+totRow('SGST AMOUNT',sgstTot)+totRowLast('TOTAL AMOUNT',total);
+var wordsText=inWords(isEstimate?taxableTot:total);
+var pages=[];
+if(allRows.length<=25)pages=[allRows];else for(var p=0;p<allRows.length;p+=25)pages.push(allRows.slice(p,p+25));
+if(pages.length==0)pages=[[]];
+function buildPages(copyLabel){
+var html='';
+pages.forEach(function(pageRows,pi){
+var isLast=pi==pages.length-1;
+var pageNoText=pages.length>1?' (Page '+(pi+1)+' of '+pages.length+')':'';
+html+='<div class="invoiceBox invPage" style="max-width:900px;margin:0 auto 20px;background:#fff;border:2px solid #000;font-family:Arial;color:#000;display:flex;flex-direction:column">';
+html+='<div class="invTitle" style="background:#7a7a7a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;min-height:36px;padding:7px 4px;box-sizing:border-box;font-weight:bold;font-size:16px;line-height:1;letter-spacing:2px;border-bottom:2px solid #000">'+titleText+'</div>';
+html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 12px;border-bottom:2px solid #000"><div><div style="font-size:22px;font-weight:900;font-style:italic;text-decoration:underline;line-height:1.1">F N ENTERPRISES</div><div style="font-size:11px;line-height:1.3">177/98 Golaganj Gwyne Road, Lucknow - 226018<br>Contact No. 7459944567/ 9839434251<br>Email id : fnenterprises001@gmail.com</div></div><div style="text-align:right;font-size:11px;font-weight:bold;line-height:1.4;padding-right:22px">GSTIN : 09DFQPA8517E1ZA<br><span>'+copyLabel+pageNoText+'</span></div></div>';
+html+='<div style="display:flex;border-bottom:2px solid #000;font-size:11px"><div style="flex:1.3;border-right:2px solid #000;background:#fff"><div style="background:#e8e8e8;font-weight:bold;padding:3px 10px;border-bottom:2px solid #000;text-align:left">Details of Receiver</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:11px;background:#fff"><tbody>'+receiverHTML+'</tbody></table></div><div style="flex:1;background:#fff"><div style="background:#e8e8e8;font-weight:bold;padding:3px 10px;border-bottom:2px solid #000;text-align:left">Others Details</div><table style="width:100%;border-collapse:collapse;white-space:normal;font-size:11px;background:#fff"><tbody>'+otherHTML+'</tbody></table></div></div>';
+html+='<div style="width:100%"><table class="invItemTable" style="width:100%;border-collapse:collapse;font-size:9px;white-space:normal;table-layout:fixed">'+colGroup+'<thead>'+headHTML+'</thead><tbody class="invBody">'+pageRows.join('')+'</tbody></table></div>';
+html+='<div style="flex:1;min-height:10px;margin-top:auto"></div>';
+if(isLast){
+html+='<div id="totalsWrap" style="margin-top:auto"><div style="display:flex;border-top:2px solid #000;font-size:11px"><div style="flex:1"></div><div style="width:340px;max-width:55%;border-left:1px dashed #aaa;font-size:11px">'+totalsHTML+'</div></div><div style="padding:4px 12px;border-top:1px dashed #aaa;font-size:12px;text-align:left"><b>Amount in Words:</b> Rupees '+wordsText+' Only</div></div>';
+html+='<table style="width:100%;border-collapse:collapse;border-top:2px solid #000;font-size:11px;white-space:normal;table-layout:fixed"><tr><td style="border:none;padding:4px 12px;line-height:1.35;vertical-align:top;text-align:left;color:#000;width:60%"><b>Bank Details :-</b><br>Firm Name : F N Enterprises<br>Account Number : 42968903840<br>Bank Name : State Bank of India<br>IFSC Code : SBIN0001526<br>Branch Name : Aminabad<br><b>Note : Cheque Return Chages 500/- Rs.</b></td><td style="border:none;padding:4px 4px 4px 25px;text-align:left;vertical-align:middle;width:40%"><img src="qr.png" onerror="this.style.display=\'none\'" style="width:145px;height:105px;object-fit:contain;border:1px solid #000;display:block"><div style="font-size:9px;width:145px;text-align:center">Scan to Pay</div></td></tr></table>';
+html+='<div style="display:flex;justify-content:space-between;border-top:2px solid #000;border-bottom:2px solid #000;font-size:11px;padding:4px 12px;min-height:38px"><span><br><b>Receiver\'s Signature &nbsp; :</b></span><span style="text-align:right"><b>For F N Enterprises</b><br><br><b>Authorised Signatory</b></span></div>';
+}else{
+html+='<div style="text-align:center;padding:5px;font-size:11px;font-weight:bold;border-top:2px solid #000">Continued on Next Page...</div>';
+}
+html+='</div>';
+});
+return html;
+}
+document.getElementById('invoiceBox').innerHTML=buildPages(copyText);
+document.getElementById('invoiceBoxDup').innerHTML=buildPages(copyText.replace('Original','Duplicate'));
+document.getElementById('mainApp').style.display='none';
+document.getElementById('invoicePage').style.display='block';
+window.scrollTo(0,0);
+}
+// ===== PART 3 - PRINT / INVOICE CODE END =====
 </script>
-<!-- ================= PART 3 END - INVOICE WALA ================= -->
 </body>
 </html>
