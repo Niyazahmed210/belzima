@@ -326,8 +326,9 @@ function saveDone(res){if(res&&res.result=="error"){msg.innerText='Not Saved: '+
 <!-- ================= PART 2 END - BILL DETAIL / UPDATE WALA ================= -->
 
 <!--===== PART 3 - PRINT / INVOICE CODE START =====-->
-
 <script>
+function fmt(n){return '₹ '+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function inWords(n){n=Math.round(Number(n||0));var a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];var b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'')}function three(x){return Math.floor(x/100)?a[Math.floor(x/100)]+' Hundred'+(x%100?' '+two(x%100):''):two(x)}if(n==0)return 'Zero';var s='';var cr=Math.floor(n/10000000);if(cr)s+=three(cr)+' Crore ';var lk=Math.floor(n/100000)%100;if(lk)s+=three(lk)+' Lakh ';var th=Math.floor(n/1000)%100;if(th)s+=three(th)+' Thousand ';var h=Math.floor(n/100)%10;if(h)s+=a[h]+' Hundred ';var r=n%100;if(r)s+=two(r)+' ';return s.trim()}
 function showInvoice(){
 var list=ADDED_PRODUCTS.length>0?ADDED_PRODUCTS:[getData()];
 if(!list[0].pFull){document.getElementById('msg').innerText='Please Add Product First!';return}
