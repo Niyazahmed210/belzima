@@ -326,6 +326,8 @@ function saveDone(res){if(res&&res.result=="error"){msg.innerText='Not Saved: '+
 <!-- ================= PART 2 END - BILL DETAIL / UPDATE WALA ================= -->
 
 // ===== PART 3 - PRINT / INVOICE CODE START =====
+
+<script>
 function showInvoice(){
 var list=ADDED_PRODUCTS.length>0?ADDED_PRODUCTS:[getData()];
 if(!list[0].pFull){document.getElementById('msg').innerText='Please Add Product First!';return}
