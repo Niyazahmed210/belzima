@@ -327,9 +327,10 @@ function saveDone(res){if(res&&res.result=="error"){msg.innerText='Not Saved: '+
 
 <!-- ================= PART 3 START - INVOICE WALA ================= -->
 <style>
-.invoiceBox .invTitle{font-size:18px!important;padding:6px!important}
+.invoiceBox .invTitle{display:flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;padding:8px 4px!important;line-height:1!important;box-sizing:border-box!important;font-size:18px!important}
 @media print{
-  .invoiceBox{width:208mm!important;max-width:208mm!important;height:292mm!important;min-height:292mm!important;max-height:292mm!important;margin:1mm auto 0 auto!important}
+  .invoiceBox{width:208mm!important;max-width:208mm!important;height:292mm!important;min-height:292mm!important;max-height:292mm!important;margin:1mm 0 0 3mm!important}
+  .invoiceBox .invTitle{display:flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;padding:8px 4px!important;line-height:1!important;box-sizing:border-box!important;font-size:18px!important}
 }
 </style>
 <script>
@@ -385,7 +386,7 @@ function showInvoice(){
   var words=inWords(isEstimate?taxableTot:total);
   var pages=[];if(allRows.length<=25)pages=[allRows];else for(var p=0;p<allRows.length;p+=25)pages.push(allRows.slice(p,p+25));
   function bankRow(l,v){return '<tr><td style="padding:0!important;width:135px;font-size:12.5px!important;text-align:left!important;white-space:nowrap">'+l+'</td><td style="padding:0!important;width:14px;font-size:12.5px!important;text-align:center!important">:</td><td style="padding:0!important;font-size:12.5px!important;text-align:left!important">'+v+'</td></tr>'}
-  var bankHTML='<b>Bank Details :-</b><table style="border-collapse:collapse;white-space:normal;line-height:1.5;margin-top:2px"><tbody>'+bankRow('Firm Name','F N Enterprises')+bankRow('Account Number','42968903840')+bankRow('Bank Name','State Bank of India')+bankRow('IFSC Code','SBIN0001526')+bankRow('Branch Name','Aminabad')+'</tbody></table><b>Note : Cheque Return Chages 500/- Rs.</b>';
+  var bankHTML='<b>Bank Details :-</b><table style="border-collapse:collapse;white-space:normal;line-height:1.5;margin-top:2px"><tbody>'+bankRow('Firm Name','F N Enterprises')+bankRow('Account Number','42968903840')+bankRow('Bank Name','State Bank of India')+bankRow('IFSC Code','SBIN0001526')+bankRow('Branch Name','Aminabad')+'</tbody></table><b>Note : Cheque Return Charges 500/- Rs.</b>';
   function buildPages(copyLabel){
     var html='';
     pages.forEach(function(pageRows,pi){
@@ -399,7 +400,7 @@ function showInvoice(){
       if(isLast){
         html+='<div style="display:flex;border-top:1.5px solid #000"><div style="flex:1;padding:6px 10px;font-size:11.5px;text-align:left"><b>Amount in Words:</b><br>Rupees '+words+' Only</div><table style="width:330px;border-collapse:collapse;white-space:normal"><tbody>'+totalsRows+'</tbody></table></div>';
         html+='<table style="width:100%;border-collapse:collapse;border-top:1.5px solid #000;white-space:normal;table-layout:fixed"><tr><td style="padding:7px 10px;line-height:1.5;vertical-align:top;text-align:left;width:70%;font-size:12.5px!important">'+bankHTML+'</td><td style="padding:7px 18px 7px 7px;text-align:right;vertical-align:middle;width:30%"><img src="qr.png" onerror="this.style.display=\'none\'" style="width:145px;height:105px;object-fit:contain;display:inline-block"><div style="font-size:10px;width:145px;margin-left:auto;text-align:center">Scan to Pay</div></td></tr></table>';
-        html+='<div style="position:relative;border-top:1.5px solid #000;min-height:105px;font-size:12.5px"><div style="position:absolute;top:8px;right:12px;font-weight:bold">For F N Enterprises</div><div style="position:absolute;top:48px;right:12px;font-weight:bold">Authorised Signatory</div><div style="position:absolute;bottom:12px;left:12px;font-weight:bold">Receiver\'s Signature &nbsp; : <span style="display:inline-block;width:190px;border-bottom:1.5px solid #000">&nbsp;</span></div></div>';
+        html+='<div style="position:relative;border-top:1.5px solid #000;min-height:105px;font-size:12.5px"><div style="position:absolute;top:8px;right:12px;font-weight:bold">For F N Enterprises</div><div style="position:absolute;top:68px;right:12px;font-weight:bold">Authorised Signatory</div><div style="position:absolute;bottom:12px;left:12px;font-weight:bold">Receiver\'s Signature &nbsp; : <span style="display:inline-block;width:190px;border-bottom:1.5px solid #000">&nbsp;</span></div></div>';
       }else{
         html+='<div style="text-align:center;padding:6px;font-weight:bold;border-top:1.5px solid #000;font-size:11px">Continued on Next Page...</div>';
       }
