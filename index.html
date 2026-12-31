@@ -677,3 +677,130 @@ function togglePrivate(){
 }
 </script>
 <!-- ================= PART 5 END - HOME PAGE ================= -->
+
+<!-- ================= PART 6 START - PRODUCT ENTRY ================= -->
+<style>
+@media print{ #addProductPage{display:none!important} }
+</style>
+<div id="addProductPage" style="display:none;max-width:760px;margin:auto">
+<div class="topBar" style="max-width:760px">
+<span style="font-weight:bold">📦 Product Entry</span>
+<span>
+<button onclick="showHome()" style="background:#334155">🏠 Home</button>
+<button onclick="openInvoice()" style="background:#15803d">🧾 Make Invoice</button>
+<button onclick="doLogout()" style="background:#dc2626">🚪 Logout</button>
+</span>
+</div>
+<h1>📦 Add New Product</h1>
+<div class="col">
+<div class="row"><label>Product Code</label><input id="prdCode" placeholder="Leave blank for Auto Product Code"></div>
+<div class="row"><label>Brand Name</label><input list="prdBrandList" id="prdBrand" placeholder="Enter Brand Name"><datalist id="prdBrandList"></datalist></div>
+<div class="row"><label>Product Type</label><input list="prdTypeList" id="prdType" placeholder="Enter Product Type"><datalist id="prdTypeList"></datalist></div>
+<div class="row"><label>Product Sub Type</label><input list="prdSubList" id="prdSub" placeholder="Enter Sub Type"><datalist id="prdSubList"></datalist></div>
+<div class="row"><label>Product Full Name</label><input id="prdName" placeholder="Product Full Name *"></div>
+<div class="row"><label>HSN Code</label><input id="prdHsn" placeholder="Enter HSN Code"></div>
+<div class="row"><label>Product MRP</label><input id="prdMrp" type="number" placeholder="Enter MRP"></div>
+<div class="row"><label>Actual Amount</label><input id="prdActual" type="number" placeholder="Purchase Rate"></div>
+<div class="row"><label>GST %</label><select id="prdGst"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div>
+<div class="row"><label>Old Stock</label><input id="prdStock" type="number" value="0" placeholder="Stock Available Now"></div>
+<div class="row"><label>Status</label><select id="prdStatus"><option>Active</option><option>Inactive</option></select></div>
+</div>
+<div class="btns">
+<button onclick="saveProductEntry()" style="background:#15803d">💾 Save Product</button>
+<button onclick="showHome()" style="background:#e75480">🏠 Home</button>
+<button onclick="showHome()" style="background:#334155">⬅️ Back</button>
+</div>
+<p id="prdMsg" style="text-align:center;font-weight:bold;color:#15803d"></p>
+</div>
+<script>
+var LAST_PRODUCT=null;
+function fillProductEntryLists(){
+  function fill(id,vals){var el=document.getElementById(id);el.innerHTML='';vals.sort().forEach(function(v){var o=document.createElement('option');o.value=v;el.appendChild(o)})}
+  var b={},t={},s={};
+  (window.ALL_PRODUCTS||[]).forEach(function(p){
+    if(p.brand)b[p.brand]=1;
+    if(p.type)t[p.type]=1;
+    if(p.sub)s[p.sub]=1;
+  });
+  fill('prdBrandList',Object.keys(b));
+  fill('prdTypeList',Object.keys(t));
+  fill('prdSubList',Object.keys(s));
+}
+function showAddProduct(){
+  mainApp.style.display='none';invoicePage.style.display='none';
+  homePage.style.display='none';addPartyPage.style.display='none';
+  addProductPage.style.display='block';prdMsg.innerText='';
+  fillProductEntryLists();window.scrollTo(0,0);
+}
+/* Home Page ke Product Entry button ko is page se jodo */
+document.querySelectorAll('.homeBtn').forEach(function(b){
+  if(b.innerText.indexOf('Product Entry')>-1) b.onclick=showAddProduct;
+});
+/* Baaki page khulte time ye page band ho */
+var oldShowHome=showHome;
+showHome=function(){addProductPage.style.display='none';oldShowHome()};
+var oldOpenInvoice=openInvoice;
+openInvoice=function(){addProductPage.style.display='none';oldOpenInvoice()};
+var oldShowAddParty=showAddParty;
+showAddParty=function(){addProductPage.style.display='none';oldShowAddParty()};
+var oldDoLogout=doLogout;
+doLogout=function(){addProductPage.style.display='none';oldDoLogout()};
+
+function saveProductEntry(){
+  var gst=Number(prdGst.value);
+  var d={
+    code:prdCode.value.trim(),
+    brand:prdBrand.value.trim(),
+    type:prdType.value.trim(),
+    sub:prdSub.value.trim(),
+    name:prdName.value.trim(),
+    hsn:prdHsn.value.trim(),
+    mrp:Number(prdMrp.value||0),
+    actual:Number(prdActual.value||0),
+    cgst:gst/2,sgst:gst/2,igst:gst,
+    oldStock:Number(prdStock.value||0),
+    status:prdStatus.value
+  };
+  if(!d.brand){prdMsg.innerText='Brand Name is required!';return}
+  if(!d.name){prdMsg.innerText='Product Full Name is required!';return}
+  if(!d.mrp){prdMsg.innerText='Product MRP is required!';return}
+  LAST_PRODUCT=d;
+  sendProductEntry(d);
+}
+function sendProductEntry(d){
+  prdMsg.innerText='Saving...';
+  var sc=document.createElement('script');
+  sc.src=SHEET_URL+"?action=addProduct&data="+encodeURIComponent(JSON.stringify(d))+"&callback=productEntrySaved&_="+Date.now();
+  document.body.appendChild(sc);
+}
+function productEntrySaved(res){
+  if(res&&res.result=="duplicate"){
+    var p=res.product;
+    prdMsg.innerText='Similar Product already exists ('+p.similarity+'%)! Product Code: '+p.code;
+    var ok=confirm('WARNING! This Product is '+p.similarity+'% similar to an existing Product:\n\n'+
+      'Product Code: '+p.code+'\n'+
+      'Brand Name: '+p.brand+'\n'+
+      'Product Name: '+p.name+'\n'+
+      'MRP: '+p.mrp+'\n'+
+      'Status: '+p.status+'\n\n'+
+      'Do you still want to add this Product?');
+    if(ok&&LAST_PRODUCT){LAST_PRODUCT.force=true;sendProductEntry(LAST_PRODUCT)}
+    else prdMsg.innerText='Product not added. Similar Product already exists, Product Code: '+p.code;
+    return;
+  }
+  if(res&&res.result=="codeexists"){
+    prdMsg.innerText='This Product Code already exists! Please use another Code.';
+    return;
+  }
+  if(res&&res.result=="success"){
+    prdMsg.innerText='Product Saved Successfully! Product Code: '+res.code;
+    ['prdCode','prdType','prdSub','prdName','prdHsn','prdMrp','prdActual'].forEach(function(id){document.getElementById(id).value=''});
+    prdStock.value='0';
+    LAST_PRODUCT=null;
+    loadProducts();loadBrands();
+  }else{
+    prdMsg.innerText='Not Saved: '+((res&&res.error)||'Error');
+  }
+}
+</script>
+<!-- ================= PART 6 END - PRODUCT ENTRY ================= -->
