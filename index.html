@@ -59,7 +59,7 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 @page{size:A4;margin:0}
 @media print{
   html,body{width:210mm!important;margin:0!important;padding:0!important;background:#fff!important}
-  #loginBox,#mainApp,.noPrint{display:none!important}
+  #loginBox,#mainApp,#homePage,#addPartyPage,.noPrint{display:none!important}
   #invoicePage{display:block!important;width:210mm!important;margin:0!important;padding:0!important}
   #invoiceBox,#invoiceBoxDup{width:210mm!important;margin:0!important;padding:0!important}
   .invoiceBox{display:flex!important;flex-direction:column!important;width:206mm!important;max-width:206mm!important;height:293mm!important;min-height:293mm!important;max-height:293mm!important;margin:2mm auto 0 auto!important;border:1.5px solid #000!important;box-sizing:border-box!important;page-break-inside:avoid!important;break-inside:avoid!important;page-break-after:always!important;break-after:page!important;overflow:hidden!important}
@@ -150,7 +150,10 @@ td{padding:8px 6px;border:1px solid #999;text-align:center;background:#fff}
 <div id="mainApp" style="display:none">
 <div style="display:flex;justify-content:space-between;max-width:1150px;margin:auto;padding:5px">
 <span id="userInfo" style="font-weight:bold">Welcome!</span>
+<span>
+<button onclick="showHome()" style="background:#333;padding:8px 18px">🏠 Home</button>
 <button onclick="doLogout()" style="background:#e74c3c;padding:8px 18px">Logout</button>
+</span>
 </div>
 <h1>F N Enterprises</h1>
 <div class="grid">
@@ -265,7 +268,7 @@ function unblockDone(res){
 }
 function doLogin(){var d={userId:loginUserId.value.trim(),password:loginPass.value};if(!d.userId||!d.password){loginMsg.innerText='Enter User ID and Password!';return}loginMsg.innerText='Logging in...';var sc=document.createElement('script');sc.src=SHEET_URL+"?action=login&data="+encodeURIComponent(JSON.stringify(d))+"&callback=loginDone&_="+Date.now();document.body.appendChild(sc)}
 function loginDone(res){
-  if(res.result=="success"){loginBox.style.display='none';mainApp.style.display='block';msg.innerText='Welcome '+res.fullName+'!';userInfo.innerText='Welcome '+res.fullName+'! | User ID: '+loginUserId.value}
+  if(res.result=="success"){loginBox.style.display='none';msg.innerText='Welcome '+res.fullName+'!';userInfo.innerText='Welcome '+res.fullName+'! | User ID: '+loginUserId.value;showHome()}
   else if(res.result=="blocked"){loginMsg.innerText='Your login is Blocked! Please send Request to Unblock.'}
   else if(res.result=="wrongpass"){
     if(res.attemptsLeft==1){loginMsg.innerText='Warning! Wrong Password! Only 1 attempt left. Next wrong password will Block your login.'}
@@ -274,11 +277,10 @@ function loginDone(res){
   }
   else{loginMsg.innerText=res.result=="pending"?'Request Pending!':res.result=="rejected"?'Request Rejected!':res.result=="notfound"?'User ID not found!':'Error: '+res.error}
 }
-function doLogout(){invoicePage.style.display='none';mainApp.style.display='none';loginBox.style.display='flex';loginUserId.value='';loginPass.value='';loginMsg.innerText='Logged out!'}
+function doLogout(){invoicePage.style.display='none';mainApp.style.display='none';homePage.style.display='none';addPartyPage.style.display='none';loginBox.style.display='flex';loginUserId.value='';loginPass.value='';loginMsg.innerText='Logged out!'}
 function backToBill(){invoicePage.style.display='none';mainApp.style.display='block';window.scrollTo(0,0)}
 </script>
 <!-- ================= PART 1 END - LOGIN WALA ================= -->
-
 <!-- ================= PART 2 START - BILL DETAIL / UPDATE WALA ================= -->
 <script>
 let ALL_PARTIES=[],ALL_PRODUCTS=[],CURRENT_PRODUCTS=[],ADDED_PRODUCTS=[];
