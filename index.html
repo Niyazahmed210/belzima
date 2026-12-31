@@ -507,49 +507,90 @@ function partySaved(res){
 }
 </script>
 <!-- ================= PART 4 END - ADD PARTY ================= -->
-
 <!-- ================= PART 5 START - HOME PAGE ================= -->
 <style>
 @media print{ #homePage{display:none!important} }
+
+/* ===== Standard Colour Theme ===== */
+body{background:linear-gradient(135deg,#ffeef5,#fff5f8 50%,#ffe4ef)!important}
+h1{color:#1e3a5f!important}
+label{background:#1e3a5f!important}
+input,select,textarea{border-color:#e8c4d4!important;background:#fffafd!important}
+input:focus,select:focus,textarea:focus{border-color:#e75480!important;box-shadow:0 0 0 3px rgba(231,84,128,.16)!important;background:#fff!important}
+button{background:#e75480;box-shadow:0 4px 12px rgba(231,84,128,.28)}
+.topBar{background:linear-gradient(135deg,#1e3a5f,#2c5282)!important}
+.loginHead{background:linear-gradient(135deg,#1e3a5f,#2c5282)!important}
+.loginBtn{background:#e75480!important}
+.loginInput{border-color:#e8c4d4!important;background:#fffafd!important}
+.loginInput:focus{border-color:#e75480!important}
+.loginLinks a,.backLink a{color:#c2185b!important}
+.newUser button{color:#c2185b!important;border-color:#e75480!important}
+.passNote{background:#fdf2f6!important}
+.formTitle{color:#1e3a5f!important}
+#tableBox h3,#grandTotal{color:#1e3a5f!important}
+th{background:#1e3a5f!important}
+.col{border-color:#f3d3e0!important;box-shadow:0 8px 24px rgba(30,58,95,.10)!important}
+.loginCard{border-color:#f3d3e0!important;box-shadow:0 18px 45px rgba(30,58,95,.22)!important}
+
+/* ===== Home Layout : Buttons Left, Analysis Right ===== */
 .homeWrap{max-width:1280px;margin:auto}
-.homeHead{background:linear-gradient(135deg,#9d174d,#ec4899);color:#fff;text-align:center;padding:24px 15px;border-radius:18px;box-shadow:0 12px 30px rgba(157,23,77,.28);margin-bottom:16px}
-.homeHead h1{color:#fff;margin:0;font-size:30px}
-.homeHead p{margin:7px 0 0;opacity:.95;font-size:14px}
-.homeLayout{display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start}
+.homeHead{background:linear-gradient(135deg,#1e3a5f,#2c5282);color:#fff;text-align:center;padding:24px 15px;border-radius:18px;box-shadow:0 12px 30px rgba(30,58,95,.25);margin-bottom:16px}
+.homeHead h1{color:#fff!important;margin:0;font-size:30px}
+.homeHead p{margin:7px 0 0;opacity:.92;font-size:14px}
+.homeLayout{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
 @media(max-width:850px){.homeLayout{grid-template-columns:1fr}}
-.analysisBox{background:rgba(255,255,255,.90);border:1px solid #fbcfe8;border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(157,23,77,.12);min-height:560px}
-.analysisBox h2{margin:0 0 4px;color:#9d174d;font-size:22px}
+.analysisBox{background:rgba(255,255,255,.92);border:1px solid #f3d3e0;border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(30,58,95,.10);min-height:560px}
+.analysisBox h2{margin:0 0 4px;color:#1e3a5f;font-size:22px}
 .analysisBox .sub{color:#6b7280;font-size:13px;margin-bottom:18px}
 .cardGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 @media(max-width:650px){.cardGrid{grid-template-columns:1fr}}
-.statCard{background:linear-gradient(135deg,#fff,#fdf2f8);border:1px solid #f9a8d4;border-radius:16px;padding:18px;text-align:center}
+.statCard{background:linear-gradient(135deg,#fff,#fdf2f6);border:1px solid #f0bcd2;border-radius:16px;padding:18px;text-align:center}
 .statCard .icon{font-size:30px}
-.statCard .name{font-weight:bold;color:#9d174d;margin-top:7px;font-size:14px}
+.statCard .name{font-weight:bold;color:#1e3a5f;margin-top:7px;font-size:14px}
 .statCard .value{font-size:24px;font-weight:900;color:#111827;margin-top:6px}
 .statCard .note{font-size:12px;color:#6b7280;margin-top:4px}
-.privateBox{margin-top:16px;background:#fff7fb;border:1.5px dashed #f472b6;border-radius:16px;padding:18px}
-.privateBox h3{margin:0;color:#9d174d}
+.privateBox{margin-top:16px;background:#fffafd;border:1.5px dashed #e75480;border-radius:16px;padding:18px}
+.privateBox h3{margin:0;color:#1e3a5f}
 .privateBox p{color:#6b7280;font-size:13px;line-height:1.5}
-.eyeBtn{background:#9d174d!important;padding:10px 16px!important;box-shadow:none}
+.eyeBtn{background:#1e3a5f!important;padding:10px 16px!important;box-shadow:none}
 .sideBtns{display:flex;flex-direction:column;gap:12px}
-.homeBtn{display:block;width:100%;padding:17px 18px;font-size:17px;font-weight:bold;color:#fff;border:none;border-radius:16px;cursor:pointer;text-align:left;box-shadow:0 8px 20px rgba(157,23,77,.20)}
+.homeBtn{display:block;width:100%;padding:17px 18px;font-size:17px;font-weight:bold;color:#fff;border:none;border-radius:16px;cursor:pointer;text-align:left;box-shadow:0 8px 20px rgba(30,58,95,.16)}
 .homeBtn small{display:block;font-size:13px;font-weight:normal;opacity:.94;margin-top:4px}
 </style>
+
 <div id="homePage" style="display:none">
 <div class="homeWrap">
+
 <div class="homeHead">
 <h1>F N ENTERPRISES</h1>
 <p>Select an option to continue</p>
 </div>
+
 <div class="homeLayout">
+
+<!-- Left Side Buttons -->
+<div class="sideBtns">
+<button class="homeBtn" style="background:#15803d" onclick="openInvoice()">🧾 Make Invoice<small>Create a new bill</small></button>
+<button class="homeBtn" style="background:#e75480" onclick="showAddParty()">👤 Add Customer<small>Add a new party</small></button>
+<button class="homeBtn" style="background:#6d5bd0" onclick="comingSoon('Customer Details')">📋 Customer Details<small>Search party and view details</small></button>
+<button class="homeBtn" style="background:#e07b39" onclick="comingSoon('Product Entry')">📦 Product Entry<small>Add a new product</small></button>
+<button class="homeBtn" style="background:#0f766e" onclick="comingSoon('Product List')">🏷️ Product List<small>View products and rates</small></button>
+<button class="homeBtn" style="background:#475569" onclick="comingSoon('Bill History')">🗂️ Bill History<small>View and reprint old bills</small></button>
+<button class="homeBtn" style="background:#1e3a5f" onclick="comingSoon('Day Report')">📊 Day Report<small>Today's sale and bill report</small></button>
+<button class="homeBtn" style="background:#dc2626" onclick="doLogout()">🚪 Logout<small>Sign out from the software</small></button>
+</div>
+
+<!-- Right Side Analysis Area -->
 <div class="analysisBox">
 <h2>📊 Business Analysis</h2>
 <div class="sub">Your sale, bills and profit summary will appear here.</div>
+
 <div class="cardGrid">
 <div class="statCard"><div class="icon">💰</div><div class="name">Today's Sale</div><div class="value" id="statTodaySale">₹ --</div><div class="note">Coming soon</div></div>
 <div class="statCard"><div class="icon">🧾</div><div class="name">Today's Bills</div><div class="value" id="statTodayBills">--</div><div class="note">Coming soon</div></div>
 <div class="statCard"><div class="icon">👥</div><div class="name">Total Customers</div><div class="value" id="statCustomers">--</div><div class="note">Coming soon</div></div>
 </div>
+
 <div class="privateBox">
 <h3>🔒 Private Analysis</h3>
 <p>Profit and other private details will be shown here. This section can be hidden with one click.</p>
@@ -563,20 +604,13 @@ function partySaved(res){
 <br>
 <button class="eyeBtn" id="eyeBtn" onclick="togglePrivate()">👁️ Show Private</button>
 </div>
+
 </div>
-<div class="sideBtns">
-<button class="homeBtn" style="background:#15803d" onclick="openInvoice()">🧾 Make Invoice<small>Create a new bill</small></button>
-<button class="homeBtn" style="background:#db2777" onclick="showAddParty()">👤 Add Customer<small>Add a new party</small></button>
-<button class="homeBtn" style="background:#9333ea" onclick="comingSoon('Customer Details')">📋 Customer Details<small>Search party and view details</small></button>
-<button class="homeBtn" style="background:#ea580c" onclick="comingSoon('Product Entry')">📦 Product Entry<small>Add a new product</small></button>
-<button class="homeBtn" style="background:#0f766e" onclick="comingSoon('Product List')">🏷️ Product List<small>View products and rates</small></button>
-<button class="homeBtn" style="background:#475569" onclick="comingSoon('Bill History')">🗂️ Bill History<small>View and reprint old bills</small></button>
-<button class="homeBtn" style="background:#be185d" onclick="comingSoon('Day Report')">📊 Day Report<small>Today's sale and bill report</small></button>
-<button class="homeBtn" style="background:#dc2626" onclick="doLogout()">🚪 Logout<small>Sign out from the software</small></button>
+
 </div>
 </div>
 </div>
-</div>
+
 <script>
 function showHome(){
   mainApp.style.display='none';
@@ -604,6 +638,5 @@ function togglePrivate(){
 }
 </script>
 <!-- ================= PART 5 END - HOME PAGE ================= -->
-
 </body>
 </html>
