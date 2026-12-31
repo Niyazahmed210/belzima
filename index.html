@@ -416,14 +416,14 @@ function showInvoice(){
 </script>
 <!-- ================= PART 3 END - INVOICE WALA ================= -->
 
-  <!-- ================= PART 4 START - ADD PARTY WALA ================= -->
+<!-- ================= PART 4 START - ADD PARTY WALA ================= -->
 <style>
 @media print{ #addPartyPage{display:none!important} }
 </style>
 <div id="addPartyPage" style="display:none;max-width:700px;margin:auto">
 <h1>Add New Party</h1>
 <div class="col">
-<div class="row"><label>Party Code</label><input id="npCode" placeholder="Khali chhodo to auto PC number banega"></div>
+<div class="row"><label>Party Code</label><input id="npCode" placeholder="Leave blank for Auto Party Code"></div>
 <div class="row"><label>Contact Person</label><input id="npContact" placeholder="Contact Person Name"></div>
 <div class="row"><label>Party Name</label><input id="npName" placeholder="Party Name *"></div>
 <div class="row"><label>Salon Address</label><textarea id="npAddr" placeholder="Salon Address"></textarea></div>
@@ -441,23 +441,52 @@ function showInvoice(){
 <p id="npMsg" style="text-align:center;font-weight:bold"></p>
 </div>
 <script>
+var LAST_PARTY=null;
 function showAddParty(){mainApp.style.display='none';invoicePage.style.display='none';addPartyPage.style.display='block';npMsg.innerText='';window.scrollTo(0,0)}
 function backFromParty(){addPartyPage.style.display='none';mainApp.style.display='block';window.scrollTo(0,0)}
 function saveParty(){
   var d={code:npCode.value.trim(),contactPerson:npContact.value.trim(),partyName:npName.value.trim(),address:npAddr.value.trim(),area:npArea.value.trim(),city:npCity.value.trim(),pin:npPin.value.trim(),mobile:npMobile.value.trim(),gstin:npGstin.value.trim().toUpperCase(),status:npStatus.value};
-  if(!d.partyName){npMsg.innerText='Party Name bharna zaroori hai!';return}
-  if(d.mobile&&d.mobile.length!=10){npMsg.innerText='Mobile number 10 digit ka hona chahiye!';return}
-  if(d.pin&&d.pin.length!=6){npMsg.innerText='Pin Code 6 digit ka hona chahiye!';return}
-  if(d.gstin&&d.gstin.length!=15){npMsg.innerText='GSTIN 15 character ka hona chahiye!';return}
+  if(!d.partyName){npMsg.innerText='Party Name is required!';return}
+  if(d.mobile&&d.mobile.length!=10){npMsg.innerText='Mobile number must be 10 digits!';return}
+  if(d.pin&&d.pin.length!=6){npMsg.innerText='Pin Code must be 6 digits!';return}
+  if(d.gstin&&d.gstin.length!=15){npMsg.innerText='GSTIN must be 15 characters!';return}
+  LAST_PARTY=d;
+  sendParty(d);
+}
+function sendParty(d){
   npMsg.innerText='Saving...';
   var sc=document.createElement('script');
   sc.src=SHEET_URL+"?action=addParty&data="+encodeURIComponent(JSON.stringify(d))+"&callback=partySaved&_="+Date.now();
   document.body.appendChild(sc);
 }
 function partySaved(res){
+  if(res&&res.result=="duplicate"){
+    var p=res.party;
+    npMsg.innerText='Similar Party already exists ('+p.similarity+'%)! Party Code: '+p.code;
+    var ok=confirm('WARNING! This Party Name is '+p.similarity+'% similar to an existing Party:\n\n'+
+      'Party Code: '+p.code+'\n'+
+      'Contact Person: '+p.contactPerson+'\n'+
+      'Party Name: '+p.partyName+'\n'+
+      'Address: '+p.address+'\n'+
+      'Area: '+p.area+'\n'+
+      'City: '+p.city+'\n'+
+      'Pin Code: '+p.pin+'\n'+
+      'Contact Number: '+p.mobile+'\n'+
+      'GSTIN: '+p.gstin+'\n'+
+      'Status: '+p.status+'\n\n'+
+      'Do you still want to add this Party?');
+    if(ok&&LAST_PARTY){
+      LAST_PARTY.force=true;
+      sendParty(LAST_PARTY);
+    }else{
+      npMsg.innerText='Party not added. Similar Party already exists, Party Code: '+p.code;
+    }
+    return;
+  }
   if(res&&res.result=="success"){
-    npMsg.innerText='Party Save Ho Gayi! Party Code: '+res.code;
+    npMsg.innerText='Party Saved Successfully! Party Code: '+res.code;
     ['npCode','npContact','npName','npAddr','npArea','npPin','npMobile','npGstin'].forEach(function(id){document.getElementById(id).value=''});
+    LAST_PARTY=null;
     loadParties();
   }else{
     npMsg.innerText='Not Saved: '+((res&&res.error)||'Error');
@@ -465,5 +494,6 @@ function partySaved(res){
 }
 </script>
 <!-- ================= PART 4 END - ADD PARTY WALA ================= -->
+  
 </body>
 </html>
