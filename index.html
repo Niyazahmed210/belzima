@@ -6,49 +6,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#dbeafe,#eef2ff 45%,#e0f2fe);margin:0;padding:14px;color:#111827;min-height:100vh}
-h1{text-align:center;margin:8px 5px 16px;font-size:28px;letter-spacing:.3px;color:#0f2a5c}
+body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#ffe4f1,#fff0f6 45%,#ffd6e8);margin:0;padding:14px;color:#111827;min-height:100vh}
+h1{text-align:center;margin:8px 5px 16px;font-size:28px;letter-spacing:.3px;color:#9d174d}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:1180px;margin:auto}
 @media(max-width:800px){.grid{grid-template-columns:1fr}}
-.col{background:#fff;padding:18px;border:1px solid #dbe3f0;border-radius:16px;box-shadow:0 8px 24px rgba(15,42,92,.10);display:flex;flex-direction:column;gap:12px}
+.col{background:#fff;padding:18px;border:1px solid #fbcfe8;border-radius:16px;box-shadow:0 8px 24px rgba(157,23,77,.12);display:flex;flex-direction:column;gap:12px}
 .row{display:flex;height:52px;gap:0}
-label{background:#0f2a5c;color:#fff;display:flex;align-items:center;justify-content:center;width:138px;flex:none;font-size:13px!important;font-weight:bold;text-align:center;padding:0 8px;border-radius:10px 0 0 10px}
-input,select,textarea{flex:1;min-width:0;padding:11px 12px;border:1.5px solid #cbd5e1;border-left:none;border-radius:0 10px 10px 0;font-size:14px!important;font-family:Arial;background:#f8fafc;height:100%;outline:none}
-input:focus,select:focus,textarea:focus{background:#fff;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+label{background:#be185d;color:#fff;display:flex;align-items:center;justify-content:center;width:138px;flex:none;font-size:13px!important;font-weight:bold;text-align:center;padding:0 8px;border-radius:10px 0 0 10px}
+input,select,textarea{flex:1;min-width:0;padding:11px 12px;border:1.5px solid #f9a8d4;border-left:none;border-radius:0 10px 10px 0;font-size:14px!important;font-family:Arial;background:#fff7fb;height:100%;outline:none}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:#ec4899;box-shadow:0 0 0 3px rgba(236,72,153,.18)}
 textarea{resize:none}
 .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:1180px;margin:18px auto}
-button{background:#2563eb;color:#fff;border:none;padding:13px 20px;border-radius:11px;font-size:14px!important;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+button{background:#db2777;color:#fff;border:none;padding:13px 20px;border-radius:11px;font-size:14px!important;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(219,39,119,.28)}
 button:active{transform:scale(.98)}
 #msg{text-align:center;color:#15803d;font-weight:bold;font-size:15px}
-#tableBox{max-width:1180px;margin:16px auto;background:#fff;padding:16px;display:none;overflow-x:auto;border-radius:16px;box-shadow:0 8px 24px rgba(15,42,92,.10)}
-#tableBox h3{text-align:center;color:#0f2a5c;margin:4px 0 12px}
+#tableBox{max-width:1180px;margin:16px auto;background:#fff;padding:16px;display:none;overflow-x:auto;border-radius:16px;box-shadow:0 8px 24px rgba(157,23,77,.12)}
+#tableBox h3{text-align:center;color:#9d174d;margin:4px 0 12px}
 table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
-th{background:#0f2a5c;color:#fff;padding:9px 6px;border:1px solid #dbe3f0;text-align:center}
-td{padding:8px 6px;border:1px solid #e2e8f0;text-align:center;background:#fff}
+th{background:#9d174d;color:#fff;padding:9px 6px;border:1px solid #fbcfe8;text-align:center}
+td{padding:8px 6px;border:1px solid #fce7f3;text-align:center;background:#fff}
 .delBtn{background:#dc2626;padding:5px 10px;font-size:12px;border-radius:7px;box-shadow:none}
-#grandTotal{text-align:right;font-weight:bold;margin-top:12px;color:#0f2a5c}
-.topBar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:1180px;margin:auto;background:#0f2a5c;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(15,42,92,.20)}
+#grandTotal{text-align:right;font-weight:bold;margin-top:12px;color:#9d174d}
+.topBar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:1180px;margin:auto;background:linear-gradient(135deg,#9d174d,#db2777);color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(157,23,77,.25)}
 .topBar button{box-shadow:none;padding:9px 16px}
 .loginWrap{min-height:96vh;display:flex;align-items:center;justify-content:center;padding:15px}
-.loginCard{width:100%;max-width:430px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 45px rgba(15,42,92,.28);border:1px solid #dbe3f0}
-.loginHead{background:linear-gradient(135deg,#0f2a5c,#2563eb);color:#fff;text-align:center;padding:30px 15px 24px}
+.loginCard{width:100%;max-width:430px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 45px rgba(157,23,77,.30);border:1px solid #fbcfe8}
+.loginHead{background:linear-gradient(135deg,#9d174d,#ec4899);color:#fff;text-align:center;padding:30px 15px 24px}
 .loginHead .firm{font-size:29px;font-weight:900;font-style:italic;text-decoration:underline;line-height:1.15}
-.loginHead .sub{font-size:13px;opacity:.92;margin-top:7px;letter-spacing:1px}
+.loginHead .sub{font-size:13px;opacity:.95;margin-top:7px;letter-spacing:1px}
 .loginBody{padding:24px 24px 20px}
 .loginLabel{display:block!important;background:none!important;color:#1f2937!important;width:auto!important;justify-content:flex-start!important;text-align:left!important;font-weight:bold;font-size:13px!important;margin:0 0 6px;padding:0!important;border-radius:0}
-.loginInput{width:100%;padding:13px 14px;margin-bottom:14px;font-size:15px;border:1.5px solid #cbd5e1;border-radius:11px;height:auto;background:#f8fafc}
-.loginInput:focus{outline:none;border-color:#2563eb;background:#fff}
-.loginBtn{width:100%;padding:14px;font-size:16px!important;border-radius:11px;background:#2563eb}
+.loginInput{width:100%;padding:13px 14px;margin-bottom:14px;font-size:15px;border:1.5px solid #f9a8d4;border-radius:11px;height:auto;background:#fff7fb}
+.loginInput:focus{outline:none;border-color:#ec4899;background:#fff}
+.loginBtn{width:100%;padding:14px;font-size:16px!important;border-radius:11px;background:#db2777}
 .showPass{display:flex!important;background:none!important;color:#374151!important;width:auto!important;justify-content:flex-start!important;align-items:center;gap:7px;font-size:13px!important;font-weight:normal!important;margin:-5px 0 14px;padding:0!important;cursor:pointer;text-align:left!important;border-radius:0}
 .showPass input{width:16px;height:16px;flex:none}
 .loginLinks{display:flex;justify-content:space-between;gap:10px;margin-top:16px;font-size:13.5px}
-.loginLinks a{color:#1d4ed8;text-decoration:none;font-weight:bold}
-.newUser{margin-top:18px;border-top:1px solid #e5e7eb;padding-top:16px;text-align:center;font-size:14px}
-.newUser button{width:100%;margin-top:9px;background:#fff;color:#1d4ed8;border:2px solid #2563eb;padding:11px;box-shadow:none}
+.loginLinks a{color:#be185d;text-decoration:none;font-weight:bold}
+.newUser{margin-top:18px;border-top:1px solid #fce7f3;padding-top:16px;text-align:center;font-size:14px}
+.newUser button{width:100%;margin-top:9px;background:#fff;color:#be185d;border:2px solid #ec4899;padding:11px;box-shadow:none}
 .backLink{text-align:center;margin-top:15px;font-size:14px}
-.backLink a{color:#1d4ed8;text-decoration:none;font-weight:bold}
-.passNote{font-size:12px;color:#374151;text-align:left;line-height:1.5;margin:-4px 0 14px;background:#eff6ff;padding:10px 12px;border-radius:10px}
-.formTitle{text-align:center;font-size:20px;font-weight:bold;margin:0 0 18px;color:#0f2a5c}
+.backLink a{color:#be185d;text-decoration:none;font-weight:bold}
+.passNote{font-size:12px;color:#374151;text-align:left;line-height:1.5;margin:-4px 0 14px;background:#fdf2f8;padding:10px 12px;border-radius:10px}
+.formTitle{text-align:center;font-size:20px;font-weight:bold;margin:0 0 18px;color:#9d174d}
 #loginMsg{color:#15803d;font-weight:bold;text-align:center;margin:14px 0 0;line-height:1.45}
 .invoiceBox{font-size:11px;border:1.5px solid #000!important;min-height:282mm!important;display:flex;flex-direction:column;width:100%;background:#fff}
 .invoiceBox td,.invoiceBox th{font-size:10px!important;line-height:1.2!important}
@@ -187,7 +187,7 @@ td{padding:8px 6px;border:1px solid #e2e8f0;text-align:center;background:#fff}
 <button onclick="addProduct()" style="background:#15803d">Add Product</button>
 <button onclick="cancelForm()" style="background:#64748b">Cancel</button>
 <button onclick="submitForm()">Submit</button>
-<button onclick="submitForm()" style="background:#7c3aed">Update Product</button>
+<button onclick="submitForm()" style="background:#9333ea">Update Product</button>
 <button onclick="showInvoice()" style="background:#111827">Print Invoice</button>
 <button onclick="showAddParty()" style="background:#0f766e">Add Party</button>
 </div>
@@ -201,8 +201,9 @@ td{padding:8px 6px;border:1px solid #e2e8f0;text-align:center;background:#fff}
 <div id="invoicePage" style="display:none">
 <div class="noPrint" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto 10px;align-items:center">
 <button onclick="backToBill()" style="background:#334155;padding:10px 18px">← Back</button>
-<span style="font-weight:bold;color:#0f2a5c">Invoice Preview</span>
+<span style="font-weight:bold;color:#9d174d">Invoice Preview</span>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
+<button onclick="showHome()" style="background:#be185d;padding:10px 14px">🏠 Home</button>
 <button onclick="printOriginal()" style="background:#111827;padding:10px 14px">Print Original</button>
 <button onclick="printDuplicate()" style="background:#475569;padding:10px 14px">Print Duplicate</button>
 <button onclick="printBoth()" style="background:#15803d;padding:10px 14px">Print Both</button>
@@ -423,7 +424,15 @@ function showInvoice(){
 <style>
 @media print{ #addPartyPage{display:none!important} }
 </style>
-<div id="addPartyPage" style="display:none;max-width:720px;margin:auto">
+<div id="addPartyPage" style="display:none;max-width:760px;margin:auto">
+<div class="topBar" style="max-width:760px">
+<span style="font-weight:bold">Add New Party</span>
+<span>
+<button onclick="showHome()" style="background:#334155">🏠 Home</button>
+<button onclick="openInvoice()" style="background:#15803d">🧾 Make Invoice</button>
+<button onclick="doLogout()" style="background:#dc2626">Logout</button>
+</span>
+</div>
 <h1>Add New Party</h1>
 <div class="col">
 <div class="row"><label>Party Code</label><input id="npCode" placeholder="Leave blank for Auto Party Code"></div>
@@ -439,6 +448,7 @@ function showInvoice(){
 </div>
 <div class="btns">
 <button onclick="saveParty()" style="background:#15803d">Save Party</button>
+<button onclick="showHome()" style="background:#be185d">🏠 Home</button>
 <button onclick="backFromParty()" style="background:#334155">Back</button>
 </div>
 <p id="npMsg" style="text-align:center;font-weight:bold;color:#15803d"></p>
@@ -501,14 +511,29 @@ function partySaved(res){
 <!-- ================= PART 5 START - HOME PAGE ================= -->
 <style>
 @media print{ #homePage{display:none!important} }
-.homeWrap{max-width:900px;margin:auto}
-.homeHead{background:linear-gradient(135deg,#0f2a5c,#2563eb);color:#fff;text-align:center;padding:26px 15px;border-radius:18px;box-shadow:0 12px 30px rgba(15,42,92,.25);margin-bottom:18px}
+.homeWrap{max-width:1280px;margin:auto}
+.homeHead{background:linear-gradient(135deg,#9d174d,#ec4899);color:#fff;text-align:center;padding:24px 15px;border-radius:18px;box-shadow:0 12px 30px rgba(157,23,77,.28);margin-bottom:16px}
 .homeHead h1{color:#fff;margin:0;font-size:30px}
-.homeHead p{margin:7px 0 0;opacity:.92;font-size:14px}
-.homeGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:650px){.homeGrid{grid-template-columns:1fr}}
-.homeBtn{display:block;width:100%;padding:20px 18px;font-size:18px;font-weight:bold;color:#fff;border:none;border-radius:16px;cursor:pointer;text-align:left;box-shadow:0 8px 20px rgba(15,42,92,.18)}
-.homeBtn small{display:block;font-size:13px;font-weight:normal;opacity:.92;margin-top:5px}
+.homeHead p{margin:7px 0 0;opacity:.95;font-size:14px}
+.homeLayout{display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start}
+@media(max-width:850px){.homeLayout{grid-template-columns:1fr}}
+.analysisBox{background:rgba(255,255,255,.90);border:1px solid #fbcfe8;border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(157,23,77,.12);min-height:560px}
+.analysisBox h2{margin:0 0 4px;color:#9d174d;font-size:22px}
+.analysisBox .sub{color:#6b7280;font-size:13px;margin-bottom:18px}
+.cardGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:650px){.cardGrid{grid-template-columns:1fr}}
+.statCard{background:linear-gradient(135deg,#fff,#fdf2f8);border:1px solid #f9a8d4;border-radius:16px;padding:18px;text-align:center}
+.statCard .icon{font-size:30px}
+.statCard .name{font-weight:bold;color:#9d174d;margin-top:7px;font-size:14px}
+.statCard .value{font-size:24px;font-weight:900;color:#111827;margin-top:6px}
+.statCard .note{font-size:12px;color:#6b7280;margin-top:4px}
+.privateBox{margin-top:16px;background:#fff7fb;border:1.5px dashed #f472b6;border-radius:16px;padding:18px}
+.privateBox h3{margin:0;color:#9d174d}
+.privateBox p{color:#6b7280;font-size:13px;line-height:1.5}
+.eyeBtn{background:#9d174d!important;padding:10px 16px!important;box-shadow:none}
+.sideBtns{display:flex;flex-direction:column;gap:12px}
+.homeBtn{display:block;width:100%;padding:17px 18px;font-size:17px;font-weight:bold;color:#fff;border:none;border-radius:16px;cursor:pointer;text-align:left;box-shadow:0 8px 20px rgba(157,23,77,.20)}
+.homeBtn small{display:block;font-size:13px;font-weight:normal;opacity:.94;margin-top:4px}
 </style>
 <div id="homePage" style="display:none">
 <div class="homeWrap">
@@ -516,15 +541,39 @@ function partySaved(res){
 <h1>F N ENTERPRISES</h1>
 <p>Select an option to continue</p>
 </div>
-<div class="homeGrid">
+<div class="homeLayout">
+<div class="analysisBox">
+<h2>📊 Business Analysis</h2>
+<div class="sub">Your sale, bills and profit summary will appear here.</div>
+<div class="cardGrid">
+<div class="statCard"><div class="icon">💰</div><div class="name">Today's Sale</div><div class="value" id="statTodaySale">₹ --</div><div class="note">Coming soon</div></div>
+<div class="statCard"><div class="icon">🧾</div><div class="name">Today's Bills</div><div class="value" id="statTodayBills">--</div><div class="note">Coming soon</div></div>
+<div class="statCard"><div class="icon">👥</div><div class="name">Total Customers</div><div class="value" id="statCustomers">--</div><div class="note">Coming soon</div></div>
+</div>
+<div class="privateBox">
+<h3>🔒 Private Analysis</h3>
+<p>Profit and other private details will be shown here. This section can be hidden with one click.</p>
+<div id="privateData" style="display:none">
+<div class="cardGrid">
+<div class="statCard"><div class="icon">📈</div><div class="name">Today's Profit</div><div class="value" id="statProfit">₹ --</div><div class="note">Coming soon</div></div>
+<div class="statCard"><div class="icon">📅</div><div class="name">This Month Sale</div><div class="value" id="statMonthSale">₹ --</div><div class="note">Coming soon</div></div>
+<div class="statCard"><div class="icon">🏆</div><div class="name">Top Customer</div><div class="value" id="statTopCustomer" style="font-size:17px">--</div><div class="note">Coming soon</div></div>
+</div>
+</div>
+<br>
+<button class="eyeBtn" id="eyeBtn" onclick="togglePrivate()">👁️ Show Private</button>
+</div>
+</div>
+<div class="sideBtns">
 <button class="homeBtn" style="background:#15803d" onclick="openInvoice()">🧾 Make Invoice<small>Create a new bill</small></button>
-<button class="homeBtn" style="background:#2563eb" onclick="showAddParty()">👤 Add Customer<small>Add a new party</small></button>
-<button class="homeBtn" style="background:#7c3aed" onclick="comingSoon('Customer Details')">📋 Customer Details<small>Search party and view details</small></button>
+<button class="homeBtn" style="background:#db2777" onclick="showAddParty()">👤 Add Customer<small>Add a new party</small></button>
+<button class="homeBtn" style="background:#9333ea" onclick="comingSoon('Customer Details')">📋 Customer Details<small>Search party and view details</small></button>
 <button class="homeBtn" style="background:#ea580c" onclick="comingSoon('Product Entry')">📦 Product Entry<small>Add a new product</small></button>
 <button class="homeBtn" style="background:#0f766e" onclick="comingSoon('Product List')">🏷️ Product List<small>View products and rates</small></button>
 <button class="homeBtn" style="background:#475569" onclick="comingSoon('Bill History')">🗂️ Bill History<small>View and reprint old bills</small></button>
-<button class="homeBtn" style="background:#16a34a" onclick="comingSoon('Day Report')">📊 Day Report<small>Today's sale and bill report</small></button>
+<button class="homeBtn" style="background:#be185d" onclick="comingSoon('Day Report')">📊 Day Report<small>Today's sale and bill report</small></button>
 <button class="homeBtn" style="background:#dc2626" onclick="doLogout()">🚪 Logout<small>Sign out from the software</small></button>
+</div>
 </div>
 </div>
 </div>
@@ -544,6 +593,15 @@ function openInvoice(){
   window.scrollTo(0,0);
 }
 function comingSoon(name){ alert(name+' page is coming soon.'); }
+function togglePrivate(){
+  if(privateData.style.display=='none'){
+    privateData.style.display='block';
+    eyeBtn.innerText='🙈 Hide Private';
+  }else{
+    privateData.style.display='none';
+    eyeBtn.innerText='👁️ Show Private';
+  }
+}
 </script>
 <!-- ================= PART 5 END - HOME PAGE ================= -->
 
