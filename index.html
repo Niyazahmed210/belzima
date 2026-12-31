@@ -494,6 +494,52 @@ function partySaved(res){
 }
 </script>
 <!-- ================= PART 4 END - ADD PARTY WALA ================= -->
+
+<!-- ================= PART 5 START - HOME PAGE WALA ================= -->
+<style>
+@media print{ #homePage{display:none!important} }
+.homeBtn{display:block;width:100%;padding:16px;margin:10px 0;font-size:18px;font-weight:bold;color:#fff;border:none;border-radius:10px;cursor:pointer;text-align:left}
+.homeBtn small{display:block;font-size:13px;font-weight:normal;opacity:.9;margin-top:3px}
+</style>
+<div id="homePage" style="display:none;max-width:700px;margin:auto;padding:15px">
+<h1 style="text-align:center">Home</h1>
+<p style="text-align:center;color:#555">Jo kaam karna hai, wo button dabao</p>
+
+<button class="homeBtn" style="background:#0a7a42" onclick="openInvoice()">🧾 Make Invoice<small>Naya bill banao</small></button>
+
+<button class="homeBtn" style="background:#1565c0" onclick="showAddParty()">👤 Add Customer<small>Nayi party add karo</small></button>
+
+<button class="homeBtn" style="background:#6a1b9a" onclick="comingSoon('Customer Details')">📋 Customer Details<small>Party search karo, detail dekho</small></button>
+
+<button class="homeBtn" style="background:#ef6c00" onclick="comingSoon('Product Entry')">📦 Product Entry<small>Naya product add karo</small></button>
+
+<button class="homeBtn" style="background:#00838f" onclick="comingSoon('Product List')">🏷️ Product List<small>Product aur rate dekho</small></button>
+
+<button class="homeBtn" style="background:#455a64" onclick="comingSoon('Bill History')">🗂️ Bill History<small>Purane bill dekho, dobara print karo</small></button>
+
+<button class="homeBtn" style="background:#2e7d32" onclick="comingSoon('Day Report')">📊 Day Report<small>Aaj ki sale aur bill ki report</small></button>
+
+<button class="homeBtn" style="background:#c62828" onclick="doLogout()">🚪 Logout<small>Bahar niklo</small></button>
+</div>
+<script>
+function showHome(){
+  mainApp.style.display='none';
+  invoicePage.style.display='none';
+  addPartyPage.style.display='none';
+  homePage.style.display='block';
+  window.scrollTo(0,0);
+}
+function openInvoice(){
+  homePage.style.display='none';
+  addPartyPage.style.display='none';
+  invoicePage.style.display='none';
+  mainApp.style.display='block';
+  window.scrollTo(0,0);
+}
+function comingSoon(name){ alert(name+' wala page abhi banna hai. Jald aayega.'); }
+function doLogout(){ location.reload(); }
+</script>
+<!-- ================= PART 5 END - HOME PAGE WALA ================= -->
   
 </body>
 </html>
